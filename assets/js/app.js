@@ -1,0 +1,151 @@
+(() => {
+'use strict';
+const $=(s,root=document)=>root.querySelector(s);
+const $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const fmt=v=>Math.round(v).toLocaleString('ru-RU')+' ₽';
+$('#year').textContent=new Date().getFullYear();
+const menu=$('#menuToggle'),nav=$('#nav');
+menu.addEventListener('click',()=>{let on=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(on));menu.setAttribute('aria-label',on?'Закрыть меню':'Открыть меню')});
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+
+// Portfolios assembled from photographs supplied in the connected Google Drive.
+const projects=window.MAX_PROJECTS||[];
+const categories=['Все','Квартиры','Санузлы','Дома','Инженерия','Плитка','Металл'];
+let currentFilter='Все',activeProject=0,activePhoto=0;
+const grid=$('#projectsGrid');
+function drawFilters(){
+ const holder=$('#projectFilters');holder.replaceChildren();
+ for(const c of categories){const b=document.createElement('button');b.type='button';b.textContent=c;b.className=(c===currentFilter?'active':'');b.setAttribute('aria-pressed',String(c===currentFilter));b.addEventListener('click',()=>{currentFilter=c;drawFilters();drawProjects()});holder.appendChild(b)}
+}
+function drawProjects(){
+ grid.replaceChildren();let filtered=projects.map((p,i)=>({...p,idx:i})).filter(p=>currentFilter==='Все'||p.category===currentFilter);
+ for(const p of filtered){
+  const card=document.createElement('button');card.type='button';card.className='project-card';card.setAttribute('aria-label','Открыть фотографии: '+p.title);
+  card.innerHTML='<div class="project-photo"><span class="frame-id">MR / '+String(p.idx+1).padStart(2,'0')+'</span><img loading="lazy" decoding="async" src="'+p.images[0].thumb+'" alt="'+p.images[0].alt+'"><span class="photocount">'+p.images.length+' фото</span></div><div class="project-description"><small>'+p.category+'</small><h3>'+p.title+'</h3><p>'+p.description+'</p></div>';
+  card.addEventListener('click',()=>openProject(p.idx));grid.appendChild(card);
+ }
+ $('#projectsCount').textContent='Показано '+filtered.length+' из '+projects.length+' подборок';
+}
+const dialog=$('#galleryDialog');
+function openProject(i){activeProject=i;activePhoto=0;updateGallery();dialog.showModal()}
+function updateGallery(){const p=projects[activeProject],im=p.images[activePhoto];$('#galleryCategory').textContent=p.category;$('#galleryTitle').textContent=p.title;$('#galleryPhoto').src=im.full;$('#galleryPhoto').alt=im.alt;$('#galleryCount').textContent=(activePhoto+1)+' / '+p.images.length;$('#galleryDescription').textContent=p.description;$('#galleryFull').href=im.full;const thumbs=$('#galleryThumbs');thumbs.replaceChildren();p.images.forEach((photo,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Фото '+(i+1));b.setAttribute('aria-pressed',String(i===activePhoto));const img=document.createElement('img');img.src=photo.thumb;img.alt='';b.append(img);b.onclick=()=>{activePhoto=i;updateGallery()};thumbs.append(b)});$('#prevPhoto').disabled=p.images.length<2;$('#nextPhoto').disabled=p.images.length<2}
+function movePhoto(d){const n=projects[activeProject].images.length;activePhoto=(activePhoto+d+n)%n;updateGallery()}
+$('#closeGallery').addEventListener('click',()=>dialog.close());$('#prevPhoto').addEventListener('click',()=>movePhoto(-1));$('#nextPhoto').addEventListener('click',()=>movePhoto(1));dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});document.addEventListener('keydown',e=>{if(!dialog.open)return;if(e.key==='ArrowRight')movePhoto(1);if(e.key==='ArrowLeft')movePhoto(-1)});
+drawFilters();drawProjects();
+
+// Prices are reference figures from the sample URL provided by the project owner.
+// These are not verified as МаксРемонт's approved prices.
+const raw=[
+['Демонтаж','Демонтаж плинтуса ПВХ (без сохранения)','пог. м',55],
+['Демонтаж','Демонтаж плинтуса ПВХ (с сохранением)','пог. м',80],
+['Демонтаж','Демонтаж линолеума или ковролина','м²',80],
+['Демонтаж','Демонтаж ламината без сохранения','м²',120],
+['Демонтаж','Демонтаж напольной плитки','м²',280],
+['Демонтаж','Демонтаж стяжки до 5 см','м²',320],
+['Демонтаж','Демонтаж стяжки до 8 см','м²',380],
+['Демонтаж','Демонтаж пола из досок до 32 мм','м²',260],
+['Демонтаж','Снятие старых обоев (1 слой)','м²',120],
+['Демонтаж','Демонтаж плитки со стен','м²',280],
+['Демонтаж','Отбивка штукатурки (обычная)','м²',200],
+['Демонтаж','Демонтаж стены в полкирпича','м²',360],
+['Демонтаж','Демонтаж кирпичной стены в кирпич','м²',480],
+['Демонтаж','Демонтаж перегородки из ГКЛ в 1 слой','м²',270],
+['Демонтаж','Демонтаж подвесного потолка','м²',210],
+['Полы','Грунтовка пола','м²',50],
+['Полы','Гидроизоляция пола битумной мастикой','м²',160],
+['Полы','Монтаж керамического плинтуса','пог. м',800],
+['Полы','Монтаж декоративного порожка до 1 м','шт.',370],
+['Полы','Окраска пола масляной краской в 2 слоя','м²',330],
+['Стены','Грунтовка стен','м²',55],
+['Стены','Обработка стен бетоноконтактом','м²',120],
+['Стены','Обработка стен антиплесенью','м²',105],
+['Стены','Выравнивание стен по маякам до 30 мм','м²',550],
+['Стены','Монтаж армирующей сетки','м²',240],
+['Стены','Шпаклёвка стен под обои','м²',260],
+['Стены','Шпаклёвка стен под покраску','м²',320],
+['Стены','Шлифовка стен','м²',130],
+['Стены','Окраска стен в 2 слоя','м²',330],
+['Стены','Поклейка флизелиновых обоев (без подгонки)','м²',350],
+['Стены','Поклейка бумажных обоев','м²',540],
+['Стены','Поклейка стеклохолста','м²',290],
+['Стены','Нанесение жидких обоев','м²',480],
+['Стены','Монтаж перегородки из ГКЛ в 1 слой','м²',700],
+['Стены','Монтаж перегородки из ГКЛ в 2 слоя','м²',880],
+['Стены','Обшивка стен ГКЛ по металлокаркасу','м²',550],
+['Стены','Монтаж перфорированного уголка','пог. м',160],
+['Плитка','Облицовка стен керамической плиткой 15–35 см','м²',2400],
+['Плитка','Облицовка кухонного фартука','м²',2200],
+['Плитка','Затирка швов плитки','м²',130],
+['Плитка','Облицовка керамическим бордюром','пог. м',650],
+['Плитка','Обработка торца плитки под 45°','пог. м',850],
+['Плитка','Сверление отверстия в плитке коронкой','шт.',420],
+['Потолки','Грунтовка потолка','м²',60],
+['Потолки','Шпаклёвка потолка под обои','м²',300],
+['Потолки','Шпаклёвка потолка под покраску','м²',370],
+['Потолки','Шлифовка потолка','м²',150],
+['Потолки','Окраска потолка в 2 слоя','м²',380],
+['Потолки','Поклейка стеклохолста на потолок','м²',340],
+['Потолки','Монтаж потолочного плинтуса','пог. м',190],
+['Потолки','Монтаж потолка из ГКЛ в 1 уровне','м²',790],
+['Потолки','Монтаж потолка из ГКЛ в 2 уровнях','м²',960],
+['Потолки','Монтаж стандартного натяжного потолка','м²',950],
+['Сантехника','Монтаж труб ХВС / ГВС (открыто)','пог. м',300],
+['Сантехника','Монтаж канализационных труб (открыто)','пог. м',440],
+['Сантехника','Установка счётчика ХВС / ГВС с краном и фильтром','шт.',1600],
+['Сантехника','Монтаж канализационного тройника','шт.',450],
+['Сантехника','Штробление бетона под трубы до 32 мм','пог. м',350],
+['Сантехника','Монтаж радиатора отопления (без байпаса)','место',3500],
+['Сантехника','Монтаж фильтра грубой очистки воды','шт.',450],
+['Сантехника','Монтаж редуктора давления','шт.',780],
+['Сантехника','Монтаж фильтра питьевой воды','шт.',1050],
+['Сантехника','Монтаж ревизионного люка ПВХ','шт.',550],
+['Электрика','Демонтаж старой открытой проводки','пог. м',50],
+['Электрика','Демонтаж люстры','шт.',240],
+['Электрика','Демонтаж розетки или выключателя','шт.',160],
+['Электрика','Демонтаж автомата','шт.',260],
+['Электрика','Монтаж бра настенного','шт.',1500],
+['Электрика','Монтаж светодиодной ленты','пог. м',650],
+['Электрика','Монтаж электровентилятора','шт.',900],
+['Электрика','Монтаж кабельного тёплого пола','м²',1000],
+['Электрика','Монтаж тёплого пола на матах','м²',960],
+['Дополнительно','Прокладка вентиляции из ПВХ элементов','пог. м',590],
+['Дополнительно','Монтаж стандартного экрана под ванну','шт.',1000],
+['Дополнительно','Крепление настенного карниза для штор','пог. м',500],
+['Дополнительно','Установка подоконника ПВХ','пог. м',460]
+];
+const prices=raw.map(([category,name,unit,price],id)=>({category,name,unit,price,id}));
+const qty=new Map();const catSelect=$('#priceCategory'),body=$('#priceBody');
+for(const c of [...new Set(prices.map(x=>x.category))]){let o=document.createElement('option');o.value=c;o.textContent=c;catSelect.appendChild(o)}
+function drawPrices(){
+ const term=$('#priceSearch').value.toLocaleLowerCase('ru').trim();const c=catSelect.value;
+ const rows=prices.filter(p=>(c==='all'||p.category===c)&&p.name.toLocaleLowerCase('ru').includes(term));
+ body.replaceChildren();let last='';
+ for(const p of rows){
+  if(p.category!==last){last=p.category;const tr=document.createElement('tr');tr.className='group-row';const td=document.createElement('td');td.colSpan=5;td.textContent=p.category.toUpperCase();tr.appendChild(td);body.appendChild(tr)}
+  const tr=document.createElement('tr');tr.className=qty.get(p.id)?'selected-row':'';
+  const name=document.createElement('td');name.textContent=p.name;const unit=document.createElement('td');unit.textContent=p.unit;const price=document.createElement('td');price.textContent=fmt(p.price);
+  const vol=document.createElement('td');const input=document.createElement('input');input.className='volume';input.type='number';input.inputMode='decimal';input.min='0';input.max='100000';input.step='any';input.value=qty.get(p.id)||'';input.placeholder='0';input.setAttribute('aria-label','Объём: '+p.name+', '+p.unit);vol.appendChild(input);
+  const sum=document.createElement('td');sum.textContent=qty.get(p.id)?fmt(p.price*qty.get(p.id)):'—';if(!qty.get(p.id))sum.className='zero-sum';
+  input.addEventListener('input',()=>{let v=Number(input.value);if(!Number.isFinite(v)||v<=0)qty.delete(p.id);else qty.set(p.id,Math.min(v,100000));sum.textContent=qty.get(p.id)?fmt(p.price*qty.get(p.id)):'—';sum.className=qty.get(p.id)?'':'zero-sum';tr.classList.toggle('selected-row',!!qty.get(p.id));drawTotal()});
+  tr.append(name,unit,price,vol,sum);body.appendChild(tr)
+ }
+ $('#priceEmpty').hidden=rows.length!==0;
+}
+function drawTotal(){let total=0,n=0;for(const p of prices){if(qty.has(p.id)){total+=p.price*qty.get(p.id);n++}}$('#estimateTotal').textContent=fmt(total);$('#estimateItems').textContent=n?n+' '+(n===1?'позиция':(n<5?'позиции':'позиций'))+' в расчёте':'Укажите объём хотя бы одной работы'}
+$('#priceSearch').addEventListener('input',drawPrices);catSelect.addEventListener('change',drawPrices);
+$('#clearEstimate').addEventListener('click',()=>{qty.clear();drawPrices();drawTotal()});
+$('#printEstimate').addEventListener('click',()=>{if(!qty.size){alert('Сначала укажите объём нужных работ в прайсе.');return}const oldSearch=$('#priceSearch').value,oldCat=catSelect.value;$('#priceSearch').value='';catSelect.value='all';drawPrices();window.print();$('#priceSearch').value=oldSearch;catSelect.value=oldCat;drawPrices()});
+drawPrices();drawTotal();
+const form=$('#contactForm');let currentLead='';
+form.addEventListener('submit',e=>{
+ e.preventDefault();let name=$('#leadName').value.trim(),phone=$('#leadPhone').value.trim(),service=$('#leadService').value,message=$('#leadMessage').value.trim();
+ if(!name&&!phone&&!message){$('#leadName').focus();return}
+ currentLead='Заявка на ремонт — МаксРемонт\n'+'Имя: '+(name||'не указано')+'\nТелефон: '+(phone||'не указан')+'\nУслуга: '+service+'\nЗадача: '+(message||'требуется обсуждение');
+ const selected=prices.filter(p=>qty.has(p.id));if(selected.length){currentLead+='\n\nПредварительная смета:\n'+selected.map(p=>p.name+' — '+qty.get(p.id)+' '+p.unit+' × '+fmt(p.price)+' = '+fmt(qty.get(p.id)*p.price)).join('\n')+'\nИтого: '+fmt(selected.reduce((s,p)=>s+qty.get(p.id)*p.price,0))+'\n(цены справочные, требуют подтверждения)'}
+ $('#leadText').textContent=currentLead;$('#leadResult').hidden=false;$('#leadResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('#copyLead').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentLead);$('#copyLead').textContent='Скопировано ✓'}catch(e){const t=$('#leadText');const s=window.getSelection(),r=document.createRange();r.selectNodeContents(t);s.removeAllRanges();s.addRange(r);$('#copyLead').textContent='Выделено — нажмите Ctrl+C'}});
+})();
+
+
+document.addEventListener('click', e => {const a=e.target.closest('a[href="#top"]');if(!a)return;e.preventDefault();document.getElementById('nav')?.classList.remove('open');const m=document.getElementById('menuToggle');m?.setAttribute('aria-expanded','false');m?.setAttribute('aria-label','Открыть меню');window.scrollTo({top:0,left:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
