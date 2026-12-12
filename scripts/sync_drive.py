@@ -174,8 +174,7 @@ def main():
                 "title": title[:120],
                 "category": category(root_name, title),
                 "description": "Фотографии выполненных работ: " + title + ".",
-                "images": [],
-                "folder": "https://drive.google.com/drive/folders/" + fid
+                "images": []
             }
             for item in files:
                 if int(item.get("size", "0")) > MAX_FILE_BYTES:
@@ -194,7 +193,7 @@ def main():
                 desired.update(paths.values())
                 project["images"].append({
                     **paths,
-                    "alt": title + " — " + item["name"]
+                    "alt": title + " — фото " + str(len(project["images"]) + 1)
                 })
             if project["images"]:
                 projects.append(project)
