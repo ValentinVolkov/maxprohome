@@ -5,7 +5,7 @@ window.MAX_SITE_CONTENT = {
       "category": "Демонтаж",
       "name": "Демонтаж плинтуса ПВХ (без сохранения)",
       "unit": "пог. м",
-      "price": 55,
+      "price": 57,
       "visible": true
     },
     {
