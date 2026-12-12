@@ -10,7 +10,7 @@ $$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('op
 
 // Render owner-editable content safely without HTML injection.
 const siteContent=window.MAX_SITE_CONTENT || {};
-const trimSpaces=s=>String(s||'').replace(/\\s+/g,' ').trim();
+const trimSpaces=s=>String(s||'').replace(/\s+/g,' ').trim();
 const textSelectors={
   hero_title:'.hero-text h1',
   hero_description:'.hero-text > p',
