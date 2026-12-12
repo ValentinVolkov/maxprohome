@@ -1,5 +1,39 @@
 # МаксРемонт — защищённая панель через Google Cloud Run
 
+## Автоматическое развёртывание из GitHub Actions
+
+Официальные Actions **уже подключены** в репозитории в файле
+[`.github/workflows/deploy-cloudrun.yml`](../.github/workflows/deploy-cloudrun.yml):
+
+- `google-github-actions/auth@v3` — безключевая аутентификация в Google Cloud через Workload Identity Federation.
+- `google-github-actions/deploy-cloudrun@v3` — развёртывание API из каталога `cloud-run-api`.
+
+Workflow запускается автоматически при изменениях в `cloud-run-api/**` либо вручную через **Actions → Deploy MaxRemont Admin API to Google Cloud Run → Run workflow**.
+
+Пока не указаны необходимые переменные, workflow безопасно пропустит развёртывание (проверка конфигурации завершится без ошибки). Основной сайт и синхронизация фотографий продолжат работать.
+
+### Переменные GitHub репозитория
+
+Откройте **GitHub → Settings → Secrets and variables → Actions → Variables** и создайте:
+
+| Variable | Пример / значение |
+| --- | --- |
+| `GCP_PROJECT_ID` | `your-google-cloud-project-id` |
+| `GCP_WIF_PROVIDER` | `projects/123456789/locations/global/workloadIdentityPools/github/providers/github` |
+| `GCP_DEPLOYER_SERVICE_ACCOUNT` | `maxremont-deploy@PROJECT_ID.iam.gserviceaccount.com` |
+| `GCP_RUNTIME_SERVICE_ACCOUNT` | `maxremont-editor@PROJECT_ID.iam.gserviceaccount.com` |
+| `GOOGLE_OAUTH_CLIENT_ID` | `123456789-xxx.apps.googleusercontent.com` |
+
+Нужно один раз создать Workload Identity Pool и OIDC provider для `https://token.actions.githubusercontent.com`, ограничить доверие именно `ValentinVolkov/maxprohome`, разрешить указанному GitHub principal использование сервисного аккаунта развёртывания (роль `roles/iam.workloadIdentityUser`), и выдать аккаунту развёртывания необходимые роли Cloud Run/сборки (`roles/run.admin`, `roles/iam.serviceAccountUser` на runtime identity, а также полномочия для Cloud Build/Artifact Registry при сборке из исходников). Конкретные дополнительные роли зависят от конфигурации проекта Google Cloud.
+
+Аккаунту `GCP_RUNTIME_SERVICE_ACCOUNT` предоставьте роль **Редактор** именно на Google Таблицу, а не на весь Google Cloud проект. Не выдавайте секретные JSON-ключи в GitHub.
+
+Для browser-based Google Sign-In Cloud Run API вызывается без Cloud Run IAM identity token, поэтому при **первом развёртывании** настройте разрешение публичного вызова Cloud Run на уровне IAM/Invoker (в зависимости от политик организации: например, разрешить вызовы `allUsers`). Это не даёт прав редактора: серверные `/api/*` требуют проверенный ID-токен Google Sign-In и адрес из allowlist. Workflow умышленно не меняет публичность Cloud Run при каждом деплое.
+
+После первого успешного деплоя вставьте в `assets/js/admin-config.js` выданный URL Cloud Run и `GOOGLE_OAUTH_CLIENT_ID`. Эти значения **не секреты**. Никаких JSON-ключей или OAuth Client Secret в этом файле быть не должно.
+
+---
+
 ## Что уже находится в GitHub
 
 - `/admin.html` — собственный интерфейс без iframe, с **Google Sign-In**.
