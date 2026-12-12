@@ -1,5 +1,26 @@
 # МаксРемонт — защищённая панель через Google Cloud Run
 
+## Быстрый запуск для проекта MaxRemont
+
+Project ID `maxremont`, номер `1041139105265`, OIDC provider `github-pool/github` и Google OAuth Client ID уже внесены в GitHub workflow. **Переменные GitHub теперь создавать не нужно.**
+
+На стороне Вашей сессии Google Cloud Shell остался один запуск команд:
+
+```bash
+curl -fsSLo /tmp/maxremont-setup.sh https://raw.githubusercontent.com/ValentinVolkov/maxprohome/main/cloud-run-api/setup-gcloud.sh && bash /tmp/maxremont-setup.sh
+```
+
+Скрипт проверяет пул, провайдера, сервисные аккаунты, включает нужные API и назначает точечные права WIF, развёртывания и сборки. Скрипт не деплоит Cloud Run и не размещает секретные ключи. Для назначения IAM-ролей аккаунту `studia182@gmail.com` потребуются соответствующие полномочия.
+
+После успеха запускайте вручную [Deploy MaxRemont Admin API to Google Cloud Run](https://github.com/ValentinVolkov/maxprohome/actions/workflows/deploy-cloudrun.yml) → **Run workflow**. Первый запуск сделан ручным преднамеренно, чтобы избежать ошибок до настройки IAM.
+
+Адрес Cloud Run из лога `Show Cloud Run address` нужно вписать в `assets/js/admin-config.js`, параметр `apiBase`. Google OAuth Client ID уже заполнен.
+
+**Примечание по безопасности:** лист «МаксРемонт» должен быть доступен runtime-аккаунту `maxremont-editor@maxremont.iam.gserviceaccount.com` как Редактор; аккаунт развёртывания `maxremont-deploy@maxremont.iam.gserviceaccount.com` не нуждается в доступе к содержимому таблицы.
+
+---
+
+
 ## Автоматическое развёртывание из GitHub Actions
 
 Официальные Actions **уже подключены** в репозитории в файле
