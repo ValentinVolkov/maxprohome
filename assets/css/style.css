@@ -140,3 +140,28 @@ body{isolation:isolate;background:#060b15}#fx{z-index:-1;pointer-events:none}bod
     bottom: max(12px, env(safe-area-inset-bottom)) !important;
   }
 }
+
+/* V11 — borderless fullscreen arrows and close control. */
+.gallery-dialog.expanded[open] .dialog-image-wrap > :is(#prevPhoto,#nextPhoto),
+.gallery-dialog:fullscreen .dialog-image-wrap > :is(#prevPhoto,#nextPhoto),
+.gallery-dialog.expanded[open] #exitPhotoScreen,
+.gallery-dialog:fullscreen #exitPhotoScreen {
+  border: 0 !important;
+  outline: 0;
+  box-shadow: none !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+.gallery-dialog.expanded[open] .dialog-image-wrap > :is(#prevPhoto,#nextPhoto):hover,
+.gallery-dialog:fullscreen .dialog-image-wrap > :is(#prevPhoto,#nextPhoto):hover,
+.gallery-dialog.expanded[open] #exitPhotoScreen:hover,
+.gallery-dialog:fullscreen #exitPhotoScreen:hover {
+  background: rgba(3,14,28,.32) !important;
+}
+.gallery-dialog.expanded[open] .dialog-image-wrap > :is(#prevPhoto,#nextPhoto):focus-visible,
+.gallery-dialog:fullscreen .dialog-image-wrap > :is(#prevPhoto,#nextPhoto):focus-visible,
+.gallery-dialog.expanded[open] #exitPhotoScreen:focus-visible,
+.gallery-dialog:fullscreen #exitPhotoScreen:focus-visible {
+  outline: 2px solid #80e7ff;
+  outline-offset: 3px;
+}
