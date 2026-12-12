@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#080c19">
+  <title>МаксРемонт — панель управления</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color-scheme:dark;background:#080c19;color:#eff8ff}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% -30%,#19507875,transparent 58%),#080c19}
+    .layout{display:flex;flex-direction:column;min-height:100dvh;padding:14px;gap:12px}
+    .header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 6px 12px;border-bottom:1px solid #335c75}
+    .brand{font-weight:900;letter-spacing:.07em;font-size:clamp(17px,2.4vw,23px)}
+    .brand b{color:#80e7ff}.brand small{display:block;color:#9bbbd0;font-size:11px;font-weight:400;letter-spacing:.17em;padding-top:5px}
+    .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 15px;border:1px solid #5588a4;background:#11263d;color:#d9f6ff;text-decoration:none;font-size:13px;border-radius:4px;transition:border-color .15s,background .15s}
+    .button:hover,.button:focus-visible{border-color:#80e7ff;background:#19435d}
+    .button.primary{background:#80e7ff;border-color:#80e7ff;color:#071521;font-weight:700}
+    .notice{font-size:12px;color:#a8bed2;line-height:1.55;padding:0 6px}
+    .frame-shell{position:relative;flex:1;min-height:550px;border:1px solid #39637b;background:#0a1322;overflow:hidden}
+    iframe{display:block;width:100%;height:100%;min-height:calc(100dvh - 180px);border:0;background:#fff}
+    .help{margin:0;font-size:12px;color:#a8bed2;padding:0 6px 6px;line-height:1.6}
+    @media(max-width:600px){.layout{padding:9px;gap:8px}.header{padding:7px 4px 10px}.actions{width:100%}.actions .button{flex:1}.frame-shell{min-height:65vh}iframe{min-height:calc(100dvh - 220px)}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header class="header">
+      <div class="brand">МАКС<b>РЕМОНТ</b><small>ПАНЕЛЬ УПРАВЛЕНИЯ</small></div>
+      <nav class="actions" aria-label="Навигация">
+        <a class="button" href="./">← На сайт</a>
+        <a class="button primary" href="https://script.google.com/macros/s/AKfycbwqsyN3QWm0jZRqyyZuPvh2Ds-bGnm8FYJykHg_q2Hk2XjKqlIT46yQPwj5qTOEdWf_5g/exec" target="_blank" rel="noopener noreferrer">Открыть редактор отдельно ↗</a>
+      </nav>
+    </header>
+    <div class="notice">Для изменения цен и текстов войдите под разрешённым Google-аккаунтом. Эта страница не предоставляет прав доступа: авторизация проверяется внутри Google Apps Script.</div>
+    <main class="frame-shell" aria-label="Редактор содержимого сайта">
+      <iframe
+        title="Защищённый редактор МаксРемонт — Google Apps Script"
+        src="https://script.google.com/macros/s/AKfycbwqsyN3QWm0jZRqyyZuPvh2Ds-bGnm8FYJykHg_q2Hk2XjKqlIT46yQPwj5qTOEdWf_5g/exec"
+        loading="eager"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="clipboard-read; clipboard-write"
+      ></iframe>
+    </main>
+    <p class="help">Если внутри рамки отображается ошибка входа Google, «Отказано в соединении» или пустая страница, используйте кнопку «Открыть редактор отдельно». Возможность встраивания зависит от Google Apps Script и настроек браузера.</p>
+  </div>
+</body>
+</html>
