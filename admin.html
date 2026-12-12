@@ -51,12 +51,12 @@
       <div class="logo">МАКС<b>РЕМОНТ</b> <span class="muted small">/ ADMIN</span></div>
       <div class="top-actions"><span class="muted small" id="identity">Не авторизованы</span><button type="button" id="signout" hidden>Выйти</button><a class="button" href="./">← На сайт</a></div>
     </header>
-    <div class="hero"><span class="tag">GOOGLE CLOUD / SECURE CONTENT EDITOR</span><h1>Управление<br><span style="color:var(--cyan)">сайтом.</span></h1><p>Прайс, услуги и тексты сохраняются в Google Sheets через защищённый API Google Cloud Run. Пароли, ключи Google и полномочия редактора не хранятся на сайте.</p></div>
+    <div class="hero"><span class="tag">CLOUDFLARE WORKERS / SECURE CONTENT EDITOR</span><h1>Управление<br><span style="color:var(--cyan)">сайтом.</span></h1><p>Прайс, услуги и тексты сохраняются в Google Sheets через защищённый API Cloudflare Workers. Пароли, ключи Google и полномочия редактора не хранятся на сайте.</p></div>
     <div id="message" class="message" role="status" aria-live="polite" hidden></div>
     <section class="panel login" id="loginPanel">
       <h2>Вход в панель</h2><p class="muted">Войдите под разрешённым Google-аккаунтом. Доступ подтверждает сервер, а не браузер.</p>
       <div id="googleButton"></div>
-      <p class="muted small" id="setupHint" hidden>Панель подготовлена, но ещё не подключена к Cloud Run. Владелец должен указать Cloud Run URL и Google OAuth Client ID в <code>assets/js/admin-config.js</code>.</p>
+      <p class="muted small" id="setupHint" hidden>Панель подготовлена, но ещё не подключена к Cloudflare Workers. Владелец должен указать Worker URL и Google OAuth Client ID в <code>assets/js/admin-config.js</code>.</p>
     </section>
     <section id="editor" hidden>
       <div class="tabs" role="tablist">
@@ -74,7 +74,7 @@
         <p class="note small" id="summary"></p>
       </div>
     </section>
-    <footer>MAXREMONT ADMIN · Вход через Google · Проверка прав на Cloud Run · Изменения публикуются по расписанию GitHub Actions.</footer>
+    <footer>MAXREMONT ADMIN · Вход через Google · Проверка прав на Cloudflare Workers · Изменения публикуются по расписанию GitHub Actions.</footer>
   </div>
   <dialog id="editDialog" aria-labelledby="modalHeading"><form id="editForm" class="modal"><h2 id="modalHeading">Редактирование</h2><div class="fields" id="fields"></div><div class="dialog-actions"><button type="button" id="cancel">Отмена</button><button type="submit" class="primary" id="save">Сохранить</button></div></form></dialog>
 <script>
@@ -120,7 +120,7 @@ $('#signout').addEventListener('click',()=>{
  idToken=null;records=[];setSignedIn(false);google.accounts.id.disableAutoSelect();message('Вы вышли из панели. Для входа выберите аккаунт Google.');
 });
 if(!api||!/^https:\/\//.test(api)||!clientId){
- $('#setupHint').hidden=false;message('Для запуска необходимо завершить настройку Google Cloud Run и OAuth.',true);
+ $('#setupHint').hidden=false;message('Для запуска необходимо завершить настройку Cloudflare Workers и Google OAuth.',true);
 }else if(window.google?.accounts?.id){
  google.accounts.id.initialize({client_id:clientId,callback:response=>login(response.credential),auto_select:false});
  google.accounts.id.renderButton($('#googleButton'),{theme:'filled_black',size:'large',text:'signin_with',shape:'rectangular'});
