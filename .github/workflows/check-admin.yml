@@ -1,0 +1,47 @@
+name: Check MaxRemont Admin API
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'admin.html'
+      - 'assets/js/admin-config.js'
+      - 'cloud-run-api/**'
+      - '.github/workflows/check-admin.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Python backend syntax
+        run: python3 -m py_compile cloud-run-api/main.py
+      - name: Validate embedded admin JavaScript syntax
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import html.parser
+          from pathlib import Path
+          class Collector(html.parser.HTMLParser):
+              inside = False
+              scripts = []
+              def handle_starttag(self, tag, attrs):
+                  self.inside = tag == "script" and not dict(attrs).get("src")
+              def handle_data(self, data):
+                  if self.inside:
+                      self.scripts.append(data)
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.inside = False
+          parser=Collector()
+          parser.feed(Path("admin.html").read_text(encoding="utf-8"))
+          content="\n".join(parser.scripts)
+          if "window.addEventListener" not in content:
+              raise SystemExit("Admin script is missing")
+          Path("/tmp/maxremont_admin_check.js").write_text(content, encoding="utf-8")
+          PY
+          node --check /tmp/maxremont_admin_check.js
