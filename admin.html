@@ -42,8 +42,7 @@
     [hidden]{display:none!important}
     @media(max-width:620px){.layout{padding:12px}.hero{padding:26px 0 16px}.panel{padding:12px}.fields{grid-template-columns:1fr}}
   </style>
-  <script defer src="assets/js/admin-config.js"></script>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  
 </head>
 <body>
   <div class="layout">
@@ -51,12 +50,14 @@
       <div class="logo">МАКС<b>РЕМОНТ</b> <span class="muted small">/ ADMIN</span></div>
       <div class="top-actions"><span class="muted small" id="identity">Не авторизованы</span><button type="button" id="signout" hidden>Выйти</button><a class="button" href="./">← На сайт</a></div>
     </header>
-    <div class="hero"><span class="tag">CLOUDFLARE WORKERS / SECURE CONTENT EDITOR</span><h1>Управление<br><span style="color:var(--cyan)">сайтом.</span></h1><p>Прайс, услуги и тексты сохраняются в Google Sheets через защищённый API Cloudflare Workers. Пароли, ключи Google и полномочия редактора не хранятся на сайте.</p></div>
+    <div class="hero"><span class="tag">GITHUB CMS / DIRECT CONTENT EDITOR</span><h1>Управление<br><span style="color:var(--cyan)">сайтом.</span></h1><p>Прайс, услуги и тексты сохраняются напрямую в GitHub. После публикации изменений сайт обновляется автоматически — без Google Sheets, Cloudflare и отдельного сервера.</p></div>
     <div id="message" class="message" role="status" aria-live="polite" hidden></div>
     <section class="panel login" id="loginPanel">
-      <h2>Вход в панель</h2><p class="muted">Войдите под разрешённым Google-аккаунтом. Доступ подтверждает сервер, а не браузер.</p>
-      <div id="googleButton"></div>
-      <p class="muted small" id="setupHint" hidden>Панель подготовлена, но ещё не подключена к Cloudflare Workers. Владелец должен указать Worker URL и Google OAuth Client ID в <code>assets/js/admin-config.js</code>.</p>
+      <h2>Подключение GitHub</h2>
+      <p class="muted">Для редактирования нужен GitHub Fine-grained Personal Access Token с доступом <strong>Contents: Read and write</strong> только к репозиторию <code>ValentinVolkov/maxprohome</code>.</p>
+      <div class="field" style="width:min(590px,100%)"><label for="githubToken">GitHub Token</label><input id="githubToken" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></div>
+      <button type="button" class="primary" id="connect">Войти через GitHub Token</button>
+      <p class="muted small">Токен хранится только в памяти этой вкладки. Не отправляйте его в чат и не сохраняйте на сайте. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Создать ограниченный токен GitHub</a>.</p>
     </section>
     <section id="editor" hidden>
       <div class="tabs" role="tablist">
@@ -74,114 +75,46 @@
         <p class="note small" id="summary"></p>
       </div>
     </section>
-    <footer>MAXREMONT ADMIN · Вход через Google · Проверка прав на Cloudflare Workers · Изменения публикуются по расписанию GitHub Actions.</footer>
+    <footer>MAXREMONT ADMIN · GitHub CMS · Изменения публикуются через GitHub Pages · Без стороннего API.</footer>
   </div>
   <dialog id="editDialog" aria-labelledby="modalHeading"><form id="editForm" class="modal"><h2 id="modalHeading">Редактирование</h2><div class="fields" id="fields"></div><div class="dialog-actions"><button type="button" id="cancel">Отмена</button><button type="submit" class="primary" id="save">Сохранить</button></div></form></dialog>
 <script>
 window.addEventListener('load',()=>{
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const cfg=window.MAX_ADMIN_CONFIG||{},api=String(cfg.apiBase||'').replace(/\/$/,'');
-const clientId=String(cfg.googleClientId||'').trim();
+const repo='ValentinVolkov/maxprohome';
+const file='assets/js/site-content.js';
+const api='https://api.github.com/repos/'+repo;
 const sections={prices:'Прайс',services:'Услуги',texts:'Тексты сайта'};
-let idToken=null,section='prices',records=[],headers=[],editing=null,busy=false;
+const columns={
+ prices:[['category','Категория'],['name','Название работы'],['unit','Ед.'],['price','Цена, ₽'],['visible','Показывать']],
+ services:[['order','Порядок'],['title','Услуга'],['description','Описание'],['visible','Показывать']],
+ texts:[['key','Ключ'],['value','Текст']]
+};
+const allowedTexts=new Set(['hero_title','hero_description','services_title','services_description','portfolio_title','portfolio_description','steps_title','pricing_title','contact_title','contact_description']);
+let token='',branch='main',sha='',snapshot=null,section='prices',records=[],headers=[],editing=null,busy=false;
+const prefix='// Managed by MaxRemont GitHub CMS. Do not edit by hand.\nwindow.MAX_SITE_CONTENT = ';
 function message(s,error=false){const el=$('#message');el.textContent=s;el.hidden=!s;el.classList.toggle('error',error)}
 function setBusy(value){busy=value;$$('button').forEach(b=>b.disabled=value);if(!value)$('#add').disabled=section==='texts'}
 function setSignedIn(ok){$('#loginPanel').hidden=ok;$('#editor').hidden=!ok;$('#signout').hidden=!ok;if(!ok)$('#identity').textContent='Не авторизованы'}
-async function call(path,method='GET',body){
- if(!idToken)throw Error('Для редактирования необходим вход через Google.');
- const res=await fetch(api+path,{
-   method,
-   mode:'cors',
-   cache:'no-store',
-   credentials:'omit',
-   headers:{Authorization:'Bearer '+idToken,...(body?{'Content-Type':'application/json'}:{})},
-   ...(body?{body:JSON.stringify(body)}:{})
- });
- let result={};try{result=await res.json()}catch{}
- if(!res.ok){
-   if(res.status===401){idToken=null;setSignedIn(false)}
-   throw Error(result.error||('Ошибка сервера '+res.status));
- }
- return result;
-}
-async function login(credential){
- idToken=credential;
- setBusy(true);message('Проверяем права Google-аккаунта…');
- try{
-   const user=await call('/api/me');
-   $('#identity').textContent=user.email;
-   setSignedIn(true);message('');
-   await load();
- }catch(e){idToken=null;setSignedIn(false);message(e.message,true)}
- finally{setBusy(false)}
-}
-$('#signout').addEventListener('click',()=>{
- idToken=null;records=[];setSignedIn(false);google.accounts.id.disableAutoSelect();message('Вы вышли из панели. Для входа выберите аккаунт Google.');
-});
-if(!api||!/^https:\/\//.test(api)||!clientId){
- $('#setupHint').hidden=false;message('Для запуска необходимо завершить настройку Cloudflare Workers и Google OAuth.',true);
-}else if(window.google?.accounts?.id){
- google.accounts.id.initialize({client_id:clientId,callback:response=>login(response.credential),auto_select:false});
- google.accounts.id.renderButton($('#googleButton'),{theme:'filled_black',size:'large',text:'signin_with',shape:'rectangular'});
-}else{message('Не удалось загрузить Google Sign-In. Проверьте блокировщики и соединение.',true)}
-async function load(){
- setBusy(true);message('');
- try{
-  const result=await call('/api/'+section);
-  records=result.items||[];headers=result.headers||[];
-  render();
- }catch(e){message(e.message,true)}
- finally{setBusy(false)}
-}
-function render(){
- $('#heading').textContent=sections[section];const term=$('#search').value.toLocaleLowerCase('ru').trim();
- const show=records.filter(r=>r.values.some(v=>String(v).toLocaleLowerCase('ru').includes(term)));
- const h=$('#thead'),b=$('#tbody');h.replaceChildren();b.replaceChildren();
- const tr=document.createElement('tr');headers.forEach(t=>{const th=document.createElement('th');th.textContent=t;tr.append(th)});
- const th=document.createElement('th');th.textContent='Действия';tr.append(th);h.append(tr);
- for(const rec of show){
-  const tr=document.createElement('tr');
-  rec.values.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
-  const td=document.createElement('td');const button=document.createElement('button');button.textContent='Изменить';button.type='button';
-  button.addEventListener('click',()=>edit(rec));td.append(button);tr.append(td);b.append(tr);
- }
- $('#summary').textContent='Показано '+show.length+' из '+records.length+'. Изменения сохраняются в Google Sheets и публикуются после синхронизации GitHub.';
- $('#add').hidden=section==='texts';
-}
-function field(name,value,i){
- const wrapper=document.createElement('div');wrapper.className='field';
- if(['Описание','Текст','Название работы'].includes(name))wrapper.classList.add('long');
- const label=document.createElement('label');label.textContent=name;wrapper.append(label);
- let input;
- if(name==='Показывать'){input=document.createElement('select');['Да','Нет'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;input.append(o)});input.value=value||'Да'}
- else if(name==='Описание'||name==='Текст'){input=document.createElement('textarea');input.value=value}
- else{input=document.createElement('input');input.type=['Цена, ₽','Порядок'].includes(name)?'number':'text';input.value=value;if(input.type==='number'){input.min='0';input.step=name==='Цена, ₽'?'0.01':'1'}}
- if(section==='texts'&&i===0)input.readOnly=true;
- input.dataset.index=i;input.setAttribute('aria-label',name);wrapper.append(input);return wrapper;
-}
-function edit(item){
- editing=item||null;$('#modalHeading').textContent=item?'Изменить запись':'Добавить запись';
- $('#fields').replaceChildren();const values=item?item.values:headers.map(h=>h==='Показывать'?'Да':h==='Порядок'?String(records.length+1):'');
- headers.forEach((h,i)=>$('#fields').append(field(h,String(values[i]??''),i)));
- $('#editDialog').showModal();
-}
+function encodeUtf8(text){const bytes=new TextEncoder().encode(text);let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.slice(i,i+8192));return btoa(raw)}
+function decodeUtf8(base64){const raw=atob(base64.replace(/\s/g,''));const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
+function parseSite(text){const start=text.indexOf('window.MAX_SITE_CONTENT');if(start<0)throw Error('Файл данных сайта имеет неизвестный формат.');const eq=text.indexOf('=',start);const last=text.lastIndexOf(';');if(eq<0||last<=eq)throw Error('Ошибка формата данных сайта.');const obj=JSON.parse(text.slice(eq+1,last).trim());if(!Array.isArray(obj.prices)||!Array.isArray(obj.services)||!obj.texts||typeof obj.texts!=='object')throw Error('Не удалось проверить структуру данных сайта.');return obj}
+async function github(path,method='GET',body){if(!token)throw Error('Введите GitHub Token.');const res=await fetch(api+path,{method,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});const result=await res.json().catch(()=>({}));if(!res.ok){if(res.status===401){token='';setSignedIn(false)}if(res.status===403)throw Error('GitHub отклонил запрос (403). Проверьте права Contents: Read and write, доступ к репозиторию и лимиты API.');if(res.status===409||res.status===422)throw Error('Файл изменился в GitHub. Обновите содержимое перед сохранением.');throw Error('Ошибка GitHub '+res.status+': '+String(result.message||'Запрос не выполнен').slice(0,200))}return result}
+async function fetchSnapshot(){const r=await github('/contents/'+file+'?ref='+encodeURIComponent(branch));if(r.type!=='file'||!r.content||!r.sha)throw Error('GitHub не вернул содержимое файла.');sha=r.sha;snapshot=parseSite(decodeUtf8(r.content));return snapshot}
+function itemsForSection(){if(section==='prices')return snapshot.prices.map((x,i)=>({row:i,values:[x.category,x.name,x.unit,String(x.price),x.visible===false?'Нет':'Да']}));if(section==='services')return snapshot.services.map((x,i)=>({row:i,values:[String(x.order),x.title,x.description,x.visible===false?'Нет':'Да']}));return Object.entries(snapshot.texts).filter(([k])=>allowedTexts.has(k)).map(([key,value])=>({row:key,values:[key,value]}))}
+function render(){const term=$('#search').value.toLocaleLowerCase('ru').trim();const shown=records.filter(r=>r.values.some(v=>String(v).toLocaleLowerCase('ru').includes(term)));$('#heading').textContent=sections[section];const head=$('#thead'),body=$('#tbody');head.replaceChildren();body.replaceChildren();const tr=document.createElement('tr');headers.forEach(t=>{const th=document.createElement('th');th.textContent=t;tr.append(th)});const th=document.createElement('th');th.textContent='Действия';tr.append(th);head.append(tr);for(const r of shown){const tr=document.createElement('tr');for(const v of r.values){const td=document.createElement('td');td.textContent=v;tr.append(td)}const td=document.createElement('td');const btn=document.createElement('button');btn.textContent='Изменить';btn.type='button';btn.addEventListener('click',()=>edit(r));td.append(btn);tr.append(td);body.append(tr)}$('#summary').textContent='Показано '+shown.length+' из '+records.length+'. Сохранение создаёт коммит в GitHub и запускает публикацию сайта.';$('#add').hidden=section==='texts'}
+function showSection(){headers=columns[section].map(x=>x[1]);records=itemsForSection();render()}
+async function load(){setBusy(true);message('Загружаем данные из GitHub…');try{await fetchSnapshot();showSection();message('')}catch(e){message(e.message,true)}finally{setBusy(false)}}
+async function connect(){const value=$('#githubToken').value.trim();if(!value){message('Введите GitHub Token.',true);return}token=value;$('#githubToken').value='';setBusy(true);message('Проверяем доступ к GitHub…');try{const user=await github('/../../user');const grant=await github('/collaborators/'+encodeURIComponent(user.login)+'/permission');if(!['admin','write','maintain'].includes(grant.permission))throw Error('У аккаунта нет прав записи в репозиторий.');$('#identity').textContent=user.login;setSignedIn(true);await load()}catch(e){token='';setSignedIn(false);message(e.message,true)}finally{setBusy(false)}}
+function field(name,value,i){const wrap=document.createElement('div');wrap.className='field';if(['Описание','Текст','Название работы'].includes(name))wrap.classList.add('long');const lab=document.createElement('label');lab.textContent=name;wrap.append(lab);let el;if(name==='Показывать'){el=document.createElement('select');['Да','Нет'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.append(o)});el.value=value||'Да'}else if(name==='Описание'||name==='Текст'){el=document.createElement('textarea');el.value=value}else{el=document.createElement('input');el.type=['Цена, ₽','Порядок'].includes(name)?'number':'text';el.value=value;if(el.type==='number'){el.min='0';el.step=name==='Цена, ₽'?'0.01':'1'}}if(section==='texts'&&i===0)el.readOnly=true;el.dataset.index=i;el.setAttribute('aria-label',name);wrap.append(el);return wrap}
+function edit(item){editing=item||null;$('#modalHeading').textContent=item?'Изменить запись':'Добавить запись';$('#fields').replaceChildren();const values=item?item.values:headers.map(h=>h==='Показывать'?'Да':h==='Порядок'?String(records.length+1):'');headers.forEach((h,i)=>$('#fields').append(field(h,String(values[i]??''),i)));$('#editDialog').showModal()}
+function cleanValues(values){const v=values.map(x=>String(x).trim());if(v.some(x=>x.length>2000))throw Error('Слишком длинное значение. Максимум 2000 символов.');if(section==='prices'){if(!v[0]||!v[1]||!v[2])throw Error('Заполните категорию, название и единицу.');const n=Number(v[3].replace(/\s/g,'').replace(',','.'));if(!Number.isFinite(n)||n<0||n>100000000||!v[3])throw Error('Неверная цена.');return {category:v[0],name:v[1],unit:v[2],price:n,visible:v[4]==='Да'}}if(section==='services'){const order=Number(v[0]);if(!Number.isInteger(order)||order<0||order>99999||!v[1])throw Error('Заполните порядок и название.');return {order,title:v[1],description:v[2],visible:v[3]==='Да'}}if(!allowedTexts.has(v[0])||!v[1]||(editing&&v[0]!==editing.row))throw Error('Некорректный ключ или текст.');return {key:v[0],value:v[1]}}
+async function persist(updated){const serialized=prefix+JSON.stringify(updated,null,2)+';\n';const content=encodeUtf8(serialized);await github('/contents/'+file,'PUT',{message:'Update '+sections[section]+' via MaxRemont CMS',content,sha,branch});snapshot=updated}
+$('#connect').addEventListener('click',connect);$('#githubToken').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();connect()}});$('#signout').addEventListener('click',()=>{token='';snapshot=null;sha='';setSignedIn(false);records=[];message('Вы вышли. Токен удалён из памяти вкладки.')});
 $('#cancel').addEventListener('click',()=>$('#editDialog').close());
-$('#editForm').addEventListener('submit',async e=>{
- e.preventDefault();if(busy)return;
- const values=$$('#fields [data-index]').sort((a,b)=>Number(a.dataset.index)-Number(b.dataset.index)).map(el=>el.value.trim());
- setBusy(true);
- try{
-  if(editing)await call('/api/'+section+'/'+editing.row,'PUT',{values,revision:editing.revision});
-  else await call('/api/'+section,'POST',{values});
-  $('#editDialog').close();await load();message('Изменения сохранены в Google Sheets.');
- }catch(err){message(err.message,true)}
- finally{setBusy(false)}
-});
-$$('[data-section]').forEach(button=>button.addEventListener('click',()=>{
- if(busy)return;section=button.dataset.section;$$('[data-section]').forEach(x=>x.setAttribute('aria-selected',String(x===button)));
- $('#search').value='';load();
-}));
+$('#editForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const values=$$('#fields [data-index]').sort((a,b)=>Number(a.dataset.index)-Number(b.dataset.index)).map(el=>el.value.trim());setBusy(true);try{const value=cleanValues(values);const updated=structuredClone(snapshot);if(section==='prices'||section==='services'){const target=updated[section];if(editing)target[editing.row]=value;else target.push(value)}else updated.texts[value.key]=value.value;await persist(updated);$('#editDialog').close();showSection();message('Сохранено в GitHub. GitHub Pages опубликует изменения автоматически.')}catch(err){message(err.message,true)}finally{setBusy(false)}});
+$$('[data-section]').forEach(button=>button.addEventListener('click',()=>{if(busy)return;section=button.dataset.section;$$('[data-section]').forEach(x=>x.setAttribute('aria-selected',String(x===button)));$('#search').value='';showSection()}));
 $('#refresh').addEventListener('click',load);$('#add').addEventListener('click',()=>edit(null));$('#search').addEventListener('input',render);
 });
 </script>
