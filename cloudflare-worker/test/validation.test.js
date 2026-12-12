@@ -39,7 +39,7 @@ test("API refuses unauthenticated requests", async () => {
   const { default: worker } = await import("../src/index.js");
   const env = {
     SHEET_ID: "test", GOOGLE_OAUTH_CLIENT_ID: "test",
-    EDITOR_EMAILS: "editor@example.com", GOOGLE_SERVICE_ACCOUNT_JSON: "{}"
+    EDITOR_EMAILS: "editor@example.com", GAS_WEB_APP_URL: "https://script.google.com/macros/s/test/exec", GAS_BRIDGE_SECRET: "test-secret"
   };
   const response = await worker.fetch(new Request("https://worker.example/api/prices"), env);
   assert.equal(response.status, 401);
@@ -59,4 +59,15 @@ test("CORS allows approved origin for preflight only", async () => {
   }), {});
   assert.equal(response.status, 204);
   assert.equal(response.headers.get("access-control-allow-origin"), "https://valentinvolkov.github.io");
+});
+
+test("health reports configuration when Apps Script bridge is configured", async () => {
+  const { default: worker } = await import("../src/index.js");
+  const env = {
+    SHEET_ID: "test", GOOGLE_OAUTH_CLIENT_ID: "test", EDITOR_EMAILS: "editor@example.com",
+    GAS_WEB_APP_URL: "https://script.google.com/macros/s/test/exec",
+    GAS_BRIDGE_SECRET: "a-valid-test-secret-not-in-production"
+  };
+  const response = await worker.fetch(new Request("https://worker.example/health"), env);
+  assert.deepEqual(await response.json(), { status: "ok", configured: true });
 });
