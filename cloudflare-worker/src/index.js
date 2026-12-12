@@ -1,4 +1,4 @@
-import { createRemoteJWKSet, jwtVerify, SignJWT, importPKCS8 } from "jose";
+import { createRemoteJWKSet, jwtVerify } from "jose";
 
 // Public Google signing keys. jose validates RS256 signature, aud, iss, exp, nbf.
 const googleKeys = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
@@ -12,10 +12,6 @@ const TEXT_KEYS = new Set([
   "portfolio_title", "portfolio_description", "steps_title", "pricing_title",
   "contact_title", "contact_description"
 ]);
-const SHEET_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
-const GOOGLE_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
-const GOOGLE_SHEETS_BASE = "https://sheets.googleapis.com/v4/spreadsheets/";
-let googleAccessTokenCache = null;
 
 class ApiError extends Error {
   constructor(message, status = 400) {
@@ -67,7 +63,7 @@ function wrapResponse(response, request, env) {
 
 function requireConfig(env) {
   if (!env.SHEET_ID || !env.GOOGLE_OAUTH_CLIENT_ID || !env.EDITOR_EMAILS ||
-      !env.GOOGLE_SERVICE_ACCOUNT_JSON) {
+      !env.GAS_WEB_APP_URL || !env.GAS_BRIDGE_SECRET) {
     throw new ApiError("Worker ещё не настроен: проверьте Cloudflare secrets и variables.", 503);
   }
 }
@@ -101,66 +97,57 @@ async function authenticate(request, env) {
   return { email, sub: claims.sub };
 }
 
-function getServiceAccount(env) {
-  let service;
+/**
+ * Apps Script executes with the sheet owner's Google permissions.
+ * Cloudflare never holds a Google service-account key.
+ * A short-lived HMAC signed request + replay nonce authenticates Worker to GAS.
+ */
+async function bridgeRequest(env, method, rawRange, values, expectedRevision) {
+  let endpoint;
   try {
-    service = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON);
+    endpoint = new URL(env.GAS_WEB_APP_URL);
   } catch {
-    throw new ApiError("Некорректный секрет Google Service Account", 503);
+    throw new ApiError("Укажите правильный GAS_WEB_APP_URL в Cloudflare Secrets", 503);
   }
-  // Explicit field-name diagnostics; never echo key material or its values.
-  const required = ["type", "client_email", "private_key", "private_key_id"];
-  const missing = required.filter(field => typeof service?.[field] !== "string" ||
-    service[field].trim() === "");
-  if (missing.length || service.type !== "service_account") {
-    const hint = service?.type === "authorized_user" || service?.web || service?.installed
-      ? " Загружен OAuth client JSON, а нужен JSON-ключ Service Account."
-      : "";
-    const details = missing.length ? " Отсутствуют поля: " + missing.join(", ") + "." : "";
-    throw new ApiError("Неверный GOOGLE_SERVICE_ACCOUNT_JSON." + details + hint +
-      " Проверьте Cloudflare Secret: вставьте полный JSON-ключ сервисного аккаунта, не OAuth Client ID.", 503);
+  if (endpoint.origin !== "https://script.google.com" ||
+      !/^\/macros\/s\/[^/]+\/exec$/.test(endpoint.pathname)) {
+    throw new ApiError("GAS_WEB_APP_URL должен указывать на опубликованный Apps Script /exec", 503);
   }
-  return service;
-}
-
-async function googleAccessToken(env) {
-  const svc = getServiceAccount(env);
-  const now = Math.floor(Date.now() / 1000);
-  if (googleAccessTokenCache?.email === svc.client_email && googleAccessTokenCache.expires > now + 90) {
-    return googleAccessTokenCache.value;
-  }
-  let privateKey;
-  try {
-    privateKey = await importPKCS8(svc.private_key, "RS256");
-  } catch {
-    throw new ApiError("Сервисный ключ Google не читается", 503);
-  }
-  const assertion = await new SignJWT({
-    scope: SHEET_SCOPE
-  }).setProtectedHeader({ alg: "RS256", typ: "JWT", kid: svc.private_key_id })
-    .setIssuer(svc.client_email).setSubject(svc.client_email)
-    .setAudience(GOOGLE_TOKEN_ENDPOINT).setIssuedAt(now).setExpirationTime(now + 3500)
-    .sign(privateKey);
-
-  const response = await fetch(GOOGLE_TOKEN_ENDPOINT, {
-    method: "POST",
-    headers: { "content-type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion
-    })
+  const payload = JSON.stringify({
+    ts: Date.now(),
+    nonce: crypto.randomUUID(),
+    method,
+    range: rawRange,
+    ...(values ? { values } : {}),
+    ...(expectedRevision ? { expectedRevision } : {})
   });
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok || !result.access_token) {
-    console.error("Google OAuth token exchange returned", response.status);
-    throw new ApiError("Google не выдал токен доступа к таблице", 503);
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", encoder.encode(env.GAS_BRIDGE_SECRET),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, encoder.encode(payload));
+  const signature = Array.from(new Uint8Array(mac),
+    x => x.toString(16).padStart(2, "0")).join("");
+  let response;
+  try {
+    response = await fetch(endpoint.toString(), {
+      method: "POST",
+      headers: { "content-type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ payload, signature }),
+      redirect: "follow"
+    });
+  } catch {
+    throw new ApiError("Google Apps Script недоступен. Проверьте развертывание веб-приложения.", 502);
   }
-  googleAccessTokenCache = {
-    email: svc.client_email,
-    value: result.access_token,
-    expires: now + Math.min(Number(result.expires_in) || 3500, 3500)
-  };
-  return result.access_token;
+  const body = await response.json().catch(() => null);
+  if (!response.ok || !body || typeof body.ok !== "boolean") {
+    throw new ApiError("Apps Script вернул некорректный ответ. Проверьте URL /exec и доступ «Все».", 502);
+  }
+  if (!body.ok) {
+    const status = body.code === "CONFLICT" ? 409 :
+      body.code === "UNAUTHORIZED" ? 503 : 502;
+    throw new ApiError(String(body.error || "Ошибка Google Apps Script").slice(0, 250), status);
+  }
+  return body;
 }
 
 function section(name) {
@@ -173,26 +160,24 @@ function range(tab, cells) {
 }
 
 async function sheetsRequest(env, method, suffix, body) {
-  const token = await googleAccessToken(env);
-  const res = await fetch(GOOGLE_SHEETS_BASE + encodeURIComponent(env.SHEET_ID) + suffix, {
-    method,
-    headers: {
-      authorization: "Bearer " + token,
-      ...(body ? { "content-type": "application/json" } : {})
-    },
-    ...(body ? { body: JSON.stringify(body) } : {})
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    console.error("Google Sheets error status", res.status);
-    if (res.status === 401 || res.status === 403) {
-      googleAccessTokenCache = null;
-      throw new ApiError("Сервисному аккаунту нужен доступ редактора к таблице и включённый Google Sheets API", 503);
-    }
-    if (res.status === 404) throw new ApiError("Google Таблица не найдена или недоступна", 503);
-    throw new ApiError("Ошибка Google Sheets API", 502);
+  const match = /^\/values\/([^?]+)/.exec(suffix);
+  if (!match) throw new ApiError("Некорректный диапазон таблицы", 500);
+  const append = match[1].endsWith(":append");
+  const encoded = append ? match[1].slice(0, -":append".length) : match[1];
+  let rawRange;
+  try {
+    rawRange = decodeURIComponent(encoded);
+  } catch {
+    throw new ApiError("Некорректный диапазон таблицы", 500);
   }
-  return data;
+  const validRanges = /^'(Прайс|Услуги|Тексты)'!(?:A[1-9]\d*:[A-E][1-9]\d*|A:[A-E])$/;
+  if (!validRanges.test(rawRange)) throw new ApiError("Запрещённый диапазон таблицы", 400);
+  const action = method === "GET" ? "READ" :
+    method === "PUT" && !append ? "WRITE" :
+    method === "POST" && append ? "APPEND" : null;
+  if (!action) throw new ApiError("Запрещённая операция с таблицей", 405);
+  const result = await bridgeRequest(env, action, rawRange, body?.values, body?.expectedRevision);
+  return action === "READ" ? { values: result.values || [] } : result;
 }
 
 async function getValues(env, tab, cells) {
@@ -287,7 +272,8 @@ async function writeSection(env, name, row, request, identity) {
     "?valueInputOption=RAW", {
       range: "'" + spec.tab + "'!" + cells,
       majorDimension: "ROWS",
-      values: [values]
+      values: [values],
+      expectedRevision: body.revision
     });
   console.log("Admin updated", name, "row", row, "by", identity.email);
   return json({ ok: true });
@@ -321,7 +307,7 @@ export async function handle(request, env) {
     return json({
       status: "ok",
       configured: Boolean(env.SHEET_ID && env.GOOGLE_OAUTH_CLIENT_ID &&
-        env.EDITOR_EMAILS && env.GOOGLE_SERVICE_ACCOUNT_JSON)
+        env.EDITOR_EMAILS && env.GAS_WEB_APP_URL && env.GAS_BRIDGE_SECRET)
     });
   }
   if (!url.pathname.startsWith("/api/")) throw new ApiError("Маршрут не найден", 404);
