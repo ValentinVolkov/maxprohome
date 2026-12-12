@@ -223,3 +223,48 @@ body{font-size:17px;line-height:1.75;color:#edf4ff}
   .contact-copy>p{font-size:16px}
   .btn{font-size:15px;white-space:normal}
 }
+
+/* V13 — luminous freehand brush integrated with the effects toggle. */
+#paintLayer{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:39;
+  pointer-events:none;
+  background:transparent;
+}
+#clearPainting{
+  position:fixed;
+  left:max(16px,env(safe-area-inset-left));
+  bottom:max(18px,env(safe-area-inset-bottom));
+  z-index:41;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:42px;
+  padding:10px 15px;
+  border:1px solid #80e7ff90;
+  border-radius:5px;
+  background:#061725eb;
+  color:#edfbff;
+  font:700 14px/1.3 'Manrope',Arial,sans-serif;
+  box-shadow:0 6px 24px #0009;
+  cursor:pointer;
+  backdrop-filter:blur(10px);
+}
+#clearPainting:hover{background:#163b57}
+#clearPainting[hidden]{display:none!important}
+body.is-painting,body.is-painting *{
+  user-select:none!important;
+  -webkit-user-select:none!important;
+}
+@media(max-width:620px){
+  #clearPainting{
+    left:max(10px,env(safe-area-inset-left));
+    bottom:max(10px,env(safe-area-inset-bottom));
+    min-height:40px;
+    font-size:13px;
+    padding:9px 12px;
+  }
+}
