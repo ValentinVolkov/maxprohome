@@ -279,7 +279,7 @@ async function sendLead(e){
    notify('Нет подтверждения доставки. Проверьте соединение и не отправляйте повторно, пока не убедитесь, что письмо не пришло.',true);
   else notify(err.message||'Не удалось отправить заявку. Попробуйте позже.',true);
  }finally{
-  clearTimeout(timer);sending=false;submit.disabled=false;submit.innerHTML=label;resetChallenge();
+  clearTimeout(timer);sending=false;submit.disabled=true;submit.innerHTML=label;resetChallenge();
  }
 }
 form.addEventListener('submit',sendLead);
