@@ -6,47 +6,183 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#080c19">
-  <title>МаксРемонт — панель управления</title>
+  <title>МаксРемонт — защищённый редактор</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <style>
-    :root{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color-scheme:dark;background:#080c19;color:#eff8ff}
+    :root{font:14px/1.5 system-ui,-apple-system,Arial,sans-serif;color-scheme:dark;--bg:#060b17;--panel:#0d192d;--line:#305575;--cyan:#80e7ff;--txt:#e8f4ff;--muted:#9bb2c9;background:var(--bg);color:var(--txt)}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% -30%,#19507875,transparent 58%),#080c19}
-    .layout{display:flex;flex-direction:column;min-height:100dvh;padding:14px;gap:12px}
-    .header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 6px 12px;border-bottom:1px solid #335c75}
-    .brand{font-weight:900;letter-spacing:.07em;font-size:clamp(17px,2.4vw,23px)}
-    .brand b{color:#80e7ff}.brand small{display:block;color:#9bbbd0;font-size:11px;font-weight:400;letter-spacing:.17em;padding-top:5px}
-    .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 15px;border:1px solid #5588a4;background:#11263d;color:#d9f6ff;text-decoration:none;font-size:13px;border-radius:4px;transition:border-color .15s,background .15s}
-    .button:hover,.button:focus-visible{border-color:#80e7ff;background:#19435d}
-    .button.primary{background:#80e7ff;border-color:#80e7ff;color:#071521;font-weight:700}
-    .notice{font-size:12px;color:#a8bed2;line-height:1.55;padding:0 6px}
-    .frame-shell{position:relative;flex:1;min-height:550px;border:1px solid #39637b;background:#0a1322;overflow:hidden}
-    iframe{display:block;width:100%;height:100%;min-height:calc(100dvh - 180px);border:0;background:#fff}
-    .help{margin:0;font-size:12px;color:#a8bed2;padding:0 6px 6px;line-height:1.6}
-    @media(max-width:600px){.layout{padding:9px;gap:8px}.header{padding:7px 4px 10px}.actions{width:100%}.actions .button{flex:1}.frame-shell{min-height:65vh}iframe{min-height:calc(100dvh - 220px)}}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -15%,#194c7070,transparent 58%),repeating-linear-gradient(90deg,transparent 0 59px,#80e7ff08 60px),var(--bg)}
+    .layout{max-width:1260px;margin:auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+    .logo{font-size:21px;font-weight:900;letter-spacing:1px}.logo b{color:var(--cyan)}
+    a{color:var(--cyan)}
+    button,.button{color:var(--txt);border:1px solid var(--line);background:#142741;border-radius:4px;padding:10px 15px;font:inherit;cursor:pointer;text-decoration:none}
+    button:hover,.button:hover{border-color:var(--cyan)}button:disabled{opacity:.5;cursor:default}
+    button.primary,.tabs button[aria-selected="true"]{color:#071322;background:var(--cyan);border-color:var(--cyan);font-weight:750}
+    .hero{padding:42px 0 20px}.tag{font:12px monospace;color:var(--cyan);letter-spacing:2px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.04;margin:14px 0}.hero p{color:var(--muted);max-width:790px}
+    .panel{border:1px solid var(--line);background:#0b182ae8;padding:22px;border-radius:7px}.panel h2{margin:0 0 12px}
+    .muted{color:var(--muted)}.danger{color:#ffc1cd}
+    .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .toolbar-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    input,select,textarea{background:#07101e;color:var(--txt);padding:10px 12px;border:1px solid #40617d;border-radius:3px;font:inherit;width:100%}
+    input:focus,textarea:focus,select:focus{outline:2px solid #80e7ff77}input[type=search]{width:min(310px,100%)}
+    .table-box{overflow:auto;max-height:62vh;border:1px solid #28465c}
+    table{width:100%;border-collapse:collapse;min-width:680px}th{position:sticky;top:0;background:#162b43;color:var(--cyan);font:12px monospace;letter-spacing:.5px;padding:11px;text-align:left;white-space:nowrap;z-index:2}
+    td{padding:10px;border-top:1px solid #20354a;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere;max-width:520px}tr:hover td{background:#13263c}
+    .small{font-size:12px}.note{margin:20px 0;color:var(--muted)}
+    .message{margin:14px 0;padding:12px 16px;border:1px solid #80e7ff;background:#0a2638;color:#d7f8ff}.message.error{background:#30171d;color:#ffc8cc;border-color:#f38b96}
+    .login{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+    dialog{background:#081528;color:var(--txt);border:1px solid var(--cyan);padding:0;width:min(760px,94vw);max-height:94vh}dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
+    .modal{padding:22px}.modal h2{margin:0 0 19px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .field{display:flex;flex-direction:column;gap:6px}.field.long{grid-column:1/-1}.field label{font-size:12px;color:#a8c9da}
+    .field textarea{min-height:105px;resize:vertical}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+    footer{padding:22px 0;color:var(--muted);font-size:12px}
+    [hidden]{display:none!important}
+    @media(max-width:620px){.layout{padding:12px}.hero{padding:26px 0 16px}.panel{padding:12px}.fields{grid-template-columns:1fr}}
   </style>
+  <script defer src="assets/js/admin-config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <div class="layout">
-    <header class="header">
-      <div class="brand">МАКС<b>РЕМОНТ</b><small>ПАНЕЛЬ УПРАВЛЕНИЯ</small></div>
-      <nav class="actions" aria-label="Навигация">
-        <a class="button" href="./">← На сайт</a>
-        <a class="button primary" href="https://script.google.com/macros/s/AKfycbwqsyN3QWm0jZRqyyZuPvh2Ds-bGnm8FYJykHg_q2Hk2XjKqlIT46yQPwj5qTOEdWf_5g/exec" target="_blank" rel="noopener noreferrer">Открыть редактор отдельно ↗</a>
-      </nav>
+    <header>
+      <div class="logo">МАКС<b>РЕМОНТ</b> <span class="muted small">/ ADMIN</span></div>
+      <div class="top-actions"><span class="muted small" id="identity">Не авторизованы</span><button type="button" id="signout" hidden>Выйти</button><a class="button" href="./">← На сайт</a></div>
     </header>
-    <div class="notice">Для изменения цен и текстов войдите под разрешённым Google-аккаунтом. Эта страница не предоставляет прав доступа: авторизация проверяется внутри Google Apps Script.</div>
-    <main class="frame-shell" aria-label="Редактор содержимого сайта">
-      <iframe
-        title="Защищённый редактор МаксРемонт — Google Apps Script"
-        src="https://script.google.com/macros/s/AKfycbwqsyN3QWm0jZRqyyZuPvh2Ds-bGnm8FYJykHg_q2Hk2XjKqlIT46yQPwj5qTOEdWf_5g/exec"
-        loading="eager"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="clipboard-read; clipboard-write"
-      ></iframe>
-    </main>
-    <p class="help">Если внутри рамки отображается ошибка входа Google, «Отказано в соединении» или пустая страница, используйте кнопку «Открыть редактор отдельно». Возможность встраивания зависит от Google Apps Script и настроек браузера.</p>
+    <div class="hero"><span class="tag">GOOGLE CLOUD / SECURE CONTENT EDITOR</span><h1>Управление<br><span style="color:var(--cyan)">сайтом.</span></h1><p>Прайс, услуги и тексты сохраняются в Google Sheets через защищённый API Google Cloud Run. Пароли, ключи Google и полномочия редактора не хранятся на сайте.</p></div>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+    <section class="panel login" id="loginPanel">
+      <h2>Вход в панель</h2><p class="muted">Войдите под разрешённым Google-аккаунтом. Доступ подтверждает сервер, а не браузер.</p>
+      <div id="googleButton"></div>
+      <p class="muted small" id="setupHint" hidden>Панель подготовлена, но ещё не подключена к Cloud Run. Владелец должен указать Cloud Run URL и Google OAuth Client ID в <code>assets/js/admin-config.js</code>.</p>
+    </section>
+    <section id="editor" hidden>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-section="prices" aria-selected="true">Прайс</button>
+        <button type="button" role="tab" data-section="services" aria-selected="false">Услуги</button>
+        <button type="button" role="tab" data-section="texts" aria-selected="false">Тексты сайта</button>
+      </div>
+      <div class="panel">
+        <div class="toolbar"><h2 id="heading">Прайс</h2><div class="toolbar-actions">
+          <input type="search" id="search" placeholder="Поиск по разделу" aria-label="Поиск">
+          <button type="button" id="refresh">↻ Обновить</button>
+          <button type="button" class="primary" id="add">＋ Добавить</button>
+        </div></div>
+        <div class="table-box"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+        <p class="note small" id="summary"></p>
+      </div>
+    </section>
+    <footer>MAXREMONT ADMIN · Вход через Google · Проверка прав на Cloud Run · Изменения публикуются по расписанию GitHub Actions.</footer>
   </div>
-</body>
-</html>
+  <dialog id="editDialog" aria-labelledby="modalHeading"><form id="editForm" class="modal"><h2 id="modalHeading">Редактирование</h2><div class="fields" id="fields"></div><div class="dialog-actions"><button type="button" id="cancel">Отмена</button><button type="submit" class="primary" id="save">Сохранить</button></div></form></dialog>
+<script>
+window.addEventListener('load',()=>{
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const cfg=window.MAX_ADMIN_CONFIG||{},api=String(cfg.apiBase||'').replace(/\/$/,'');
+const clientId=String(cfg.googleClientId||'').trim();
+const sections={prices:'Прайс',services:'Услуги',texts:'Тексты сайта'};
+let idToken=null,section='prices',records=[],headers=[],editing=null,busy=false;
+function message(s,error=false){const el=$('#message');el.textContent=s;el.hidden=!s;el.classList.toggle('error',error)}
+function setBusy(value){busy=value;$$('button').forEach(b=>b.disabled=value);if(!value)$('#add').disabled=section==='texts'}
+function setSignedIn(ok){$('#loginPanel').hidden=ok;$('#editor').hidden=!ok;$('#signout').hidden=!ok;if(!ok)$('#identity').textContent='Не авторизованы'}
+async function call(path,method='GET',body){
+ if(!idToken)throw Error('Для редактирования необходим вход через Google.');
+ const res=await fetch(api+path,{
+   method,
+   mode:'cors',
+   cache:'no-store',
+   credentials:'omit',
+   headers:{Authorization:'Bearer '+idToken,...(body?{'Content-Type':'application/json'}:{})},
+   ...(body?{body:JSON.stringify(body)}:{})
+ });
+ let result={};try{result=await res.json()}catch{}
+ if(!res.ok){
+   if(res.status===401){idToken=null;setSignedIn(false)}
+   throw Error(result.error||('Ошибка сервера '+res.status));
+ }
+ return result;
+}
+async function login(credential){
+ idToken=credential;
+ setBusy(true);message('Проверяем права Google-аккаунта…');
+ try{
+   const user=await call('/api/me');
+   $('#identity').textContent=user.email;
+   setSignedIn(true);message('');
+   await load();
+ }catch(e){idToken=null;setSignedIn(false);message(e.message,true)}
+ finally{setBusy(false)}
+}
+$('#signout').addEventListener('click',()=>{
+ idToken=null;records=[];setSignedIn(false);google.accounts.id.disableAutoSelect();message('Вы вышли из панели. Для входа выберите аккаунт Google.');
+});
+if(!api||!/^https:\/\//.test(api)||!clientId){
+ $('#setupHint').hidden=false;message('Для запуска необходимо завершить настройку Google Cloud Run и OAuth.',true);
+}else if(window.google?.accounts?.id){
+ google.accounts.id.initialize({client_id:clientId,callback:response=>login(response.credential),auto_select:false});
+ google.accounts.id.renderButton($('#googleButton'),{theme:'filled_black',size:'large',text:'signin_with',shape:'rectangular'});
+}else{message('Не удалось загрузить Google Sign-In. Проверьте блокировщики и соединение.',true)}
+async function load(){
+ setBusy(true);message('');
+ try{
+  const result=await call('/api/'+section);
+  records=result.items||[];headers=result.headers||[];
+  render();
+ }catch(e){message(e.message,true)}
+ finally{setBusy(false)}
+}
+function render(){
+ $('#heading').textContent=sections[section];const term=$('#search').value.toLocaleLowerCase('ru').trim();
+ const show=records.filter(r=>r.values.some(v=>String(v).toLocaleLowerCase('ru').includes(term)));
+ const h=$('#thead'),b=$('#tbody');h.replaceChildren();b.replaceChildren();
+ const tr=document.createElement('tr');headers.forEach(t=>{const th=document.createElement('th');th.textContent=t;tr.append(th)});
+ const th=document.createElement('th');th.textContent='Действия';tr.append(th);h.append(tr);
+ for(const rec of show){
+  const tr=document.createElement('tr');
+  rec.values.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
+  const td=document.createElement('td');const button=document.createElement('button');button.textContent='Изменить';button.type='button';
+  button.addEventListener('click',()=>edit(rec));td.append(button);tr.append(td);b.append(tr);
+ }
+ $('#summary').textContent='Показано '+show.length+' из '+records.length+'. Изменения сохраняются в Google Sheets и публикуются после синхронизации GitHub.';
+ $('#add').hidden=section==='texts';
+}
+function field(name,value,i){
+ const wrapper=document.createElement('div');wrapper.className='field';
+ if(['Описание','Текст','Название работы'].includes(name))wrapper.classList.add('long');
+ const label=document.createElement('label');label.textContent=name;wrapper.append(label);
+ let input;
+ if(name==='Показывать'){input=document.createElement('select');['Да','Нет'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;input.append(o)});input.value=value||'Да'}
+ else if(name==='Описание'||name==='Текст'){input=document.createElement('textarea');input.value=value}
+ else{input=document.createElement('input');input.type=['Цена, ₽','Порядок'].includes(name)?'number':'text';input.value=value;if(input.type==='number'){input.min='0';input.step=name==='Цена, ₽'?'0.01':'1'}}
+ if(section==='texts'&&i===0)input.readOnly=true;
+ input.dataset.index=i;input.setAttribute('aria-label',name);wrapper.append(input);return wrapper;
+}
+function edit(item){
+ editing=item||null;$('#modalHeading').textContent=item?'Изменить запись':'Добавить запись';
+ $('#fields').replaceChildren();const values=item?item.values:headers.map(h=>h==='Показывать'?'Да':h==='Порядок'?String(records.length+1):'');
+ headers.forEach((h,i)=>$('#fields').append(field(h,String(values[i]??''),i)));
+ $('#editDialog').showModal();
+}
+$('#cancel').addEventListener('click',()=>$('#editDialog').close());
+$('#editForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;
+ const values=$$('#fields [data-index]').sort((a,b)=>Number(a.dataset.index)-Number(b.dataset.index)).map(el=>el.value.trim());
+ setBusy(true);
+ try{
+  if(editing)await call('/api/'+section+'/'+editing.row,'PUT',{values,revision:editing.revision});
+  else await call('/api/'+section,'POST',{values});
+  $('#editDialog').close();await load();message('Изменения сохранены в Google Sheets.');
+ }catch(err){message(err.message,true)}
+ finally{setBusy(false)}
+});
+$$('[data-section]').forEach(button=>button.addEventListener('click',()=>{
+ if(busy)return;section=button.dataset.section;$$('[data-section]').forEach(x=>x.setAttribute('aria-selected',String(x===button)));
+ $('#search').value='';load();
+}));
+$('#refresh').addEventListener('click',load);$('#add').addEventListener('click',()=>edit(null));$('#search').addEventListener('input',render);
+});
+</script>
+</body></html>
