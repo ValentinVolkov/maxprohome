@@ -70,3 +70,59 @@ body{isolation:isolate;background:#060b15}#fx{z-index:-1;pointer-events:none}bod
   .gallery-dialog.expanded .dialog-image-wrap #prevPhoto { left: 8px; }
   .gallery-dialog.expanded .dialog-image-wrap #nextPhoto { right: 8px; }
 }
+
+/* V9 — clearly visible gallery arrows centered vertically in immersive fullscreen.
+   Keep the controls above the image viewport on desktop and mobile. */
+.gallery-dialog.expanded[open] .dialog-image-wrap > :is(#prevPhoto,#nextPhoto),
+.gallery-dialog:fullscreen .dialog-image-wrap > :is(#prevPhoto,#nextPhoto) {
+  display: grid !important;
+  position: absolute !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  z-index: 100 !important;
+  width: clamp(46px,5vw,68px);
+  height: clamp(64px,9vh,84px);
+  place-items: center;
+  font-size: clamp(30px,3vw,42px);
+  font-weight: 700;
+  color: #e6fbff;
+  background: rgba(3,14,28,.83);
+  border: 2px solid #80e7ff;
+  border-radius: 7px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  box-shadow: 0 0 20px #000b, 0 0 14px #80e7ff40;
+  touch-action: manipulation;
+}
+.gallery-dialog.expanded[open] .dialog-image-wrap > #prevPhoto,
+.gallery-dialog:fullscreen .dialog-image-wrap > #prevPhoto {
+  left: max(14px, env(safe-area-inset-left)) !important;
+  right: auto !important;
+}
+.gallery-dialog.expanded[open] .dialog-image-wrap > #nextPhoto,
+.gallery-dialog:fullscreen .dialog-image-wrap > #nextPhoto {
+  right: max(14px, env(safe-area-inset-right)) !important;
+  left: auto !important;
+}
+.gallery-dialog.expanded[open] .dialog-image-wrap > :is(#prevPhoto,#nextPhoto):hover,
+.gallery-dialog:fullscreen .dialog-image-wrap > :is(#prevPhoto,#nextPhoto):hover {
+  background: rgba(24,78,112,.95);
+}
+.gallery-dialog.expanded[open] .dialog-image-wrap > :is(#prevPhoto,#nextPhoto):disabled,
+.gallery-dialog:fullscreen .dialog-image-wrap > :is(#prevPhoto,#nextPhoto):disabled {
+  display: none !important;
+}
+@media (max-width:620px) {
+  .gallery-dialog.expanded[open] .dialog-image-wrap > :is(#prevPhoto,#nextPhoto),
+  .gallery-dialog:fullscreen .dialog-image-wrap > :is(#prevPhoto,#nextPhoto) {
+    width: 44px;
+    height: 62px;
+    font-size: 30px;
+  }
+  .gallery-dialog.expanded[open] .dialog-image-wrap > #prevPhoto,
+  .gallery-dialog:fullscreen .dialog-image-wrap > #prevPhoto { left: max(6px, env(safe-area-inset-left)) !important; }
+  .gallery-dialog.expanded[open] .dialog-image-wrap > #nextPhoto,
+  .gallery-dialog:fullscreen .dialog-image-wrap > #nextPhoto { right: max(6px, env(safe-area-inset-right)) !important; }
+}
