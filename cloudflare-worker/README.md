@@ -1,120 +1,79 @@
-# МаксРемонт — защищённый редактор на Cloudflare Workers (Free)
+# МаксРемонт — Cloudflare Worker + Google Apps Script (без JSON-ключей)
 
-## Что подготовлено
+**Главное:** для работы не нужен Google Cloud Billing и **не нужно создавать ключ сервисного аккаунта**. Политика `iam.disableServiceAccountKeyCreation` остаётся включённой.
 
-- **Сайт:** https://valentinvolkov.github.io/maxprohome/
-- **Административная панель:** https://valentinvolkov.github.io/maxprohome/admin.html
-- **Google OAuth Client ID:** `1041139105265-r3cq5duul08v4e1u0bc7ns8lbejuvint.apps.googleusercontent.com`
-- **Google Таблица:** https://docs.google.com/spreadsheets/d/1_RFf3ZEq-bwRL70iwf2LhhESl4kZIYefNgPDa9KzPo0/edit
-- **Backend:** `cloudflare-worker/src/index.js`
-- **GitHub Action:** [Deploy Cloudflare Worker](https://github.com/ValentinVolkov/maxprohome/actions/workflows/deploy-cloudflare.yml)
+- Публичный сайт: https://valentinvolkov.github.io/maxprohome/
+- Панель: https://valentinvolkov.github.io/maxprohome/admin.html
+- Рабочий Worker: https://maxremont-admin-api.studia182.workers.dev
+- Google Таблица: https://docs.google.com/spreadsheets/d/1_RFf3ZEq-bwRL70iwf2LhhESl4kZIYefNgPDa9KzPo0/edit
+- Сценарий Google Apps Script: [`apps-script-bridge/Code.gs`](../apps-script-bridge/Code.gs)
+- Публикация Worker: [`deploy-cloudflare.yml`](../.github/workflows/deploy-cloudflare.yml)
 
-Сайт остаётся на GitHub Pages; Worker заменяет прежний Cloud Run API. Никакого Google Cloud Billing или виртуального сервера для Worker не требуется. **Для этой интеграции Google Sheets API должен быть включён в Google Cloud проекте, которому принадлежит используемый сервисный аккаунт.** API Google Sheets, как правило, доступен без платного Google Cloud Billing, но ограничения организации могут повлиять на выпуск ключей.
+## Как это работает
 
-### Архитектура
+Браузер посылает подписанный Google ID-токен в Cloudflare Worker, который проверяет подпись, audience, issuer, expiration, email_verified и список допускаемых администраторов. После успешной проверки Worker создаёт отдельный одноразовый HMAC-подписанный запрос к Google Apps Script (с отметкой времени и nonce). Apps Script проверяет HMAC и защиту от повторной отправки и только затем читает/редактирует Google Sheets **от имени владельца скрипта**.
 
-1. Посетитель открывает `admin.html`.
-2. Google Identity Services выдаёт браузеру **Google ID-токен** для нашего OAuth Client ID.
-3. Браузер посылает токен в `Authorization: Bearer ...` к Worker.
-4. Worker проверяет подпись токена по Google JWKS, `iss`, `aud`, срок действия, `email_verified` и allowlist email.
-5. Только разрешённым редакторам Worker даёт читать и изменять Google Таблицу от имени **отдельного сервисного аккаунта**.
-6. Существующий workflow `Sync Google Drive photos and site content` периодически публикует обновлённый прайс на GitHub Pages.
+Google JSON-ключ или OAuth refresh-token ни в Cloudflare, ни в GitHub, ни в браузере не требуется. Вместо него используется случайный общий секрет `BRIDGE_SECRET`, доступный только серверу Cloudflare и Apps Script.
 
-Пароли и сервисные ключи **не хранятся** ни в `admin.html`, ни в `admin-config.js`, ни в репозитории. Публичный CORS сам по себе не является авторизацией — сервер проверяет токен в каждом запросе.
+**Важно:** Apps Script развёртывается с доступом «Все» для приёма серверных запросов Worker. Его URL сам по себе не даёт прав на изменение данных: обработчик требует действительную криптографическую подпись. При компрометации общего секрета его нужно заменить на обеих сторонах.
 
-## Шаг 1. Создать бесплатный аккаунт Cloudflare
+## 1. Создать Google Apps Script
 
-Перейдите на https://dash.cloudflare.com/ и зарегистрируйтесь или войдите.
+1. Откройте Google Таблицу по ссылке выше с аккаунта **`studia182@gmail.com`** (владельца).
+2. Выберите **Расширения → Apps Script**.
+3. Откройте файл `Code.gs` и **полностью замените** содержимое кодом из [`apps-script-bridge/Code.gs`](../apps-script-bridge/Code.gs).
+4. Сохраните проект (Ctrl+S). Выберите функцию **`setupBridge`** в верхнем меню и нажмите **Run / Выполнить**.
+5. Если Google спросит разрешение на доступ к таблице — подтвердите для этого скрипта. После успеха в журнале должно появиться `Bridge setup: OK`.
+6. Откройте **Project Settings (шестерёнка) → Script properties**. В списке будет сгенерированный `BRIDGE_SECRET`. Его значение сохраните для шага 3. **Никому не отправляйте значение, не добавляйте его в GitHub и не публикуйте на сайте.**
+7. Нажмите **Deploy → New deployment → Type: Web app**.
+8. Выберите **Execute as: Me** и **Who has access: Anyone**. Именно `Anyone`, поскольку вызов приходит с сервера Cloudflare без интерактивного входа в Google.
+9. Нажмите **Deploy / Развернуть** и скопируйте **Web app URL**, заканчивающийся на `/exec`.
 
-Выберите **Workers & Pages → Create → Worker**. Создайте Worker, если это нужно для инициализации учётной записи Cloudflare, с именем **`maxremont-admin-api`**. Содержимое можно заменить автоматически через GitHub Actions. Cloudflare выдаст бесплатный адрес вида `https://maxremont-admin-api.<ваш-subdomain>.workers.dev`.
+Важно: Google Apps Script веб-приложения с `ContentService` могут перенаправлять запросы на `script.googleusercontent.com`, это штатно. Для нового развёртывания или изменений в Apps Script используйте **Manage deployments → Edit → New version → Deploy**. Изменения кода без новой версии могут не примениться.
 
-**Не включайте платный тариф.** Для небольшой панели достаточно Workers Free.
+## 2. Задать секреты Cloudflare Worker
 
-## Шаг 2. Создать API token Cloudflare для GitHub
+Войдите в https://dash.cloudflare.com/ → **Workers & Pages → maxremont-admin-api → Settings → Variables and Secrets**.
 
-В Cloudflare Dashboard откройте **My Profile → API Tokens → Create Token**, используйте шаблон **Edit Cloudflare Workers** и ограничьте его Вашим аккаунтом (Account scope). Не используйте Global API Key.
+Создайте два значения **типа Secret**:
 
-В GitHub:
+| Имя | Значение |
+|---|---|
+| `GAS_WEB_APP_URL` | Полный адрес веб-приложения Apps Script из шага 1, заканчивается `/exec` |
+| `GAS_BRIDGE_SECRET` | **Точное значение** `BRIDGE_SECRET` из Script Properties, без пробелов и переносов строки |
 
-- https://github.com/ValentinVolkov/maxprohome/settings/secrets/actions → **New repository secret**:
-  `CLOUDFLARE_API_TOKEN` = полученный секретный Cloudflare API Token.
-- https://github.com/ValentinVolkov/maxprohome/settings/variables/actions → **New repository variable**:
-  `CLOUDFLARE_ACCOUNT_ID` = Account ID из Cloudflare Dashboard (в правой панели Overview или Workers & Pages).
+Удалите прежний ненужный секрет `GOOGLE_SERVICE_ACCOUNT_JSON`. **Не меняйте** публичные параметры `SHEET_ID`, `GOOGLE_OAUTH_CLIENT_ID`, `EDITOR_EMAILS`, `ALLOWED_ORIGINS`, заданные в `wrangler.jsonc`.
 
-**Не присылайте Cloudflare API token в чат и не сохраняйте его в файлах репозитория.**
-
-## Шаг 3. Развернуть Worker из GitHub
-
-Откройте:
-
-https://github.com/ValentinVolkov/maxprohome/actions/workflows/deploy-cloudflare.yml
-
-Нажмите **Run workflow → Run workflow**.
-
-Workflow запускает Node.js unit-тесты и затем `cloudflare/wrangler-action@v4`. Пока обе настройки GitHub из шага 2 не заполнены, деплой будет **безопасно пропущен** после тестов.
-
-После успешной публикации найдите URL в Cloudflare Workers & Pages или выводе GitHub Action. URL должен быть `https://...workers.dev`. Откройте `<URL>/health` — должен прийти JSON с `"status": "ok"` и `"configured": false` до установки секретного ключа.
-
-## Шаг 4. Разрешить Worker изменять Google Sheets
-
-Для этой схемы используем выделенный **`maxremont-editor@maxremont.iam.gserviceaccount.com`**, которому уже предоставлены права **Редактор** на таблицу.
-
-1. В Google Cloud Console → IAM & Admin → Service Accounts выберите проект `maxremont` и аккаунт `maxremont-editor`.
-2. Откройте **Keys → Add key → Create new key → JSON**. Если кнопка заблокирована политикой организации, **не отключайте защитные политики наугад**: используйте другой допустимый способ выпуска учётных данных или альтернативу на Apps Script. Worker требует безопасный способ аутентификации к Sheets; без него чтение/запись не заработают.
-3. Google скачает файл JSON. **Не загружайте этот файл в GitHub, ChatGPT, браузерный сайт или общедоступное хранилище.**
-4. В Cloudflare Dashboard откройте Worker `maxremont-admin-api` → **Settings → Variables and Secrets → Add**.
-5. Добавьте тип **Secret**, имя **`GOOGLE_SERVICE_ACCOUNT_JSON`**, значение — **полный текст скачанного JSON**, включая поля `private_key`, `client_email`, `private_key_id`, `type`. Сохраните и примените к Worker.
-6. В <https://console.cloud.google.com/apis/library/sheets.googleapis.com?project=maxremont> убедитесь, что **Google Sheets API включён**. При отсутствии биллинга Google может попросить включить его отдельно; Cloud Run/Cloud Build не нужны.
-7. Подтвердите, что аккаунт `maxremont-editor@maxremont.iam.gserviceaccount.com` имеет права **Редактор** именно на указанную таблицу.
-
-Worker использует service-account JWT grant для краткоживущего Google access token. Secret никогда не выводится в ответ API или журнал. Если JSON-ключ будет скомпрометирован, немедленно отзовите его в Google Cloud и замените Cloudflare Secret.
-
-> Постоянные JSON-ключи уступают безключевым механизмам безопасности, но здесь используются только на сервере Cloudflare, с доступом к единственной Google Таблице, и никогда не передаются посетителям.
-
-После установки секрета откройте `<Worker URL>/health`: теперь `configured: true`.
-
-## Шаг 5. Подключить Worker к существующей панели
-
-В GitHub откройте:
-
-https://github.com/ValentinVolkov/maxprohome/blob/main/assets/js/admin-config.js
-
-Установите **только** адрес опубликованного Worker:
-
-```javascript
-window.MAX_ADMIN_CONFIG = {
-  apiBase: "https://maxremont-admin-api.<ваш-subdomain>.workers.dev",
-  googleClientId: "1041139105265-r3cq5duul08v4e1u0bc7ns8lbejuvint.apps.googleusercontent.com"
-};
+После сохранения откройте https://maxremont-admin-api.studia182.workers.dev/health. Ожидается:
+```json
+{"status":"ok","configured":true}
 ```
 
-Используйте **фактический** URL из Cloudflare Dashboard, не буквальный шаблон `<ваш-subdomain>`. Публикация GitHub Pages обновит панель.
+Эта проверка подтверждает наличие двух настроек, но не гарантирует работу Google Apps Script. Окончательно проверяем чтение и запись через панель.
 
-OAuth Client ID уже заполнен. Для Google Identity Services в разрешённых JavaScript origins должен оставаться `https://valentinvolkov.github.io`.
+## 3. Проверка панелью
 
-После публикации:
+Откройте https://valentinvolkov.github.io/maxprohome/admin.html и войдите под `studia182@gmail.com` или `max_5425@mail.ru`.
 
-- Откройте https://valentinvolkov.github.io/maxprohome/admin.html
-- Войдите под `studia182@gmail.com` или `max_5425@mail.ru`.
-- Проверьте разделы **Прайс**, **Услуги**, **Тексты**.
-- Измените одну тестовую цену и убедитесь, что она появилась в Google Sheets.
-- Проверьте автосинхронизацию GitHub Actions и отображение цены на главном сайте.
+Проверьте:
+- чтение раздела «Прайс»;
+- изменение одной тестовой цены и сохранение в Google Sheets;
+- обновление главного сайта после работы существующего GitHub Actions для синхронизации;
+- вход под посторонним Google-аккаунтом должен приводить к отказу в доступе.
 
-## Проверка безопасности
+Если появляется «Apps Script вернул некорректный ответ», убедитесь, что URL заканчивается на `/exec`, доступ задан **Anyone**, развёрнута новая версия, а функция `setupBridge` запускалась владельцем таблицы.
 
-- Без Bearer ID-токена Worker отдаёт `401` для `/api/prices`.
-- С корректным Google ID-токеном постороннего аккаунта — `403`.
-- У разрешённого аккаунта сервер разрешает чтение и запись в таблицу.
-- При изменении строки во время редактирования API возвращает `409` по хешу строки (optimistic concurrency). **Проверка не является атомарной транзакцией**: не редактируйте одни и те же строки одновременно из разных панелей.
-- В браузере не сохраняем ID-токены в localStorage.
-- Worker ограничивает CORS доменом `https://valentinvolkov.github.io`, но безопасность построена на серверной проверке Google-токена.
+Если появляется «Недопустимая подпись», заново скопируйте значение `BRIDGE_SECRET` из Apps Script Script Properties в Cloudflare `GAS_BRIDGE_SECRET`, без лишних пробелов или кавычек.
 
-## Работа с расходами
+Если видите ошибку конфликта (HTTP 409), обновите список и повторите изменение — строка была отредактирована параллельно.
 
-Cloudflare Workers Free предоставляет бесплатные лимиты, в частности ограничение запросов в сутки. Если бесплатная квота заканчивается, доступ может временно перестать работать до её обновления. Платёжный аккаунт Google Cloud для Cloud Run больше не требуется, поскольку Cloud Run в этом варианте вообще не используется.
+## Безопасность
 
-## Откат и старый API
+- Google ID-токен проверяется на стороне Cloudflare для каждого `/api/*` запроса.
+- Apps Script не доверяет браузеру и принимает только HMAC-SHA256 подписанный серверный запрос с одноразовым nonce.
+- Подписи действительны максимум пять минут; повторные nonce блокируются кэшем Apps Script (стандартные ограничения кэша сохраняются).
+- Секреты не помещаются в репозиторий, HTML или `admin-config.js`.
+- Конфликты при сохранении проверяются повторно в Apps Script под LockService.
+- Cloudflare Workers Free и Apps Script имеют квоты/ограничения, поэтому доступ не гарантирован при перегрузках.
 
-Старый каталог `cloud-run-api/` пока сохранён для истории, но **не используется** новым Worker. Его workflow `deploy-cloudrun.yml` не запускается автоматически. Старый Google Apps Script также можно отключить только после проверки новой панели.
-
-Workflow `pages.yml` для GitHub Pages и `sync-drive.yml` для фотографий и публикации контента нужно сохранить.
+Ранее использованный Google Cloud Run и `cloud-run-api/` остаются в репозитории как исторический вариант и не используются. Ни Cloud Run, ни JSON-ключ сервисного аккаунта сейчас не нужны.
