@@ -1,12 +1,11 @@
-name: Check MaxRemont Admin API
+name: Check MaxRemont GitHub CMS
 
 on:
   push:
     branches: [main]
     paths:
       - 'admin.html'
-      - 'assets/js/admin-config.js'
-      - 'cloud-run-api/**'
+      - 'assets/js/site-content.js'
       - '.github/workflows/check-admin.yml'
   workflow_dispatch:
 
@@ -18,14 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate Python backend syntax
-        run: python3 -m py_compile cloud-run-api/main.py
-      - name: Validate embedded admin JavaScript syntax
+      - name: Validate GitHub CMS and published site content
         shell: bash
         run: |
           python3 - <<'PY'
           import html.parser
           from pathlib import Path
+          import json
           class Collector(html.parser.HTMLParser):
               inside = False
               scripts = []
@@ -38,10 +36,19 @@ jobs:
                   if tag == "script":
                       self.inside = False
           parser=Collector()
-          parser.feed(Path("admin.html").read_text(encoding="utf-8"))
+          markup=Path("admin.html").read_text(encoding="utf-8")
+          parser.feed(markup)
           content="\n".join(parser.scripts)
-          if "window.addEventListener" not in content:
-              raise SystemExit("Admin script is missing")
+          for required in ("window.addEventListener", "api.github.com", "/contents/", "encodeUtf8"):
+              if required not in content:
+                  raise SystemExit("Missing required CMS integration: " + required)
           Path("/tmp/maxremont_admin_check.js").write_text(content, encoding="utf-8")
+          site=Path("assets/js/site-content.js").read_text(encoding="utf-8")
+          source=site.split("window.MAX_SITE_CONTENT =", 1)[1].strip().rstrip(";")
+          data=json.loads(source)
+          assert isinstance(data["prices"],list) and len(data["prices"])>0
+          assert isinstance(data["services"],list) and len(data["services"])>0
+          assert isinstance(data["texts"],dict) and len(data["texts"])>0
+          print("GitHub CMS and site data validated")
           PY
           node --check /tmp/maxremont_admin_check.js
