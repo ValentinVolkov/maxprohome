@@ -9,7 +9,7 @@ menu.addEventListener('click',()=>{let on=nav.classList.toggle('open');menu.setA
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 
 // Portfolios assembled from photographs supplied in the connected Google Drive.
-const projects=window.MAX_PROJECTS||[];
+const projects=(Array.isArray(window.MAX_DRIVE_PROJECTS)&&window.MAX_DRIVE_PROJECTS.length ? window.MAX_DRIVE_PROJECTS : window.MAX_PROJECTS)||[];
 const categories=['Все','Квартиры','Санузлы','Дома','Инженерия','Плитка','Металл'];
 let currentFilter='Все',activeProject=0,activePhoto=0;
 const grid=$('#projectsGrid');
