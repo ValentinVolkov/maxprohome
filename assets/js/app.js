@@ -39,7 +39,7 @@ for(const [key,selector] of Object.entries(textSelectors)){
   const el=$(selector),value=siteContent.texts?.[key];
   if(!el || typeof value!=='string' || !value.trim())continue;
   // Keep the existing emphasized markup when original copy hasn't changed.
-  if(trimSpaces(value)!==trimSpaces(originalTexts[key]))el.textContent=value;
+  if(trimSpaces(value).replace(/\s/g,'')!==trimSpaces(originalTexts[key]).replace(/\s/g,''))el.textContent=value;
 }
 if(Array.isArray(siteContent.services)&&siteContent.services.length){
   const grid=$('.services-grid');
