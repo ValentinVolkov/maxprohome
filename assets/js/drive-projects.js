@@ -2385,6 +2385,19 @@ window.MAX_DRIVE_PROJECTS = [
     "folder": "https://drive.google.com/drive/folders/1833neenb0biqWUpj7cxUT6FsSIs9l-ri"
   },
   {
+    "title": "Хамам",
+    "category": "Квартиры",
+    "description": "Фотографии выполненных работ: Хамам.",
+    "images": [
+      {
+        "thumb": "assets/images/drive/thumbs/1E9-S7qr0j7KFoBrExul4m2GfpjJ8gErn-1HcaA_kMgB3McLbze4D2BpqeSPlzhgHJU.webp",
+        "full": "assets/images/drive/full/1E9-S7qr0j7KFoBrExul4m2GfpjJ8gErn-1HcaA_kMgB3McLbze4D2BpqeSPlzhgHJU.webp",
+        "alt": "Хамам — IMG_1913.HEIC"
+      }
+    ],
+    "folder": "https://drive.google.com/drive/folders/1E9-S7qr0j7KFoBrExul4m2GfpjJ8gErn"
+  },
+  {
     "title": "электрика",
     "category": "Инженерия",
     "description": "Фотографии выполненных работ: электрика.",
