@@ -1,0 +1,3 @@
+# Create .dev.vars locally for development. NEVER commit this file.
+# Store the ENTIRE service account JSON as the Cloudflare Worker secret GOOGLE_SERVICE_ACCOUNT_JSON.
+# GOOGLE_SERVICE_ACCOUNT_JSON={"type":"service_account",...}
