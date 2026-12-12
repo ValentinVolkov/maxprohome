@@ -167,6 +167,140 @@
   fxObserver.observe(document.body, {attributes: true, attributeFilter: ['class']});
   addEventListener('scroll', scheduleDraw, {passive: true});
   addEventListener('resize', resize, {passive: true});
+  // Photo brush is rendered inside the modal itself. This is necessary because
+  // a fullscreen <dialog> lives in the browser's top layer above page canvases.
+  const gallery = document.getElementById('galleryDialog');
+  const viewport = document.getElementById('photoViewport');
+  const photo = document.getElementById('galleryPhoto');
+  const photoCanvas = document.getElementById('photoPaintLayer');
+  const photoClear = document.getElementById('clearPhotoPainting');
+  if (gallery && viewport && photo && photoCanvas && photoClear) {
+    const ink = photoCanvas.getContext('2d');
+    if (ink) {
+      let photoStrokes = [];
+      let activePhotoStroke = null;
+      let activePhotoPointer = null;
+      let photoFrame = 0;
+      let pw = 0, ph = 0, pdpr = 1;
+
+      function photoButton() {
+        photoClear.hidden = !enabled() || !gallery.open || photoStrokes.length === 0;
+      }
+      function photoResize() {
+        const rect = viewport.getBoundingClientRect();
+        pw = Math.max(1, rect.width);
+        ph = Math.max(1, rect.height);
+        pdpr = Math.min(devicePixelRatio || 1, 2);
+        photoCanvas.width = Math.round(pw * pdpr);
+        photoCanvas.height = Math.round(ph * pdpr);
+        ink.setTransform(pdpr, 0, 0, pdpr, 0, 0);
+        photoDraw();
+      }
+      function photoDraw() {
+        photoFrame = 0;
+        ink.clearRect(0, 0, pw, ph);
+        if (!enabled() || !gallery.open) return;
+        for (const stroke of photoStrokes) {
+          if (!stroke.points.length) continue;
+          ink.beginPath();
+          const first = stroke.points[0];
+          ink.moveTo(first.x, first.y);
+          for (let i = 1; i < stroke.points.length; i++) {
+            const p = stroke.points[i];
+            ink.lineTo(p.x, p.y);
+          }
+          if (stroke.points.length === 1) {
+            ink.lineTo(first.x + .1, first.y + .1);
+          }
+          ink.lineCap = 'round';
+          ink.lineJoin = 'round';
+          ink.lineWidth = 6;
+          ink.strokeStyle = 'rgba(58,220,255,.62)';
+          ink.shadowColor = '#80e7ff';
+          ink.shadowBlur = 20;
+          ink.stroke();
+          ink.lineWidth = 2.8;
+          ink.shadowBlur = 7;
+          ink.strokeStyle = '#b7f4ff';
+          ink.stroke();
+          ink.lineWidth = 1.1;
+          ink.shadowBlur = 0;
+          ink.strokeStyle = '#fff';
+          ink.stroke();
+        }
+      }
+      function schedulePhoto() {
+        if (!photoFrame) photoFrame = requestAnimationFrame(photoDraw);
+      }
+      function clearPhoto() {
+        photoStrokes = [];
+        activePhotoStroke = null;
+        activePhotoPointer = null;
+        document.body.classList.remove('is-painting');
+        photoButton();
+        schedulePhoto();
+      }
+      function photoPoint(e) {
+        const rect = viewport.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(rect.width, e.clientX - rect.left)),
+          y: Math.max(0, Math.min(rect.height, e.clientY - rect.top))
+        };
+      }
+      viewport.addEventListener('pointerdown', e => {
+        if (!enabled() || !gallery.open || e.button !== 0 ||
+            e.pointerType === 'touch' || activePhotoPointer !== null) return;
+        activePhotoPointer = e.pointerId;
+        activePhotoStroke = {points: [photoPoint(e)]};
+        photoStrokes.push(activePhotoStroke);
+        if (photoStrokes.length > 100) photoStrokes.shift();
+        document.body.classList.add('is-painting');
+        photoButton();
+        schedulePhoto();
+        e.preventDefault();
+        // Keep the gallery's image-pan handler from capturing the pointer while painting.
+        e.stopPropagation();
+      }, true);
+      document.addEventListener('pointermove', e => {
+        if (activePhotoPointer !== e.pointerId || !activePhotoStroke) return;
+        const p = photoPoint(e);
+        const pts = activePhotoStroke.points;
+        const prev = pts[pts.length - 1];
+        if (!prev || Math.hypot(p.x - prev.x, p.y - prev.y) > 1.5) {
+          if (pts.length < 4000) pts.push(p);
+          schedulePhoto();
+        }
+      }, {passive: true});
+      function finishPhoto(e) {
+        if (e && activePhotoPointer !== e.pointerId) return;
+        activePhotoPointer = null;
+        activePhotoStroke = null;
+        document.body.classList.remove('is-painting');
+      }
+      document.addEventListener('pointerup', finishPhoto);
+      document.addEventListener('pointercancel', finishPhoto);
+      addEventListener('blur', () => finishPhoto());
+      photoClear.addEventListener('click', clearPhoto);
+      photo.addEventListener('load', photoResize);
+      new MutationObserver(clearPhoto).observe(photo, {
+        attributes: true, attributeFilter: ['src']
+      });
+      gallery.addEventListener('close', clearPhoto);
+      new ResizeObserver(photoResize).observe(viewport);
+      new MutationObserver(() => {
+        if (!enabled()) clearPhoto();
+        else {
+          photoButton();
+          schedulePhoto();
+        }
+      }).observe(document.body, {attributes: true, attributeFilter: ['class']});
+      document.addEventListener('fullscreenchange', () => {
+        requestAnimationFrame(photoResize);
+      });
+      photoResize();
+    }
+  }
+
   resize();
   updateButton();
 })();
