@@ -170,10 +170,21 @@ def main():
             if len(files) > MAX_PER_PROJECT:
                 print("Photo limit applied:", title, MAX_PER_PROJECT, "of", len(files))
                 files = files[:MAX_PER_PROJECT]
+            safe_category = category(root_name, title)
+            safe_label = {
+                "Квартиры": "Ремонт квартиры",
+                "Санузлы": "Отделка санузла",
+                "Дома": "Ремонт дома",
+                "Инженерия": "Инженерные работы",
+                "Плитка": "Плиточные работы",
+                "Металл": "Металлоконструкции",
+            }.get(safe_category, "Ремонтные работы")
+            # Folder names may contain clients' names or precise addresses;
+            # never include them in the public photo gallery manifest.
             project = {
-                "title": title[:120],
-                "category": category(root_name, title),
-                "description": "Фотографии выполненных работ: " + title + ".",
+                "title": safe_label + " — объект " + str(len(projects) + 1).zfill(2),
+                "category": safe_category,
+                "description": "Фотографии выполненных работ.",
                 "images": []
             }
             for item in files:
@@ -193,7 +204,7 @@ def main():
                 desired.update(paths.values())
                 project["images"].append({
                     **paths,
-                    "alt": title + " — фото " + str(len(project["images"]) + 1)
+                    "alt": safe_label + " — фото " + str(len(project["images"]) + 1)
                 })
             if project["images"]:
                 projects.append(project)
