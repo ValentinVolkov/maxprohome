@@ -1,0 +1,47 @@
+name: Check private contact form
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/js/app.js'
+      - 'assets/js/lead-config.js'
+      - 'integrations/google-apps-script/**'
+      - '.github/workflows/check-contact-form.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-and-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate frontend and Apps Script JavaScript
+        shell: bash
+        run: |
+          node --check assets/js/app.js
+          node --check assets/js/lead-config.js
+          node --check < integrations/google-apps-script/Code.gs
+      - name: Reject exposed recipient or obsolete delivery service
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('index.html').read_text(encoding='utf-8')
+          app = Path('assets/js/app.js').read_text(encoding='utf-8')
+          config = Path('assets/js/lead-config.js').read_text(encoding='utf-8')
+          backend = Path('integrations/google-apps-script/Code.gs').read_text(encoding='utf-8')
+          assert 'formsubmit.co' not in html.lower()
+          assert 'formsubmit.co' not in app.lower()
+          assert not re.search(r'action\s*=\s*["\'][^"\']*@[^"\']*["\']', html, re.I)
+          assert not re.search(r'\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}\b', html+app+config+backend)
+          assert 'window.MAX_LEAD_ENDPOINT' in config
+          assert 'LEAD_RECIPIENT' in backend
+          assert 'MailApp.sendEmail' in backend
+          assert 'leadTransportFrame' in html
+          print('Public contact form has no recipient email. Syntax OK.')
+          PY
