@@ -30,12 +30,26 @@ jobs:
             echo "::error::Отсутствует index.html в корне репозитория. Добавьте файлы сайта перед публикацией."
             exit 1
           fi
+      - name: Prepare minimal public website artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public
+          cp index.html admin.html .nojekyll public/
+          mkdir -p public/assets
+          cp -a assets/css assets/js assets/images public/assets/
+          cp assets/logo.svg assets/favicon.svg public/assets/
+          # Only ship JavaScript consumed by the live website and GitHub CMS.
+          rm -f public/assets/js/admin-config.js
+          test -s public/index.html
+          test -s public/admin.html
+          test -s public/assets/js/site-content.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: public
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
