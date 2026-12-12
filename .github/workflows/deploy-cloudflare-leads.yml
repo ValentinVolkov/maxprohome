@@ -65,3 +65,25 @@ jobs:
           echo "::add-mask::$CLOUDFLARE_API_TOKEN"
           npm install --no-audit --no-fund
           npx wrangler deploy
+      - name: Smoke test deployed Worker health
+        if: steps.creds.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://maxremont-leads.studia182.workers.dev/health'
+          for i in 1 2 3 4 5; do
+            if curl -fsS --max-time 12 "$url" -o /tmp/cloudflare-lead-health.json; then
+              python3 - <<'PY'
+          import json
+          with open('/tmp/cloudflare-lead-health.json') as f:
+              data=json.load(f)
+          assert data.get('status')=='ok', 'Worker health check did not return status ok'
+          assert isinstance(data.get('configured'),bool)
+          print('Cloudflare Worker is reachable; configuration complete:',data['configured'])
+          PY
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::Cloudflare lead Worker is not reachable."
+          exit 1
