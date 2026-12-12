@@ -1,6 +1,7 @@
-// Public configuration ONLY — Google OAuth Client ID and Cloud Run URL are not secrets.
-// DO NOT place service-account keys, API keys, client secrets or access tokens here.
+// Public-only configuration for the Google Sign-In admin UI.
+// Once Cloudflare deploys, set apiBase to the *actual* https://...workers.dev URL.
+// This file must never contain a Google service-account key or Cloudflare API token.
 window.MAX_ADMIN_CONFIG = {
-  apiBase: "", // Fill after deploying Google Cloud Run API.
+  apiBase: "", // Cloudflare Worker URL after first successful deployment.
   googleClientId: "1041139105265-r3cq5duul08v4e1u0bc7ns8lbejuvint.apps.googleusercontent.com"
 };
