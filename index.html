@@ -14,7 +14,7 @@
   <script defer src="assets/js/data.js"></script>
   <script defer src="assets/js/drive-projects.js"></script>
   <script defer src="assets/js/site-content.js"></script>
-  <script defer src="assets/js/app.js?v=11"></script>
+  <script defer src="assets/js/app.js?v=12"></script>
 </head>
 <body id="top"><canvas id="fx" aria-hidden="true"></canvas><canvas id="paintLayer" aria-hidden="true"></canvas><button id="clearPainting" type="button" title="Удалить светящиеся линии" aria-label="Очистить рисунок" hidden>↶ Очистить рисунок</button>
   <a class="skip-link" href="#content">Перейти к содержимому</a>
@@ -118,11 +118,11 @@
     </label>
     <span id="attachmentSummary" class="upload-summary" aria-live="polite">Файлы не выбраны</span>
   </div>
-  <label class="form-consent"><input type="checkbox" required> <span>Согласен(на) на обработку моих данных и вложений для ответа на заявку. Данные передаются через Google Apps Script и почтовый сервис Google.</span></label>
+  <label class="form-consent"><input type="checkbox" required> <span>Согласен(на) на обработку данных и вложений для ответа на заявку. Данные передаются через Cloudflare Email Service.</span></label>
   <p id="leadStatus" class="form-status" role="status" aria-live="polite" hidden></p>
-  <iframe id="leadTransportFrame" name="leadTransportFrame" title="Передача заявки" hidden tabindex="-1" aria-hidden="true"></iframe>
+  <div id="leadTurnstile" class="lead-turnstile" aria-label="Проверка безопасности Cloudflare"></div>
   <button class="btn btn-primary form-submit" type="submit" id="sendLead">Отправить заявку и файлы <span>↗</span></button>
-  <p class="form-hint">Данные и вложения передаются через защищённое соединение в обработчик Google. Получатель письма не публикуется на сайте.</p>
+  <p class="form-hint">Данные и вложения защищённо передаются через Cloudflare. Адрес получателя не публикуется на сайте.</p>
 </form></div></section>
   </main>
   <footer class="footer"><div class="container footer-top"><a class="brand footer-brand" href="#top"><img class="brand-symbol" src="assets/logo.svg" alt="" width="52" height="52"><span class="brand-type">МАКС<span>РЕМОНТ</span><small>РЕМОНТ • ОТДЕЛКА • ИНЖЕНЕРИЯ</small></span></a><div class="footer-links"><a href="#services">Услуги</a><a href="#portfolio">Портфолио</a><a href="#pricing">Прайс</a><a href="#contact">Контакты</a></div></div><div class="container footer-bottom"><span>© <span id="year">2026</span> МаксРемонт. Демонстрационная версия сайта.</span><a href="#top">Наверх ↑</a></div></footer>
