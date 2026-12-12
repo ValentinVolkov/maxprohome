@@ -1,0 +1,74 @@
+name: Test and deploy MaxRemont Cloudflare Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare-worker/**"
+      - ".github/workflows/deploy-cloudflare.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maxremont-cloudflare-worker
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        working-directory: cloudflare-worker
+        run: npm install --no-audit --no-fund
+      - name: Validate source
+        working-directory: cloudflare-worker
+        run: npm run check
+      - name: Run unit tests
+        working-directory: cloudflare-worker
+        run: npm test
+
+  configuration:
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.check.outputs.configured }}
+    steps:
+      - name: Check Cloudflare deployment credentials
+        id: check
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          if [[ -z "$CF_API_TOKEN" || -z "$CF_ACCOUNT_ID" ]]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Set CLOUDFLARE_API_TOKEN (Actions Secret) and CLOUDFLARE_ACCOUNT_ID (Actions Variable) to enable publishing."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: [test, configuration]
+    if: needs.configuration.outputs.configured == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Deploy Cloudflare Worker
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare-worker
+          command: deploy
+      - name: Next configuration
+        run: |
+          echo "Worker deployed. Configure GOOGLE_SERVICE_ACCOUNT_JSON secret in Cloudflare Workers Settings."
+          echo "Then put the workers.dev URL into assets/js/admin-config.js (apiBase)."
