@@ -70,7 +70,7 @@ function fileMagicOk_(bytes,ext) {
 }
 
 function readAttachments_(items) {
-  if(!Array.isArray(items)||items.length>MAX_FILES)throw new Error('Допустимо не более трёх файлов.');
+  if(!Array.isArray(items)||items.length>MAX_FILES_)throw new Error('Допустимо не более трёх файлов.');
   let total=0;
   return items.map(function(item){
     const rawName = clean_(item.name,120).replace(/[\\/<>:"|?*]/g,'_');
@@ -79,11 +79,11 @@ function readAttachments_(items) {
     if(!rawName||!ALLOWED_TYPES_[mime]||ALLOWED_TYPES_[mime].indexOf(ext)<0)
       throw new Error('Недопустимый формат вложения.');
     if(typeof item.base64 !== 'string'||!item.base64.length||
-       item.base64.length>Math.ceil(MAX_BYTES*4/3)+8||!/^[A-Za-z0-9+/]*={0,2}$/.test(item.base64))
+       item.base64.length>Math.ceil(MAX_BYTES_*4/3)+8||!/^[A-Za-z0-9+/]*={0,2}$/.test(item.base64))
       throw new Error('Недопустимый файл.');
     const bytes=Utilities.base64Decode(item.base64);
     total+=bytes.length;
-    if(bytes.length===0||total>MAX_BYTES)throw new Error('Общий размер вложений превышает 10 МБ.');
+    if(bytes.length===0||total>MAX_BYTES_)throw new Error('Общий размер вложений превышает 10 МБ.');
     if(!fileMagicOk_(bytes,ext))throw new Error('Формат файла не соответствует содержимому.');
     return Utilities.newBlob(bytes,mime,rawName);
   });
