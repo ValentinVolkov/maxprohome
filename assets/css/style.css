@@ -30,8 +30,9 @@ body{isolation:isolate;background:#060b15}#fx{z-index:-1;pointer-events:none}bod
   display: grid !important;
   place-items: center;
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  top: auto;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: none;
   z-index: 25;
   width: 54px;
   height: 70px;
@@ -63,6 +64,7 @@ body{isolation:isolate;background:#060b15}#fx{z-index:-1;pointer-events:none}bod
   .gallery-dialog.expanded .dialog-image-wrap :is(#prevPhoto,#nextPhoto) {
     width: 40px;
     height: 56px;
+    bottom: max(14px, env(safe-area-inset-bottom));
     font-size: 24px;
   }
   .gallery-dialog.expanded .dialog-image-wrap #prevPhoto { left: 8px; }
