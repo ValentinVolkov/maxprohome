@@ -1,11 +1,10 @@
-name: Sync Google Drive photos and site content
+name: Sync Google Drive photos only
 
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/sync-drive.yml'
-      - 'scripts/sync_site.py'
       - 'requirements-sync.txt'
   schedule:
     - cron: "*/30 * * * *"
@@ -42,18 +41,13 @@ jobs:
           GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_DRIVE_FOLDER_ID: "1WkqYHSXc_MWA9HMtxic9Yq4Dk5Tg2J95"
         run: python scripts/sync_drive.py
-      - name: Update prices, services and texts from Google Sheets
-        env:
-          GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON }}
-          GOOGLE_SHEET_ID: "1_RFf3ZEq-bwRL70iwf2LhhESl4kZIYefNgPDa9KzPo0"
-        run: python scripts/sync_site.py
       - name: Commit only gallery-generated files
         id: commit
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- assets/images/drive assets/js/drive-projects.js assets/drive-sync-cache.json assets/js/site-content.js
+          git add -A -- assets/images/drive assets/js/drive-projects.js assets/drive-sync-cache.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No gallery updates."
