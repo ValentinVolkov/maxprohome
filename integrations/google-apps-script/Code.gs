@@ -37,7 +37,7 @@ function safeReply_(result) {
   const data = JSON.stringify(result).replace(/</g,'\\u003c');
   const html = '<!doctype html><meta charset="UTF-8"><title>MaxRemont</title>' +
     '<script>window.top.postMessage(' + data + ',' +
-    JSON.stringify(SITE_ORIGIN_) + ');<\\/script>';
+    JSON.stringify(SITE_ORIGIN_) + ');</script>';
   return HtmlService.createHtmlOutput(html)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
