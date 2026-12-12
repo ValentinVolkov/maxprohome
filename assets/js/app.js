@@ -191,21 +191,15 @@ $('#printEstimate').addEventListener('click',()=>{if(!qty.size){alert('Снач�
 drawPrices();drawTotal();
 const form=$('#contactForm');
 const attachments=Array.from(form.querySelectorAll('.lead-attachment'));
-const status=$('#leadStatus');
-const submit=$('#sendLead');
-const ENDPOINT=String(window.MAX_LEAD_ENDPOINT||'').trim();
-const endpointOk=/^https:\/\/script\.google\.com\/macros\/s\/[-\w]+\/exec$/.test(ENDPOINT);
-const allowedExtensions=new Set(['jpg','jpeg','png','webp','pdf','doc','docx','xls','xlsx']);
-const types={
- jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',
- pdf:'application/pdf',doc:'application/msword',
- docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
- xls:'application/vnd.ms-excel',
- xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-};
+const status=$('#leadStatus'),submit=$('#sendLead');
+const CONFIG=window.MAX_LEAD_CONFIG||{};
+const endpoint=String(CONFIG.endpoint||'');
+const sitekey=String(CONFIG.turnstileSiteKey||'');
+const endpointOk=/^https:\/\/[a-z\d-]+\.[a-z\d-]+\.workers\.dev\/api\/lead$/.test(endpoint);
 const MAX_FILE_BYTES=10*1024*1024;
-const formOpened=Date.now();
-let sending=false;
+const allowedExtensions=new Set(['jpg','jpeg','png','webp','pdf','doc','docx','xls','xlsx']);
+const enteredAt=Date.now();
+let sending=false,widgetId=null;
 function notify(msg,error=false){
  status.hidden=!msg;
  status.textContent=msg;
@@ -214,12 +208,9 @@ function notify(msg,error=false){
 }
 function attachmentInfo(){
  let total=0,count=0,bad=[];
- for(const input of attachments){
-  for(const file of input.files){
-   total+=file.size;count++;
-   const ext=file.name.split('.').pop()?.toLowerCase();
-   if(!allowedExtensions.has(ext)||!file.size)bad.push(file.name);
-  }
+ for(const input of attachments)for(const file of input.files){
+  count++;total+=file.size;
+  if(!file.size||!allowedExtensions.has(file.name.split('.').pop().toLowerCase()))bad.push(file.name);
  }
  return {total,count,bad};
 }
@@ -237,98 +228,83 @@ attachments.forEach(el=>el.addEventListener('change',()=>{
  else if(info.bad.length)notify('Допускаются JPG, PNG, WebP, PDF, DOC/DOCX и XLS/XLSX.',true);
  else notify('');
 }));
-function encodeFile(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onerror=()=>reject(Error('Не удалось прочитать файл '+file.name));
-  reader.onload=()=>{
-   const base64=String(reader.result).split(',')[1]||'';
-   resolve({name:file.name.slice(0,120),type:types[file.name.split('.').pop().toLowerCase()],base64});
-  };
-  reader.readAsDataURL(file);
- });
+function resetChallenge(){
+ if(widgetId!==null&&window.turnstile)window.turnstile.reset(widgetId);
 }
-function gatewayReply(nonce){
- return new Promise((resolve,reject)=>{
-  const timer=setTimeout(()=>{cleanup();reject(Error('Google не подтвердил получение. Проверьте соединение и не отправляйте заявку повторно, пока не убедитесь, что письмо не пришло.'))},60000);
-  function cleanup(){clearTimeout(timer);removeEventListener('message',onMessage)}
-  function onMessage(e){
-   if(!/^https:\/\/(?:[a-z0-9-]+\.)*googleusercontent\.com$/.test(e.origin)&&
-      e.origin!=='https://script.google.com')return;
-   const data=e.data;
-   if(!data||data.channel!=='maxremont-leads-v1'||data.nonce!==nonce)return;
-   cleanup();
-   if(data.ok===true)resolve();
-   else reject(Error(String(data.error||'Отправка не завершена.').slice(0,200)));
-  }
-  addEventListener('message',onMessage);
- });
-}
-function postThroughIframe(payload){
- const frame=$('#leadTransportFrame');
- if(!frame)throw Error('Не настроен безопасный канал отправки.');
- const transport=document.createElement('form');
- transport.method='POST';
- transport.action=ENDPOINT;
- transport.target=frame.name;
- transport.enctype='application/x-www-form-urlencoded';
- transport.acceptCharset='UTF-8';
- transport.style.display='none';
- const input=document.createElement('input');
- input.type='hidden';input.name='payload';input.value=JSON.stringify(payload);
- transport.append(input);
- document.body.append(transport);
- try{transport.submit()}
- finally{transport.remove()}
-}
-if(!endpointOk){
- notify('Приём заявок временно не настроен. Форма не отправляет личные данные до подключения Google.',true);
- submit.disabled=true;
-}else{
- form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(sending)return;
-  const name=$('#leadName').value.trim(),phone=$('#leadPhone').value.trim(),
-        email=$('#leadEmail').value.trim(),message=$('#leadMessage').value.trim(),
-        honey=form.querySelector('input[name="_honey"]')?.value||'';
-  const info=attachmentSummary();
-  if(!name||!phone||!message||!form.reportValidity()){
-   notify('Укажите имя, телефон, описание задачи и согласие на обработку данных.',true);return;
-  }
-  if(!/^[+\d\s()\-]{7,25}$/.test(phone)){
-   notify('Проверьте номер телефона.',true);return;
-  }
-  if(info.total>MAX_FILE_BYTES||info.bad.length){
-   notify('Удалите недопустимые или слишком большие вложения.',true);return;
-  }
-  const selected=prices.filter(p=>qty.has(p.id));
-  const estimate=selected.length
+async function sendLead(e){
+ e.preventDefault();
+ if(sending)return;
+ if(!endpointOk||!sitekey||widgetId===null||!window.turnstile){
+  notify('Сервис заявок ещё не настроен. Отправка отключена.',true);
+  return;
+ }
+ const name=$('#leadName').value.trim(),phone=$('#leadPhone').value.trim(),
+       email=$('#leadEmail').value.trim(),message=$('#leadMessage').value.trim();
+ const files=attachmentSummary();
+ if(!name||!phone||!message||!form.reportValidity()){
+  notify('Заполните имя, телефон, описание и согласие на обработку данных.',true);return;
+ }
+ if(files.total>MAX_FILE_BYTES||files.bad.length||files.count>3){
+  notify('Выберите до трёх поддерживаемых файлов общим размером не более 10 МБ.',true);return;
+ }
+ const challenge=window.turnstile.getResponse(widgetId);
+ if(!challenge){notify('Подтвердите проверку безопасности Cloudflare.',true);return;}
+ const selected=prices.filter(p=>qty.has(p.id));
+ const estimate=selected.length
    ? selected.map(p=>p.name+' — '+qty.get(p.id)+' '+p.unit+' × '+fmt(p.price)+' = '+fmt(qty.get(p.id)*p.price)).join('\n')
      +'\nИтого: '+fmt(selected.reduce((total,p)=>total+qty.get(p.id)*p.price,0))
      +'\n(цены ориентировочные, требуют подтверждения)'
    : 'Позиции прайса не выбраны';
-  $('#leadEstimate').value=estimate;
-  sending=true;submit.disabled=true;
-  const initial=submit.innerHTML;
-  submit.textContent='Отправляем заявку и файлы…';
-  notify('Подготавливаем вложения и передаём заявку через Google.');
-  try{
-   const files=[];
-   for(const input of attachments)for(const file of input.files)files.push(await encodeFile(file));
-   const nonce=crypto.randomUUID();
-   const payload={nonce,name,phone,email,service:$('#leadService').value,
-     message,estimate,files,honey,elapsedMs:Date.now()-formOpened};
-   const confirmation=gatewayReply(nonce);
-   postThroughIframe(payload);
-   await confirmation;
-   form.reset();attachmentSummary();
-   notify('Заявка и файлы отправлены. Спасибо! Мы свяжемся с Вами.');
-  }catch(err){
-   notify(err.message||'Не удалось отправить заявку. Повторите позже.',true);
-  }finally{
-   sending=false;submit.disabled=false;submit.innerHTML=initial;
-  }
- });
+ const data=new FormData();
+ data.set('name',name);data.set('phone',phone);data.set('email',email);
+ data.set('service',$('#leadService').value);data.set('message',message);
+ data.set('estimate',estimate);data.set('elapsedMs',String(Date.now()-enteredAt));
+ data.set('honey',form.querySelector('input[name="_honey"]')?.value||'');
+ data.set('cf-turnstile-response',challenge);
+ for(const input of attachments)for(const file of input.files)data.append('files',file,file.name);
+ sending=true;submit.disabled=true;
+ const label=submit.innerHTML;
+ submit.textContent='Отправляем заявку и файлы…';
+ notify('Отправка заявки через Cloudflare…');
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
+ try{
+  const res=await fetch(endpoint,{method:'POST',body:data,signal:controller.signal,mode:'cors',credentials:'omit'});
+  const answer=await res.json().catch(()=>({}));
+  if(!res.ok||answer.ok!==true)
+   throw Error(String(answer.error||'Почтовый сервис не подтвердил отправку.').slice(0,200));
+  form.reset();attachmentSummary();
+  notify('Заявка и файлы приняты почтовым сервисом. Спасибо!');
+ }catch(err){
+  if(err.name==='AbortError')
+   notify('Нет подтверждения доставки. Проверьте соединение и не отправляйте повторно, пока не убедитесь, что письмо не пришло.',true);
+  else notify(err.message||'Не удалось отправить заявку. Попробуйте позже.',true);
+ }finally{
+  clearTimeout(timer);sending=false;submit.disabled=false;submit.innerHTML=label;resetChallenge();
+ }
+}
+form.addEventListener('submit',sendLead);
+if(!endpointOk||!sitekey){
+ submit.disabled=true;
+ notify('Форма будет доступна после настройки Cloudflare Email Service и Turnstile.',true);
+}else{
+ submit.disabled=true;
+ notify('Загружаем проверку безопасности Cloudflare…');
+ const script=document.createElement('script');
+ script.async=true;
+ script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+ script.onload=()=>{
+  if(!window.turnstile){notify('Не удалось загрузить проверку Cloudflare.',true);return;}
+  widgetId=window.turnstile.render('#leadTurnstile',{
+   sitekey,
+   theme:'dark',
+   callback:()=>{submit.disabled=false;notify('');},
+   'expired-callback':()=>{submit.disabled=true;notify('Проверка безопасности устарела. Повторите её.',true);},
+   'error-callback':()=>{submit.disabled=true;notify('Ошибка проверки Cloudflare. Обновите страницу.',true);}
+  });
+  notify('');
+ };
+ script.onerror=()=>notify('Не удалось загрузить Turnstile. Проверьте блокировщики.',true);
+ document.head.append(script);
 }
 
 })();
