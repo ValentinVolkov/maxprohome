@@ -25,16 +25,16 @@ jobs:
       - name: Check Cloud Run deployment configuration
         id: config
         env:
-          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID || 'maxremont' }}
           GCP_WIF_PROVIDER: ${{ vars.GCP_WIF_PROVIDER }}
           GCP_DEPLOYER_SERVICE_ACCOUNT: ${{ vars.GCP_DEPLOYER_SERVICE_ACCOUNT }}
           GCP_RUNTIME_SERVICE_ACCOUNT: ${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
-          GOOGLE_OAUTH_CLIENT_ID: ${{ vars.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ vars.GOOGLE_OAUTH_CLIENT_ID || '1041139105265-r3cq5duul08v4e1u0bc7ns8lbejuvint.apps.googleusercontent.com' }}
         shell: bash
         run: |
           if [[ -z "$GCP_PROJECT_ID" || -z "$GCP_WIF_PROVIDER" || -z "$GCP_DEPLOYER_SERVICE_ACCOUNT" || -z "$GCP_RUNTIME_SERVICE_ACCOUNT" || -z "$GOOGLE_OAUTH_CLIENT_ID" ]]; then
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Cloud Run not deployed: set the five required GitHub Actions repository variables. See cloud-run-api/README.md"
+            echo "::notice::Cloud Run not deployed: set the three required WIF/service-account GitHub Actions repository variables. See cloud-run-api/README.md"
           else
             echo "configured=true" >> "$GITHUB_OUTPUT"
           fi
@@ -53,7 +53,7 @@ jobs:
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOYER_SERVICE_ACCOUNT }}
-          project_id: ${{ vars.GCP_PROJECT_ID }}
+          project_id: ${{ vars.GCP_PROJECT_ID || 'maxremont' }}
 
       - name: Deploy MaxRemont API to Cloud Run
         id: deploy
@@ -62,14 +62,14 @@ jobs:
           service: maxremont-admin-api
           region: europe-west3
           source: ./cloud-run-api
-          project_id: ${{ vars.GCP_PROJECT_ID }}
+          project_id: ${{ vars.GCP_PROJECT_ID || 'maxremont' }}
           flags: >-
             --service-account=${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
             --max-instances=1
             --concurrency=1
           env_vars: |-
             SHEET_ID=1_RFf3ZEq-bwRL70iwf2LhhESl4kZIYefNgPDa9KzPo0
-            OAUTH_CLIENT_ID=${{ vars.GOOGLE_OAUTH_CLIENT_ID }}
+            OAUTH_CLIENT_ID=${{ vars.GOOGLE_OAUTH_CLIENT_ID || '1041139105265-r3cq5duul08v4e1u0bc7ns8lbejuvint.apps.googleusercontent.com' }}
             EDITOR_EMAILS=studia182@gmail.com,max_5425@mail.ru
             ALLOWED_ORIGINS=https://valentinvolkov.github.io
 
