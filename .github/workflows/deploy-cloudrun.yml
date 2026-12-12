@@ -1,0 +1,82 @@
+name: Deploy MaxRemont Admin API to Google Cloud Run
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cloud-run-api/**"
+      - ".github/workflows/deploy-cloudrun.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: maxremont-cloudrun-deploy
+  cancel-in-progress: false
+
+jobs:
+  setup-check:
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.config.outputs.configured }}
+    steps:
+      - name: Check Cloud Run deployment configuration
+        id: config
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_WIF_PROVIDER: ${{ vars.GCP_WIF_PROVIDER }}
+          GCP_DEPLOYER_SERVICE_ACCOUNT: ${{ vars.GCP_DEPLOYER_SERVICE_ACCOUNT }}
+          GCP_RUNTIME_SERVICE_ACCOUNT: ${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ vars.GOOGLE_OAUTH_CLIENT_ID }}
+        shell: bash
+        run: |
+          if [[ -z "$GCP_PROJECT_ID" || -z "$GCP_WIF_PROVIDER" || -z "$GCP_DEPLOYER_SERVICE_ACCOUNT" || -z "$GCP_RUNTIME_SERVICE_ACCOUNT" || -z "$GOOGLE_OAUTH_CLIENT_ID" ]]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Cloud Run not deployed: set the five required GitHub Actions repository variables. See cloud-run-api/README.md"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: setup-check
+    if: needs.setup-check.outputs.configured == 'true'
+    runs-on: ubuntu-latest
+    environment: google-cloud-admin-api
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud via Workload Identity Federation
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SERVICE_ACCOUNT }}
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+
+      - name: Deploy MaxRemont API to Cloud Run
+        id: deploy
+        uses: google-github-actions/deploy-cloudrun@v3
+        with:
+          service: maxremont-admin-api
+          region: europe-west3
+          source: ./cloud-run-api
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          flags: >-
+            --service-account=${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
+            --max-instances=1
+            --concurrency=1
+          env_vars: |-
+            SHEET_ID=1_RFf3ZEq-bwRL70iwf2LhhESl4kZIYefNgPDa9KzPo0
+            OAUTH_CLIENT_ID=${{ vars.GOOGLE_OAUTH_CLIENT_ID }}
+            EDITOR_EMAILS=studia182@gmail.com,max_5425@mail.ru
+            ALLOWED_ORIGINS=https://valentinvolkov.github.io
+
+      - name: Show Cloud Run address
+        env:
+          SERVICE_URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          echo "Deployed Cloud Run service: $SERVICE_URL"
+          echo "Update assets/js/admin-config.js with the Cloud Run URL and Google OAuth Client ID."
+          echo "Ensure the Cloud Run service has been configured to accept unauthenticated invocations at the IAM layer; the API still checks Google ID tokens on every /api/ request."
