@@ -1861,59 +1861,6 @@ window.MAX_DRIVE_PROJECTS = [
     "folder": "https://drive.google.com/drive/folders/1hpmJWIKMhEgRG_TUGneaosQMbeBI44dv"
   },
   {
-    "title": "коттедж Артура (в процессе)",
-    "category": "Дома",
-    "description": "Фотографии выполненных работ: коттедж Артура (в процессе).",
-    "images": [
-      {
-        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-13qI_K5dri5DnW4GAh7ADgCt7FqJVLzDJ.webp",
-        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-13qI_K5dri5DnW4GAh7ADgCt7FqJVLzDJ.webp",
-        "alt": "коттедж Артура (в процессе) — IMG_5631.JPG"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1-3_lp2-KYDtk10RyZjgm-z8f9TyUjJNA.webp",
-        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1-3_lp2-KYDtk10RyZjgm-z8f9TyUjJNA.webp",
-        "alt": "коттедж Артура (в процессе) — IMG_5632.JPG"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1BQf0eGN_GruLJv6-YijF9k8Oca61dRsZ.webp",
-        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1BQf0eGN_GruLJv6-YijF9k8Oca61dRsZ.webp",
-        "alt": "коттедж Артура (в процессе) — IMG_4485.JPG"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1kgSXEHfxlBNjIBfha42O2PCUo2x-L2Uo.webp",
-        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1kgSXEHfxlBNjIBfha42O2PCUo2x-L2Uo.webp",
-        "alt": "коттедж Артура (в процессе) — IMG_4492.JPG"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1WiN6ubYoW_igfvWkvlNmCxd5iXGVm9hu.webp",
-        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1WiN6ubYoW_igfvWkvlNmCxd5iXGVm9hu.webp",
-        "alt": "коттедж Артура (в процессе) — IMG_4507.JPG"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1e_b2Lye_dAQHSxZMfc54m-9Hn7_8xd1W.webp",
-        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1e_b2Lye_dAQHSxZMfc54m-9Hn7_8xd1W.webp",
-        "alt": "коттедж Артура (в процессе) — IMG_4508.JPG"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1hvfcLZLGXekOnbUzym9R9btoxHl93CuO.webp",
-        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1hvfcLZLGXekOnbUzym9R9btoxHl93CuO.webp",
-        "alt": "коттедж Артура (в процессе) — IMG_4509.JPG"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-19tWPcbgzI-3Mz9AvV-kLpmh6-aH-uFmY.webp",
-        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-19tWPcbgzI-3Mz9AvV-kLpmh6-aH-uFmY.webp",
-        "alt": "коттедж Артура (в процессе) — IMG_4562.JPG"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1x-RknmAfQScaBsn1MpXShDExiHignlxE.webp",
-        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1x-RknmAfQScaBsn1MpXShDExiHignlxE.webp",
-        "alt": "коттедж Артура (в процессе) — IMG_4563.JPG"
-      }
-    ],
-    "folder": "https://drive.google.com/drive/folders/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY"
-  },
-  {
     "title": "коттедж Дмитрия",
     "category": "Дома",
     "description": "Фотографии выполненных работ: коттедж Дмитрия.",
@@ -2198,6 +2145,274 @@ window.MAX_DRIVE_PROJECTS = [
       }
     ],
     "folder": "https://drive.google.com/drive/folders/1E9-S7qr0j7KFoBrExul4m2GfpjJ8gErn"
+  },
+  {
+    "title": "Частные дома коттеджи ",
+    "category": "Дома",
+    "description": "Фотографии выполненных работ: Частные дома коттеджи .",
+    "images": [
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1lPFCHI74F72UgLGjOYejJkjtmeeLSYdx.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1lPFCHI74F72UgLGjOYejJkjtmeeLSYdx.webp",
+        "alt": "Частные дома коттеджи  — 3BD281F6-5120-42A8-833B-C2D00B762675.jpg"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1RWZcRvWVW30WN-n5fn5-NVNMdoWyLM0H.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1RWZcRvWVW30WN-n5fn5-NVNMdoWyLM0H.webp",
+        "alt": "Частные дома коттеджи  — IMG_0308.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-13rzY5s2zkM30rfMuCsZ5_ZT1j1fh0Pqi.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-13rzY5s2zkM30rfMuCsZ5_ZT1j1fh0Pqi.webp",
+        "alt": "Частные дома коттеджи  — IMG_0309.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1ST48v8r4JyCk8Fq2uAVWpn8WV5J1WFM6.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1ST48v8r4JyCk8Fq2uAVWpn8WV5J1WFM6.webp",
+        "alt": "Частные дома коттеджи  — IMG_0310.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1JSm3fDeCzRyi-Vcia1UM9cSGry7t5K3X.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1JSm3fDeCzRyi-Vcia1UM9cSGry7t5K3X.webp",
+        "alt": "Частные дома коттеджи  — IMG_0671.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1o6099q2IgoYkRMwmRU0MeGhTPnl9KmSe.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1o6099q2IgoYkRMwmRU0MeGhTPnl9KmSe.webp",
+        "alt": "Частные дома коттеджи  — IMG_0674.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1GtaPQSwHA2Q6w6gueo9Hyj-HCVd1MfRU.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1GtaPQSwHA2Q6w6gueo9Hyj-HCVd1MfRU.webp",
+        "alt": "Частные дома коттеджи  — IMG_0720.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1eLqjv9M0IonXFUJIr9PUXIdACZQeVIAk.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1eLqjv9M0IonXFUJIr9PUXIdACZQeVIAk.webp",
+        "alt": "Частные дома коттеджи  — IMG_0721.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1A47XZWzwdMp_dW_DTBLMumXOXPe7Fo1X.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1A47XZWzwdMp_dW_DTBLMumXOXPe7Fo1X.webp",
+        "alt": "Частные дома коттеджи  — IMG_0941.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1sT-9fy0Lxo2UgAfgWPkLO4BMvoHHlNDW.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1sT-9fy0Lxo2UgAfgWPkLO4BMvoHHlNDW.webp",
+        "alt": "Частные дома коттеджи  — IMG_0967.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1SC4nkf_fwbcQkNaabsbyXm0s38h2aZ_y.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1SC4nkf_fwbcQkNaabsbyXm0s38h2aZ_y.webp",
+        "alt": "Частные дома коттеджи  — IMG_1044.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1ZEFJRGXVwidhSk-kElD4BSke1EmtVSpi.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1ZEFJRGXVwidhSk-kElD4BSke1EmtVSpi.webp",
+        "alt": "Частные дома коттеджи  — IMG_1050.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1oIMgiHBZPeIFi4n147y4HVqQMdcxwQQB.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1oIMgiHBZPeIFi4n147y4HVqQMdcxwQQB.webp",
+        "alt": "Частные дома коттеджи  — IMG_1051.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1anINS4SjBH_V4H7jcNjI4Qj52qcuS8jS.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1anINS4SjBH_V4H7jcNjI4Qj52qcuS8jS.webp",
+        "alt": "Частные дома коттеджи  — IMG_1056.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1N4dftCIQ-mNyvjr_3-LPnbzpd5HgdeAy.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1N4dftCIQ-mNyvjr_3-LPnbzpd5HgdeAy.webp",
+        "alt": "Частные дома коттеджи  — IMG_1085.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1L9owxZe5OKmScBCth2HaCujiCX88a_hp.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1L9owxZe5OKmScBCth2HaCujiCX88a_hp.webp",
+        "alt": "Частные дома коттеджи  — IMG_1086.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1c7LTZAXjozx4kASXOoyNgiTU0FGXY_fg.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1c7LTZAXjozx4kASXOoyNgiTU0FGXY_fg.webp",
+        "alt": "Частные дома коттеджи  — IMG_1087.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1lb0X1d6Pp9yG1QEuYRvB2N9eK0wnXjY_.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1lb0X1d6Pp9yG1QEuYRvB2N9eK0wnXjY_.webp",
+        "alt": "Частные дома коттеджи  — IMG_1088.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1iL17Gt8HuQd-tyrYpEGu5sz0tOGF2wOa.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1iL17Gt8HuQd-tyrYpEGu5sz0tOGF2wOa.webp",
+        "alt": "Частные дома коттеджи  — IMG_1495.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xLQrpn68-ydA-_v13nTQDUGCJdwlA3oY.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xLQrpn68-ydA-_v13nTQDUGCJdwlA3oY.webp",
+        "alt": "Частные дома коттеджи  — IMG_1496.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1vHQ6IYO5nAwl8mSTFV4U8D83cM0iouQa.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1vHQ6IYO5nAwl8mSTFV4U8D83cM0iouQa.webp",
+        "alt": "Частные дома коттеджи  — IMG_1497.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1l5Ar3fuzc8v9K1wAaI_zTZHPkduJPcgN.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1l5Ar3fuzc8v9K1wAaI_zTZHPkduJPcgN.webp",
+        "alt": "Частные дома коттеджи  — IMG_1498.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1D_evbidOhKxkK4UleHd128DvhsG3Ygai.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1D_evbidOhKxkK4UleHd128DvhsG3Ygai.webp",
+        "alt": "Частные дома коттеджи  — IMG_1499.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1wJpsoaSb5DKoHaDJodN4JMevolT88_TQ.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1wJpsoaSb5DKoHaDJodN4JMevolT88_TQ.webp",
+        "alt": "Частные дома коттеджи  — IMG_1500.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Q3Nh_x0LnZ53iW3EaKkbJzo6yJcik4h0.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Q3Nh_x0LnZ53iW3EaKkbJzo6yJcik4h0.webp",
+        "alt": "Частные дома коттеджи  — IMG_1501.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1JgeePCt7m0A0iyqbkfhhyv_mAxEJf9o9.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1JgeePCt7m0A0iyqbkfhhyv_mAxEJf9o9.webp",
+        "alt": "Частные дома коттеджи  — IMG_1843.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1RI-aaBFiSMakqV9u5-kmXHGi_fcvjwmk.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1RI-aaBFiSMakqV9u5-kmXHGi_fcvjwmk.webp",
+        "alt": "Частные дома коттеджи  — IMG_1844.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-15T4zs9zZdIASfT419igjIHm3fSDrMN5R.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-15T4zs9zZdIASfT419igjIHm3fSDrMN5R.webp",
+        "alt": "Частные дома коттеджи  — IMG_1845.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-15xhj_vzRgHuGJLhGBi4cNMsqlv3y_18r.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-15xhj_vzRgHuGJLhGBi4cNMsqlv3y_18r.webp",
+        "alt": "Частные дома коттеджи  — IMG_1846.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Sv4BxbkGPK9AFBP7RW6OKMqLvW60mFnK.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Sv4BxbkGPK9AFBP7RW6OKMqLvW60mFnK.webp",
+        "alt": "Частные дома коттеджи  — IMG_1847.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1vZ0_zJzVwRxYzGmzWZNydJjVAFkZGwkE.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1vZ0_zJzVwRxYzGmzWZNydJjVAFkZGwkE.webp",
+        "alt": "Частные дома коттеджи  — IMG_1848.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-14wOYiaEBT_3QLydcmqMALqjvP5pQRVQC.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-14wOYiaEBT_3QLydcmqMALqjvP5pQRVQC.webp",
+        "alt": "Частные дома коттеджи  — IMG_1850.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-19tGnUI-PuZBglWj1ZvozaH0DpH4jT0Bd.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-19tGnUI-PuZBglWj1ZvozaH0DpH4jT0Bd.webp",
+        "alt": "Частные дома коттеджи  — IMG_1851.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1zkL8SKVI2i1uOFXwr-O1UzIRnWXdwSIY.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1zkL8SKVI2i1uOFXwr-O1UzIRnWXdwSIY.webp",
+        "alt": "Частные дома коттеджи  — IMG_1852.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1RLefNWB7J8g5WzqW4C8eMILhlEezYPTs.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1RLefNWB7J8g5WzqW4C8eMILhlEezYPTs.webp",
+        "alt": "Частные дома коттеджи  — IMG_1855.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xsjOBJrgktuDyU-QV1-TPVONdoKUTHFU.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xsjOBJrgktuDyU-QV1-TPVONdoKUTHFU.webp",
+        "alt": "Частные дома коттеджи  — IMG_1856.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-10NrvCLvkr7PONFyIysxaGOdMXe6PoA3y.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-10NrvCLvkr7PONFyIysxaGOdMXe6PoA3y.webp",
+        "alt": "Частные дома коттеджи  — IMG_1857.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1SEe7cdGz3QnHxPY03rE8Z9ljUGPBY0Zc.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1SEe7cdGz3QnHxPY03rE8Z9ljUGPBY0Zc.webp",
+        "alt": "Частные дома коттеджи  — IMG_1859.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-17ubbRFiXDWRX8aptH2_4PbBWOqtV3Em9.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-17ubbRFiXDWRX8aptH2_4PbBWOqtV3Em9.webp",
+        "alt": "Частные дома коттеджи  — IMG_1876.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1P5CfdVuIFglIseoC4ZAiu00DnY_KXKEI.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1P5CfdVuIFglIseoC4ZAiu00DnY_KXKEI.webp",
+        "alt": "Частные дома коттеджи  — IMG_1877.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Kznz8p5YT9F0SxztSlJz9OoR13Np0cUr.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Kznz8p5YT9F0SxztSlJz9OoR13Np0cUr.webp",
+        "alt": "Частные дома коттеджи  — IMG_1878.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-142pHIrqVl46CIuTWAywZrMbnuXr4E3h.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-142pHIrqVl46CIuTWAywZrMbnuXr4E3h.webp",
+        "alt": "Частные дома коттеджи  — IMG_1879.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xkrHcf-9yInAx48G7rBVFc0f-bqAtZ4Z.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xkrHcf-9yInAx48G7rBVFc0f-bqAtZ4Z.webp",
+        "alt": "Частные дома коттеджи  — IMG_1880.HEIC"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-13qI_K5dri5DnW4GAh7ADgCt7FqJVLzDJ.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-13qI_K5dri5DnW4GAh7ADgCt7FqJVLzDJ.webp",
+        "alt": "Частные дома коттеджи  — IMG_5631.JPG"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1-3_lp2-KYDtk10RyZjgm-z8f9TyUjJNA.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1-3_lp2-KYDtk10RyZjgm-z8f9TyUjJNA.webp",
+        "alt": "Частные дома коттеджи  — IMG_5632.JPG"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1BQf0eGN_GruLJv6-YijF9k8Oca61dRsZ.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1BQf0eGN_GruLJv6-YijF9k8Oca61dRsZ.webp",
+        "alt": "Частные дома коттеджи  — IMG_4485.JPG"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1kgSXEHfxlBNjIBfha42O2PCUo2x-L2Uo.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1kgSXEHfxlBNjIBfha42O2PCUo2x-L2Uo.webp",
+        "alt": "Частные дома коттеджи  — IMG_4492.JPG"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1WiN6ubYoW_igfvWkvlNmCxd5iXGVm9hu.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1WiN6ubYoW_igfvWkvlNmCxd5iXGVm9hu.webp",
+        "alt": "Частные дома коттеджи  — IMG_4507.JPG"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1e_b2Lye_dAQHSxZMfc54m-9Hn7_8xd1W.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1e_b2Lye_dAQHSxZMfc54m-9Hn7_8xd1W.webp",
+        "alt": "Частные дома коттеджи  — IMG_4508.JPG"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1hvfcLZLGXekOnbUzym9R9btoxHl93CuO.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1hvfcLZLGXekOnbUzym9R9btoxHl93CuO.webp",
+        "alt": "Частные дома коттеджи  — IMG_4509.JPG"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-19tWPcbgzI-3Mz9AvV-kLpmh6-aH-uFmY.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-19tWPcbgzI-3Mz9AvV-kLpmh6-aH-uFmY.webp",
+        "alt": "Частные дома коттеджи  — IMG_4562.JPG"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1x-RknmAfQScaBsn1MpXShDExiHignlxE.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1x-RknmAfQScaBsn1MpXShDExiHignlxE.webp",
+        "alt": "Частные дома коттеджи  — IMG_4563.JPG"
+      }
+    ],
+    "folder": "https://drive.google.com/drive/folders/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY"
   },
   {
     "title": "электрика",
