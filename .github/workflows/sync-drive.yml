@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/sync-drive.yml'
       - 'scripts/sync_site.py'
+      - 'requirements-sync.txt'
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
