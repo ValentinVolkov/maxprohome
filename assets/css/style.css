@@ -126,3 +126,17 @@ body{isolation:isolate;background:#060b15}#fx{z-index:-1;pointer-events:none}bod
   .gallery-dialog.expanded[open] .dialog-image-wrap > #nextPhoto,
   .gallery-dialog:fullscreen .dialog-image-wrap > #nextPhoto { right: max(6px, env(safe-area-inset-right)) !important; }
 }
+
+/* V10 — fullscreen arrows anchored to the bottom left/right corners. */
+.gallery-dialog.expanded[open] .dialog-image-wrap > :is(#prevPhoto,#nextPhoto),
+.gallery-dialog:fullscreen .dialog-image-wrap > :is(#prevPhoto,#nextPhoto) {
+  top: auto !important;
+  bottom: max(24px, env(safe-area-inset-bottom)) !important;
+  transform: none !important;
+}
+@media (max-width:620px) {
+  .gallery-dialog.expanded[open] .dialog-image-wrap > :is(#prevPhoto,#nextPhoto),
+  .gallery-dialog:fullscreen .dialog-image-wrap > :is(#prevPhoto,#nextPhoto) {
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  }
+}
