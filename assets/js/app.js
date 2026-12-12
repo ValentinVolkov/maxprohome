@@ -8,6 +8,57 @@ const menu=$('#menuToggle'),nav=$('#nav');
 menu.addEventListener('click',()=>{let on=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(on));menu.setAttribute('aria-label',on?'Закрыть меню':'Открыть меню')});
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 
+// Render owner-editable content safely without HTML injection.
+const siteContent=window.MAX_SITE_CONTENT || {};
+const trimSpaces=s=>String(s||'').replace(/\\s+/g,' ').trim();
+const textSelectors={
+  hero_title:'.hero-text h1',
+  hero_description:'.hero-text > p',
+  services_title:'.services-section h2',
+  services_description:'.services-section .section-heading > p',
+  portfolio_title:'.portfolio-section h2',
+  portfolio_description:'.portfolio-section .section-heading > p',
+  steps_title:'.approach-info h2',
+  pricing_title:'.prices-section h2',
+  contact_title:'.contact-copy h2',
+  contact_description:'.contact-copy > p'
+};
+const originalTexts={
+  hero_title:'Ремонт, который видно по деталям.',
+  hero_description:'От электрики и черновой подготовки до финального штриха. Показываем реальные объекты, подробно рассказываем об услугах и помогаем разобраться в стоимости работ.',
+  services_title:'Работаем по всем фронтам',
+  services_description:'От отдельных задач до комплексной отделки: для квартиры, дома или коммерческого помещения.',
+  portfolio_title:'Не обещания. Реальные объекты.',
+  portfolio_description:'Все фотографии — из предоставленного архива МаксРемонт. Нажмите на проект, чтобы посмотреть другие ракурсы.',
+  steps_title:'Ремонт начинается с понятного плана',
+  pricing_title:'Считаем по позициям',
+  contact_title:'Есть задача? Разберём её вместе.',
+  contact_description:'Опишите помещение и вид ремонта. Мы подготовили удобную форму заявки: её можно сформировать и скопировать, чтобы отправить мастеру по выбранному каналу связи.'
+};
+for(const [key,selector] of Object.entries(textSelectors)){
+  const el=$(selector),value=siteContent.texts?.[key];
+  if(!el || typeof value!=='string' || !value.trim())continue;
+  // Keep the existing emphasized markup when original copy hasn't changed.
+  if(trimSpaces(value)!==trimSpaces(originalTexts[key]))el.textContent=value;
+}
+if(Array.isArray(siteContent.services)&&siteContent.services.length){
+  const grid=$('.services-grid');
+  if(grid){
+    grid.replaceChildren();
+    const icons=['⌂','▦','⌁','◉','▤','⌗'];
+    const ordered=siteContent.services.filter(x=>x.visible!==false).sort((a,b)=>(a.order||99)-(b.order||99));
+    ordered.forEach((service,i)=>{
+      const card=document.createElement('article');card.className='service-card';
+      const num=document.createElement('span');num.className='service-number';num.textContent=String(i+1).padStart(2,'0');
+      const icon=document.createElement('div');icon.className='service-icon';icon.textContent=icons[i%icons.length];
+      const title=document.createElement('h3');title.textContent=service.title||'Услуга';
+      const description=document.createElement('p');description.textContent=service.description||'';
+      const link=document.createElement('a');link.href='#contact';link.textContent='Уточнить детали ↗';
+      card.append(num,icon,title,description,link);grid.appendChild(card);
+    });
+  }
+}
+
 // Portfolios assembled from photographs supplied in the connected Google Drive.
 const projects=(Array.isArray(window.MAX_DRIVE_PROJECTS)&&window.MAX_DRIVE_PROJECTS.length ? window.MAX_DRIVE_PROJECTS : window.MAX_PROJECTS)||[];
 const categories=['Все','Квартиры','Санузлы','Дома','Инженерия','Плитка','Металл'];
@@ -35,7 +86,9 @@ drawFilters();drawProjects();
 
 // Prices are reference figures from the sample URL provided by the project owner.
 // These are not verified as МаксРемонт's approved prices.
-const raw=[
+const raw=(window.MAX_SITE_CONTENT && Array.isArray(window.MAX_SITE_CONTENT.prices) && window.MAX_SITE_CONTENT.prices.length)
+  ? window.MAX_SITE_CONTENT.prices.filter(p=>p.visible !== false).map(p=>[p.category,p.name,p.unit,Number(p.price)])
+  : [
 ['Демонтаж','Демонтаж плинтуса ПВХ (без сохранения)','пог. м',55],
 ['Демонтаж','Демонтаж плинтуса ПВХ (с сохранением)','пог. м',80],
 ['Демонтаж','Демонтаж линолеума или ковролина','м²',80],
