@@ -18,7 +18,53 @@ body{isolation:isolate;background:#060b15}#fx{z-index:-1;pointer-events:none}bod
 /* V7: immersive photograph-only fullscreen */
 #exitPhotoScreen{display:none}
 .gallery-dialog.expanded[open]{background:#020408;border:0;box-shadow:none;padding:0;overflow:hidden}
-.gallery-dialog.expanded .dialog-head,.gallery-dialog.expanded .gallery-tools,.gallery-dialog.expanded .gallery-thumbs,.gallery-dialog.expanded .dialog-bottom,.gallery-dialog.expanded #prevPhoto,.gallery-dialog.expanded #nextPhoto{display:none!important}
+.gallery-dialog.expanded .dialog-head,.gallery-dialog.expanded .gallery-tools,.gallery-dialog.expanded .gallery-thumbs,.gallery-dialog.expanded .dialog-bottom{display:none!important}
 .gallery-dialog.expanded .dialog-image-wrap{position:absolute;inset:5px;margin:0;height:auto;width:auto;border:1px solid #477b99;overflow:hidden}
 .gallery-dialog.expanded #photoViewport{inset:2px}
 .gallery-dialog.expanded #exitPhotoScreen{display:grid;place-items:center;position:absolute;z-index:20;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:44px;height:44px;background:#081321db;color:#a6eaff;border:1px solid #80e7ff;font-size:23px;box-shadow:0 0 15px #80e7ff33}
+
+
+/* V8 — fullscreen navigation controls. Keep the image, CAD frame and exit button. */
+.gallery-dialog.expanded .dialog-image-wrap #prevPhoto,
+.gallery-dialog.expanded .dialog-image-wrap #nextPhoto {
+  display: grid !important;
+  place-items: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  width: 54px;
+  height: 70px;
+  margin: 0;
+  padding: 0;
+  color: #80e7ff;
+  background: rgba(8,19,33,.88);
+  border: 1px solid rgba(128,231,255,.7);
+  border-radius: 3px;
+  font-size: 30px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.gallery-dialog.expanded .dialog-image-wrap #prevPhoto { left: 18px; right: auto; }
+.gallery-dialog.expanded .dialog-image-wrap #nextPhoto { right: 18px; left: auto; }
+.gallery-dialog.expanded .dialog-image-wrap :is(#prevPhoto,#nextPhoto):hover {
+  background: rgba(45,98,133,.95);
+  box-shadow: 0 0 24px rgba(128,231,255,.5);
+}
+.gallery-dialog.expanded .dialog-image-wrap :is(#prevPhoto,#nextPhoto):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.gallery-dialog.expanded .dialog-image-wrap :is(#prevPhoto,#nextPhoto):disabled {
+  display: none !important;
+}
+@media (max-width:620px) {
+  .gallery-dialog.expanded .dialog-image-wrap :is(#prevPhoto,#nextPhoto) {
+    width: 40px;
+    height: 56px;
+    font-size: 24px;
+  }
+  .gallery-dialog.expanded .dialog-image-wrap #prevPhoto { left: 8px; }
+  .gallery-dialog.expanded .dialog-image-wrap #nextPhoto { right: 8px; }
+}
