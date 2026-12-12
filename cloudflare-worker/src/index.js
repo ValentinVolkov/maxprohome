@@ -108,9 +108,17 @@ function getServiceAccount(env) {
   } catch {
     throw new ApiError("Некорректный секрет Google Service Account", 503);
   }
-  if (service?.type !== "service_account" || !service.client_email ||
-      !service.private_key || !service.private_key_id) {
-    throw new ApiError("У сервисного аккаунта отсутствуют обязательные поля", 503);
+  // Explicit field-name diagnostics; never echo key material or its values.
+  const required = ["type", "client_email", "private_key", "private_key_id"];
+  const missing = required.filter(field => typeof service?.[field] !== "string" ||
+    service[field].trim() === "");
+  if (missing.length || service.type !== "service_account") {
+    const hint = service?.type === "authorized_user" || service?.web || service?.installed
+      ? " Загружен OAuth client JSON, а нужен JSON-ключ Service Account."
+      : "";
+    const details = missing.length ? " Отсутствуют поля: " + missing.join(", ") + "." : "";
+    throw new ApiError("Неверный GOOGLE_SERVICE_ACCOUNT_JSON." + details + hint +
+      " Проверьте Cloudflare Secret: вставьте полный JSON-ключ сервисного аккаунта, не OAuth Client ID.", 503);
   }
   return service;
 }
