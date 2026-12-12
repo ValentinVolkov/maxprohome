@@ -1,9 +1,0 @@
-.git
-.gitignore
-__pycache__/
-*.pyc
-.env*
-env.yaml
-*.key
-*.pem
-credentials.json
