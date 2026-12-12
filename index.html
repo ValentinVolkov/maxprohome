@@ -83,11 +83,8 @@
     <section class="cta-section" id="contact"><div class="container contact-grid"><div class="contact-copy"><span class="kicker">05 / СВЯЗЬ</span><h2>Есть задача?<br><em>Разберём её вместе.</em></h2>
 <p>Расскажите о ремонте, приложите фотографии помещения, чертежи или документы. Заявка с вложениями придёт специалисту на почту.</p>
 <div class="contact-placeholder"><span class="dot"></span><div><strong>Заявки принимаются по электронной почте</strong><span>После отправки свяжемся с Вами по указанному телефону или email.</span></div></div></div>
-<form class="contact-form" id="contactForm" method="POST" action="https://formsubmit.co/305@nekargo.ru" enctype="multipart/form-data" accept-charset="UTF-8">
+<form class="contact-form" id="contactForm" method="POST" autocomplete="on">
   <h3>Отправить заявку на ремонт</h3>
-  <input type="hidden" name="_subject" value="МаксРемонт — новая заявка с сайта">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="true">
   <input type="hidden" name="Предварительная смета" id="leadEstimate" value="Не выбраны позиции прайса">
   <div class="form-honey" aria-hidden="true"><label>Оставьте поле пустым<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
   <label for="leadName">Как к Вам обращаться
@@ -121,10 +118,11 @@
     </label>
     <span id="attachmentSummary" class="upload-summary" aria-live="polite">Файлы не выбраны</span>
   </div>
-  <label class="form-consent"><input type="checkbox" required> <span>Согласен(на) на обработку указанных данных для ответа на заявку и передачу сведений через сервис FormSubmit.</span></label>
+  <label class="form-consent"><input type="checkbox" required> <span>Согласен(на) на обработку моих данных и вложений для ответа на заявку. Данные передаются через Google Apps Script и почтовый сервис Google.</span></label>
   <p id="leadStatus" class="form-status" role="status" aria-live="polite" hidden></p>
+  <iframe id="leadTransportFrame" name="leadTransportFrame" title="Передача заявки" hidden tabindex="-1" aria-hidden="true"></iframe>
   <button class="btn btn-primary form-submit" type="submit" id="sendLead">Отправить заявку и файлы <span>↗</span></button>
-  <p class="form-hint">Заявка отправляется через FormSubmit на 305@nekargo.ru. Если сервис впервые используется для адреса, владелец почты должен подтвердить его в письме активации. Файлы передаются стороннему сервису.</p>
+  <p class="form-hint">Данные и вложения передаются через защищённое соединение в обработчик Google. Получатель письма не публикуется на сайте.</p>
 </form></div></section>
   </main>
   <footer class="footer"><div class="container footer-top"><a class="brand footer-brand" href="#top"><img class="brand-symbol" src="assets/logo.svg" alt="" width="52" height="52"><span class="brand-type">МАКС<span>РЕМОНТ</span><small>РЕМОНТ • ОТДЕЛКА • ИНЖЕНЕРИЯ</small></span></a><div class="footer-links"><a href="#services">Услуги</a><a href="#portfolio">Портфолио</a><a href="#pricing">Прайс</a><a href="#contact">Контакты</a></div></div><div class="container footer-bottom"><span>© <span id="year">2026</span> МаксРемонт. Демонстрационная версия сайта.</span><a href="#top">Наверх ↑</a></div></footer>
