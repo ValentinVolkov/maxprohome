@@ -165,3 +165,61 @@ body{isolation:isolate;background:#060b15}#fx{z-index:-1;pointer-events:none}bod
   outline: 2px solid #80e7ff;
   outline-offset: 3px;
 }
+
+/* V12 — readable typography. Larger body copy, stronger contrast and spacing. */
+:root{--muted:#c0ccdf;--white:#f6f9ff}
+html{font-size:16px}
+body{font-size:17px;line-height:1.75;color:#edf4ff}
+.nav a{font-size:15px;line-height:1.4;font-weight:650;color:#edf4ff}
+.header-cta{font-size:14px;line-height:1.4}
+.header-inner{gap:14px}
+.nav{gap:clamp(10px,1.35vw,22px)}
+.brand-type>small{font-size:10px;letter-spacing:.7px;color:#c1d0e3}
+.hero-text>p,.hero-text p{font-size:clamp(17px,1.45vw,20px);line-height:1.8;color:#dbe7f6}
+.section-heading>p,.section-heading p{font-size:17px;line-height:1.8;color:#dce7f7}
+.eyebrow,.kicker{font-size:13px;letter-spacing:1.2px;line-height:1.6}
+.service-card h3{font-size:clamp(21px,1.8vw,25px);line-height:1.35}
+.service-card p{font-size:16px;line-height:1.8;color:#dce7f5}
+.service-card a{font-size:15px;line-height:1.5}
+.project-description small,.frame-id,.photocount{font-size:12px;line-height:1.5}
+.project-description h3{font-size:20px;line-height:1.4}
+.project-description p{font-size:15px;line-height:1.75;color:#d4e0ef}
+.btn{font-size:15px;min-height:54px}
+.price-table th{font-size:13px;line-height:1.5;letter-spacing:.45px;color:#e1ebf8}
+.price-table td{font-size:15px;line-height:1.65;color:#edf3fb;padding-block:14px}
+.price-table td:nth-child(2){color:#d4dfef}
+.price-note p,.price-note small{font-size:15px;line-height:1.75}
+.price-tools label,.price-tools select,.price-tools input,.search-field,.filter-bar button{font-size:15px}
+.contact-copy>p{font-size:17px;line-height:1.85;color:#dbe6f5}
+.contact-form label{font-size:15px;line-height:1.5;color:#e1eaf7}
+.contact-form input,.contact-form textarea,.contact-form select{font-size:16px;line-height:1.5}
+.contact-form p,.contact-placeholder p{font-size:15px;line-height:1.75;color:#d9e3f2}
+.dialog-bottom{font-size:15px;line-height:1.65;color:#dce8f8}
+.dialog-head span,#galleryCount{font-size:13px}
+.gallery-tools button{font-size:15px}
+.footer,.footer a,.footer p,.footer small{font-size:14px;line-height:1.75;color:#cbd7e8}
+@media(max-width:1000px){
+  .nav a{font-size:15px}
+  .header-inner{gap:10px}
+}
+@media(max-width:850px){
+  body{font-size:16px}
+  .nav a{font-size:17px;line-height:1.55}
+  .hero-text p,.section-heading p,.contact-copy>p{font-size:17px}
+  .service-card p{font-size:16px}
+  .price-table th{font-size:13px}
+  .price-table td{font-size:15px}
+}
+@media(max-width:620px){
+  .container{width:min(calc(100% - 32px),var(--container))}
+  .eyebrow,.kicker{font-size:12px;letter-spacing:.7px}
+  .brand-type>small{font-size:8.5px}
+  .hero-text>p,.hero-text p{font-size:17px;line-height:1.75}
+  .section-heading>p,.section-heading p{font-size:16px}
+  .service-card h3{font-size:21px}
+  .service-card p{font-size:16px}
+  .project-description h3{font-size:19px}
+  .price-table td{font-size:15px}
+  .contact-copy>p{font-size:16px}
+  .btn{font-size:15px;white-space:normal}
+}
