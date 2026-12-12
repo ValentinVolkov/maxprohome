@@ -189,15 +189,67 @@ $('#priceSearch').addEventListener('input',drawPrices);catSelect.addEventListene
 $('#clearEstimate').addEventListener('click',()=>{qty.clear();drawPrices();drawTotal()});
 $('#printEstimate').addEventListener('click',()=>{if(!qty.size){alert('Сначала укажите объём нужных работ в прайсе.');return}const oldSearch=$('#priceSearch').value,oldCat=catSelect.value;$('#priceSearch').value='';catSelect.value='all';drawPrices();window.print();$('#priceSearch').value=oldSearch;catSelect.value=oldCat;drawPrices()});
 drawPrices();drawTotal();
-const form=$('#contactForm');let currentLead='';
+const form=$('#contactForm');
+const attachments=Array.from(form.querySelectorAll('.lead-attachment'));
+const status=$('#leadStatus');
+const allowedExtensions=new Set(['jpg','jpeg','png','webp','pdf','doc','docx','xls','xlsx']);
+const MAX_FILE_BYTES=10*1024*1024;
+function attachmentInfo(){
+ let total=0,count=0,bad=[];
+ for(const input of attachments){
+  for(const file of input.files){
+   total+=file.size;count++;
+   const ext=file.name.split('.').pop()?.toLowerCase();
+   if(!allowedExtensions.has(ext))bad.push(file.name);
+   if(file.size===0)bad.push(file.name+' (пустой файл)');
+  }
+ }
+ return {total,count,bad};
+}
+function attachmentSummary(){
+ const info=attachmentInfo();
+ const el=$('#attachmentSummary');
+ el.textContent=info.count
+   ? info.count+' файл(ов), '+(info.total/1048576).toFixed(2)+' МБ из 10 МБ'
+   : 'Файлы не выбраны';
+ el.classList.toggle('upload-error',info.total>MAX_FILE_BYTES||info.bad.length>0);
+ return info;
+}
+attachments.forEach(el=>el.addEventListener('change',()=>{
+ const info=attachmentSummary();
+ status.hidden=!(info.total>MAX_FILE_BYTES||info.bad.length);
+ if(!status.hidden)status.textContent=info.total>MAX_FILE_BYTES
+  ? 'Общий размер файлов превышает 10 МБ. Удалите или уменьшите вложения.'
+  : 'Допускаются только изображения JPG, PNG, WebP и документы PDF, DOC/DOCX, XLS/XLSX.';
+}));
 form.addEventListener('submit',e=>{
- e.preventDefault();let name=$('#leadName').value.trim(),phone=$('#leadPhone').value.trim(),service=$('#leadService').value,message=$('#leadMessage').value.trim();
- if(!name&&!phone&&!message){$('#leadName').focus();return}
- currentLead='Заявка на ремонт — МаксРемонт\n'+'Имя: '+(name||'не указано')+'\nТелефон: '+(phone||'не указан')+'\nУслуга: '+service+'\nЗадача: '+(message||'требуется обсуждение');
- const selected=prices.filter(p=>qty.has(p.id));if(selected.length){currentLead+='\n\nПредварительная смета:\n'+selected.map(p=>p.name+' — '+qty.get(p.id)+' '+p.unit+' × '+fmt(p.price)+' = '+fmt(qty.get(p.id)*p.price)).join('\n')+'\nИтого: '+fmt(selected.reduce((s,p)=>s+qty.get(p.id)*p.price,0))+'\n(цены справочные, требуют подтверждения)'}
- $('#leadText').textContent=currentLead;$('#leadResult').hidden=false;$('#leadResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+ const name=$('#leadName').value.trim(),phone=$('#leadPhone').value.trim(),
+       message=$('#leadMessage').value.trim();
+ const files=attachmentSummary();
+ if(!name||!phone||!message){
+  e.preventDefault();
+  status.hidden=false;status.textContent='Укажите имя, телефон и описание задачи.';
+  return;
+ }
+ if(files.total>MAX_FILE_BYTES||files.bad.length){
+  e.preventDefault();
+  status.hidden=false;status.textContent=files.total>MAX_FILE_BYTES
+   ? 'Вложения превышают лимит 10 МБ.'
+   : 'Удалите неподдерживаемые или пустые файлы.';
+  return;
+ }
+ const selected=prices.filter(p=>qty.has(p.id));
+ const estimate=selected.length
+  ? selected.map(p=>p.name+' — '+qty.get(p.id)+' '+p.unit+' × '+fmt(p.price)+' = '+fmt(qty.get(p.id)*p.price)).join('\n')
+    +'\nИтого: '+fmt(selected.reduce((total,p)=>total+qty.get(p.id)*p.price,0))
+    +'\n(цены ориентировочные, требуют подтверждения)'
+  : 'Позиции прайса не выбраны';
+ $('#leadEstimate').value=estimate;
+ status.hidden=false;
+ status.textContent='Отправляем заявку и вложения. Далее сервис может запросить проверку CAPTCHA.';
+ // Native multipart/form-data submission is intentional: it supports FormSubmit attachments.
 });
-$('#copyLead').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentLead);$('#copyLead').textContent='Скопировано ✓'}catch(e){const t=$('#leadText');const s=window.getSelection(),r=document.createRange();r.selectNodeContents(t);s.removeAllRanges();s.addRange(r);$('#copyLead').textContent='Выделено — нажмите Ctrl+C'}});
+
 })();
 
 
