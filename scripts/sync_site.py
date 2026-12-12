@@ -4,20 +4,28 @@ Reads data only; never alters the spreadsheet. Secrets stay in GitHub Actions.
 """
 import json
 import os
+import io
 from pathlib import Path
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
+from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/js/site-content.js"
 SHEET_ID = os.getenv("GOOGLE_SHEET_ID", "1_RFf3ZEq-bwRL70iwf2LhhESl4kZIYefNgPDa9KzPo0")
-SCOPE = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
+SCOPE = ["https://www.googleapis.com/auth/drive.readonly"]
 
-def rows(session, tab, end):
-    url = f"https://sheets.googleapis.com/v4/spreadsheets/{SHEET_ID}/values/{tab}!A1:{end}"
-    response = session.get(url, params={"valueRenderOption":"UNFORMATTED_VALUE"}, timeout=60)
-    response.raise_for_status()
-    return response.json().get("values", [])
+def sheet_rows(workbook, name, limit):
+    if name not in workbook.sheetnames:
+        raise RuntimeError(f"Tab {name} not found in owner spreadsheet")
+    sheet = workbook[name]
+    rows = []
+    for row in sheet.iter_rows(min_row=1, max_row=limit, values_only=True):
+        values=list(row)
+        while values and values[-1] is None:
+            values.pop()
+        rows.append(["" if v is None else v for v in values])
+    return rows
 
 def enabled(s):
     return str(s if s is not None else "да").strip().casefold() not in ("нет", "false", "0", "no", "выкл", "скрыть")
@@ -31,9 +39,17 @@ def main():
         raise RuntimeError("Missing GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON")
     credentials = service_account.Credentials.from_service_account_info(json.loads(key), scopes=SCOPE)
     session = AuthorizedSession(credentials)
-    price_rows = rows(session, "%D0%9F%D1%80%D0%B0%D0%B9%D1%81", "E1000")
-    service_rows = rows(session, "%D0%A3%D1%81%D0%BB%D1%83%D0%B3%D0%B8", "D500")
-    text_rows = rows(session, "%D0%A2%D0%B5%D0%BA%D1%81%D1%82%D1%8B", "B200")
+    # Google Drive export uses the already-working Drive API and permissions.
+    # No separate Google Sheets API activation is required.
+    url=f"https://www.googleapis.com/drive/v3/files/{SHEET_ID}/export"
+    response=session.get(url, params={"mimeType":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}, timeout=90)
+    if not response.ok:
+        raise RuntimeError(f"Could not export editor Sheet through Drive: {response.status_code} {response.text[:600]}")
+    workbook=load_workbook(io.BytesIO(response.content), read_only=True, data_only=True)
+    price_rows=sheet_rows(workbook, "Прайс", 1000)
+    service_rows=sheet_rows(workbook, "Услуги", 500)
+    text_rows=sheet_rows(workbook, "Тексты", 200)
+    workbook.close()
     if len(price_rows) < 2 or len(service_rows) < 2 or len(text_rows) < 2:
         raise RuntimeError("Sheet is missing data; keeping previously published website")
     if price_rows[0][:4] != ["Категория", "Название работы", "Ед.", "Цена, ₽"]:
