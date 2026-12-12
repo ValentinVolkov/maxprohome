@@ -27,3 +27,36 @@ test("padded row and stable revision checksum", async () => {
 test("unknown section returns 404", () => {
   assert.throws(()=>section("secrets"),(e)=>e instanceof ApiError && e.status===404);
 });
+
+test("health endpoint reveals no secrets or credentials", async () => {
+  const { default: worker } = await import("../src/index.js");
+  const env = { SHEET_ID: "test", GOOGLE_OAUTH_CLIENT_ID: "test", EDITOR_EMAILS: "editor@example.com" };
+  const response = await worker.fetch(new Request("https://worker.example/health"), env);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { status: "ok", configured: false });
+});
+test("API refuses unauthenticated requests", async () => {
+  const { default: worker } = await import("../src/index.js");
+  const env = {
+    SHEET_ID: "test", GOOGLE_OAUTH_CLIENT_ID: "test",
+    EDITOR_EMAILS: "editor@example.com", GOOGLE_SERVICE_ACCOUNT_JSON: "{}"
+  };
+  const response = await worker.fetch(new Request("https://worker.example/api/prices"), env);
+  assert.equal(response.status, 401);
+});
+test("CORS denies a disallowed browser origin", async () => {
+  const { default: worker } = await import("../src/index.js");
+  const response = await worker.fetch(new Request("https://worker.example/api/prices", {
+    method: "OPTIONS", headers: { Origin: "https://evil.example" }
+  }), {});
+  assert.equal(response.status, 403);
+  assert.equal(response.headers.get("access-control-allow-origin"), null);
+});
+test("CORS allows approved origin for preflight only", async () => {
+  const { default: worker } = await import("../src/index.js");
+  const response = await worker.fetch(new Request("https://worker.example/api/prices", {
+    method: "OPTIONS", headers: { Origin: "https://valentinvolkov.github.io" }
+  }), {});
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://valentinvolkov.github.io");
+});
