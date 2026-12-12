@@ -1,0 +1,4 @@
+google-auth==2.40.3
+requests==2.32.4
+Pillow==11.3.0
+pillow-heif==1.1.0
