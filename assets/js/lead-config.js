@@ -4,5 +4,5 @@
 // Never put recipient/sender addresses or API credentials here.
 window.MAX_LEAD_CONFIG = Object.freeze({
   endpoint: "https://maxremont-leads.studia182.workers.dev/api/lead",
-  turnstileSiteKey: ""
+  turnstileSiteKey: "0x4AAAAAAGs4gnXkXWT14g35"
 });
