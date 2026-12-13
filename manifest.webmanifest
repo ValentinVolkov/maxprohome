@@ -1,7 +1,7 @@
 {
   "id": "./cabinet/",
-  "name": "МаксРемонт",
-  "short_name": "МаксРемонт",
+  "name": "otdelki.net",
+  "short_name": "otdelki.net",
   "description": "Работы, цены, расчёт сметы и запись на ремонт",
   "lang": "ru",
   "start_url": "./",
