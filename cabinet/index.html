@@ -14,7 +14,7 @@ if(/(?:^#|&)tgWebAppData=/.test(location.hash)||new URLSearchParams(location.sea
  if(app.isVersionAtLeast('6.1')){app.BackButton.onClick(()=>{const back=document.getElementById('back');if(back)back.click();else app.close()});app.BackButton.show()}
  };document.head.append(sdk)
 }
-</script><style>.tg-mini [data-mr-install]{display:none!important}.tg-mini body{padding-top:var(--tg-content-safe-area-inset-top,0px);padding-bottom:var(--tg-content-safe-area-inset-bottom,0px)}</style><style>#root input,#root textarea{width:100%;min-width:0;background:#101722;color:#edfaff;border:1px solid #39475d;padding:12px;font:inherit;text-align:left;cursor:text}#root label,#root output{display:block;margin:14px 0 6px}#root .line button{overflow-wrap:anywhere;min-width:0}#jobs{min-width:0}#jobs article{overflow-wrap:anywhere}#root h3{margin:26px 0 8px}#root input[type=file]{cursor:pointer}#root button:disabled{pointer-events:none}</style></head>
+</script><style>.tg-mini [data-mr-install]{display:none!important}.tg-mini body{padding-top:var(--tg-content-safe-area-inset-top,0px);padding-bottom:var(--tg-content-safe-area-inset-bottom,0px)}</style><style>#root input,#root textarea{width:100%;min-width:0;background:#101722;color:#edfaff;border:1px solid #39475d;padding:12px;font:inherit;text-align:left;cursor:text}#root label,#root output{display:block;margin:14px 0 6px}#root .line button{overflow-wrap:anywhere;min-width:0}#jobs{min-width:0}#jobs article{overflow-wrap:anywhere}#root h3{margin:26px 0 8px}#root input[type=file]{cursor:pointer}#root button:disabled{pointer-events:none}</style><style>.editor summary{padding:18px 0;cursor:pointer;font-size:1.25rem}.editor details{border-top:1px solid #364153;margin:16px 0}.editor article{margin:12px 0}.editor textarea{min-height:110px;width:100%}#root [hidden]{display:none!important}</style></head>
 <body id="top"><canvas id="fx" aria-hidden="true"></canvas><canvas id="paintLayer" aria-hidden="true"></canvas><button id="clearPainting" type="button" title="Удалить светящиеся линии" aria-label="Очистить рисунок" hidden>↶ Очистить рисунок</button>
   <a class="skip-link" href="#root">Перейти к содержимому</a>
   <header class="header">
@@ -61,10 +61,108 @@ function book(){
  if(b.dataset.pick)picks.push(+b.dataset.pick);else if(b.dataset.day)day=b.dataset.day;else if(b.id==='prev')month--;else if(b.id==='next')month++;else if(b.id==='back'){if(picks.length)picks.pop();else if(day)day='';else return mine()}else return;book()}
 }
 function start(){picks=[];day='';month=0;book()}
+function emailLogin(){
+ const a=$('#auth').parentElement
+ const box=add(a,'div','')
+ box.innerHTML='<hr><h2>Вход по почте</h2><div id="googleLogin"></div><form><label>Электронная почта<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label hidden>Код из письма<input name="pin" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code"></label><button class="primary wide">Получить код</button><button type="button" hidden>Изменить адрес или запросить заново</button><p role="status"></p></form><small>Почтовый и Telegram-кабинеты раздельны. Для старых заявок войдите прежним способом.</small>'
+ const f=box.querySelector('form'),{email,pin}=f.elements,[go,reset]=f.querySelectorAll('button'),msg=f.querySelector('p')
+ const show=active=>{
+   email.readOnly=pin.required=active
+   pin.parentElement.hidden=reset.hidden=!active
+   go.textContent=active?'Войти':'Получить код'
+   pin.value=''
+   msg.textContent=active?'Введите 8 цифр из письма в течение 10 минут.':''
+   ;(active?pin:email).focus()
+ }
+ reset.onclick=()=>show(false)
+ async function enter(op,fields){
+   if(go.disabled)return
+   go.disabled=reset.disabled=true
+   msg.textContent=op==='email_start'?'Отправляем код…':'Проверяем…'
+   try{
+    const r=await request(op,fields,'')
+    if(!box.isConnected)return
+    if(r.sent)return show(true)
+    if(!/^[a-f0-9]{64}$/.test(r.session))throw Error('Не удалось войти')
+    remember(r.session);mine()
+   }catch(e){msg.textContent=e.message}
+   finally{go.disabled=reset.disabled=false}
+ }
+ f.onsubmit=e=>{e.preventDefault();enter(pin.required?'email_verify':'email_start',{email:email.value.trim(),code:pin.value})}
+ function render(){
+   if(!box.isConnected||!window.google?.accounts)return
+   const g=google.accounts.id
+   g.initialize({client_id:'1041139105265-r3cq5duul08v4e1u0bc7ns8lbejuvint.apps.googleusercontent.com',callback:r=>enter('google',{credential:r.credential}),auto_select:false})
+   g.renderButton($('#googleLogin'),{theme:'filled_black',size:'large',locale:'ru'})
+ }
+ if(window.google?.accounts)render()
+ else if(!signedLaunch){
+   let script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onload=render;document.head.append(script)
+ }
+}
+async function editSite(){
+ mode('mine')
+ const id=seq,wrap=add(root,'section','','editor')
+ add(wrap,'h1','Редактор сайта')
+ const back=add(wrap,'button','← В кабинет')
+ back.onclick=()=>mine()
+ const note=add(wrap,'p','Загружаем текущую версию…')
+ note.setAttribute('role','status')
+ let r
+ try{r=await request('cms')}catch(e){note.textContent=e.message;return}
+ if(id!==seq)return
+ const d=r.content,form=add(wrap,'form','')
+ note.textContent='Изменения появятся на сайте после публикации GitHub Pages.'
+ const names=['Главный заголовок','Вступление','Услуги','Описание услуг','Портфолио','Описание портфолио','Этапы','Прайс','Контакты','Описание контактов']
+ function group(title){
+   const el=add(form,'details','');add(el,'summary',title);return el
+ }
+ function field(el,obj,k,label,max){
+   const l=add(el,'label',label),v=add(l,max>400?'textarea':'input','')
+   if(k==='visible'){v.type='checkbox';v.checked=obj[k];v.style.width='auto'}
+   else{
+     v.required=true;v.value=obj[k]
+     if(k==='price'){v.type='number';v.min=0;v.max=100000000;v.step='0.01'}
+     else v.maxLength=max
+   }
+   v.oninput=()=>{obj[k]=k==='visible'?v.checked:k==='price'?v.valueAsNumber:v.value}
+   v.oninvalid=()=>el.closest('details').open=true
+ }
+ const texts=group('Тексты главной страницы')
+ texts.open=true
+ 'hero_title hero_description services_title services_description portfolio_title portfolio_description steps_title pricing_title contact_title contact_description'.split(' ').forEach((k,i)=>field(texts,d.texts,k,names[i],1200))
+ for(const k of ['services','prices']){
+   const service=k==='services',rows=d[k],el=group(service?'Услуги':'Прайс-лист')
+   const plus=add(el,'button',service?'+ Добавить услугу':'+ Добавить позицию')
+   plus.type='button'
+   function row(obj){
+     const card=add(el,'article','')
+     for(const a of service?[['title','Название',140],['description','Описание',1000]]:[['category','Категория',140],['name','Работа',300],['unit','Единица',40],['price','Цена, ₽',0]])field(card,obj,...a)
+     field(card,obj,'visible',' Показывать на сайте ',0)
+     const del=add(card,'button','Удалить')
+     del.type='button';del.onclick=()=>{if(confirm('Убрать позицию из редактора?')){rows.splice(rows.indexOf(obj),1);card.remove()}}
+     return card
+   }
+   rows.forEach(row)
+   plus.onclick=()=>{let obj=service?{order:rows.length+1,title:'',description:'',visible:true}:{category:'',name:'',unit:'',price:0,visible:true};rows.push(obj);row(obj).querySelector('input').focus()}
+ }
+ const save=add(form,'button','Опубликовать изменения','primary wide'),status=add(form,'p','')
+ status.setAttribute('role','status')
+ form.onsubmit=async e=>{
+   e.preventDefault()
+   if(save.disabled||!confirm('Опубликовать тексты, услуги и прайс на сайте?'))return
+   save.disabled=true;status.textContent='Сохраняем…'
+   try{const res=await request('publish',{sha:r.sha,content:d});r.sha=res.sha;status.textContent='Изменения сохранены в GitHub. Дождитесь обновления сайта.'}
+   catch(e){status.textContent=e.message}
+   finally{save.disabled=false}
+ }
+}
+
 function login(msg=''){
  root.innerHTML='<h1>Личный кабинет</h1><div class="cols"><article><h2>Мои заявки</h2><p>Следите за очередью, проверяйте дату визита и историю работ.</p><p class="warn" id="notice"></p><a class="btn primary wide" href="'+tg+'web" target="_blank" rel="noopener">Войти через Telegram ↗</a><p class="muted info">Нажмите «Открыть кабинет» в боте. Для входа в этом браузере выберите «Получить код для другого устройства» или отправьте /code.</p><form id="auth"><label>Код из Telegram<input autocomplete="off" type="password" maxlength="40" required placeholder="Вставьте код"></label><button class="wide">Войти по коду</button></form></article><aside><small>Новый заказ</small><h2>Запланируйте ремонт</h2><p>Выберите работы, площадь и удобную дату в календаре. Вход для выбора не нужен.</p><button id="go" class="wide">Выбрать дату →</button></aside></div>';
  $('#notice').textContent=msg;$('#go').onclick=start;
- $('#auth').onsubmit=async e=>{e.preventDefault();let k=$('input').value.trim();if(!/^[a-f0-9]{32}$/.test(k))return $('#notice').textContent='Нужен код из 32 символов из раздела «Приложение».';await signIn("exchange",k)}
+ emailLogin()
+ $('#auth').onsubmit=async e=>{e.preventDefault();let k=$('#auth input').value.trim();if(!/^[a-f0-9]{32}$/.test(k))return $('#notice').textContent='Нужен код из 32 символов из раздела «Приложение».';await signIn("exchange",k)}
 }
 async function signIn(op,code=''){
  mode('mine');root.innerHTML='<h1>Личный кабинет</h1><p>Подтверждаем вход…</p>';
@@ -112,6 +210,7 @@ function files(card,j,admin){
 function dashboard(data){
  mode('mine');root.onclick=null;
  root.innerHTML='<div class="row between"><h1>Личный кабинет</h1><button id="refresh">Обновить ↻</button></div><div class="cols"><section id="jobs"></section><aside><small>Настройки аккаунта</small><h2>Мой профиль</h2><form id="profile"><label>Имя и фамилия<input name="name" autocomplete="name" maxlength="100" required></label><label>Телефон<input type="tel" name="phone" autocomplete="tel" maxlength="32" required></label><label>Электронная почта<input type="email" name="email" autocomplete="email" maxlength="160"></label><label>Адрес объекта<input name="address" maxlength="250"></label><label>Пожелания и детали<textarea name="notes" rows="4" maxlength="1500"></textarea></label><p class="muted">Мастер увидит эти данные в Вашей заявке.</p><button class="primary wide">Сохранить профиль</button><output role="status"></output></form><button id="exit" class="wide">Выйти</button></aside></div>';
+ if(data.editor){const b=add(root,'button','Редактировать сайт','primary wide');root.querySelector('.row').after(b);b.onclick=editSite}
  const form=$('#profile');for(const [k,v] of Object.entries(data.profile||{}))form.elements.namedItem(k).value=v;
  form.onsubmit=async e=>{e.preventDefault();const out=form.querySelector('output');out.textContent='Сохраняем…';try{await request('save',Object.fromEntries(new FormData(form)));out.textContent='Профиль сохранён'}catch(e){out.textContent=e.message}};
  $('#refresh').onclick=mine;$('#exit').onclick=()=>{request('logout').catch(()=>{});remember('');try{sessionStorage.removeItem('mr-launch')}catch{}mine()};
@@ -129,6 +228,7 @@ function dashboard(data){
  }
  if(j.stage===0){const cancel=add(card,'button','Отменить заявку','link cancel');cancel.onclick=()=>confirm('Отменить заявку № '+j.id+'?')&&act(cancel,'cancel',{job:j.id})}
  }
+ for(const msg of data.inbox||[])add($('#jobs'),'article',msg)
  if(data.orders){add(list,'h2','Кабинет мастера');for(const j of data.orders){
  const card=add(list,'article','');add(card,'small','Заявка № '+j.id);add(card,'p',Object.values(j.profile).filter(Boolean).join('\n'),'info');files(card,j,true);
  const f=add(card,'form','');f.innerHTML='<label>Предоплата, ₽<input type="number" step="0.01" min="1" name="amount" required></label><label>Ссылка на индивидуальный счёт<input type="url" name="url" required pattern="https://.+"></label><button class="wide">Выставить счёт</button>';
@@ -152,3 +252,4 @@ function route(){
 $('#new').onclick=start;$('#mine').onclick=mine;window.onhashchange=route;
 route()
 </script><script>const menu=document.querySelector('#menuToggle'),links=document.querySelector('#nav');function expand(open){links.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}menu.onclick=()=>expand(!links.classList.contains('open'));links.onclick=()=>expand(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')expand(false)})</script><script defer src="../assets/js/effects.js?v=8"></script><script defer src="../assets/js/brush.js?v=4"></script></body></html>
+
