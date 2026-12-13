@@ -10,6 +10,12 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
+  const toggle=document.querySelector('.paint-toggle');
+  toggle?.addEventListener('click',()=>{
+    const on=document.body.classList.toggle('paint-on');
+    toggle.setAttribute('aria-pressed',String(on));
+    toggle.title=on?'Выключить кисть':'Рисовать кистью';
+  });
   const strokes = [];
   const MAX_STROKES = 120;
   const MAX_POINTS = 24000;
@@ -22,7 +28,7 @@
   let ratio = 1;
 
   function enabled() {
-    return document.body.classList.contains('fx-on');
+    return document.body.classList.contains('paint-on');
   }
 
   function shouldIgnore(target) {

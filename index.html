@@ -25,14 +25,14 @@
         <img class="brand-symbol" src="assets/logo.svg" alt="" width="52" height="52">
         <span class="brand-type">МАКС<span>РЕМОНТ</span><small>РЕМОНТ • ОТДЕЛКА • ИНЖЕНЕРИЯ</small></span>
       </a>
-      <button id="fxToggle" type="button" aria-pressed="true"><span class="fx-indicator" aria-hidden="true"></span><span id="fxLabel">Эффекты: вкл.</span></button>
+<button class="paint-toggle" type="button" aria-label="Рисовать кистью" title="Рисовать кистью" aria-pressed="false"><svg width="44" height="36" viewBox="0 0 52 42" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 16h23l-2 21H8L5 16ZM8 16v-5a9 9 0 0 1 18 0v5M5 21h23M10 27h6v5h-6M32 26 44 5l5 3-12 22M32 26l5 4c-1 7-5 9-11 7 4-2 2-7 6-11Z"/><path d="M3 9h4M30 3v4M44 35h5"/></svg></button>      <button id="fxToggle" type="button" aria-pressed="true"><span class="fx-indicator" aria-hidden="true"></span><span id="fxLabel">Эффекты: вкл.</span></button>
       <nav class="nav" id="nav" aria-label="Основное меню">
         <a class="mobile-account" href="cabinet/">Личный кабинет ↗</a><a href="#services">Услуги</a><a href="#portfolio">Работы</a><a href="#pricing">Прайс</a><a href="#steps">Как работаем</a><a href="#contact">Контакты</a>
-      </nav>
+      <button type="button" data-mr-install hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Установить</button></nav>
       <a class="header-cta" href="cabinet/">Личный кабинет <span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
-  <div class="mr-strip"><div class="container"><a href="cabinet/">Личный кабинет ↗</a><span>Портфолио, смета и запись в одном приложении</span><button type="button" data-mr-install hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Установить</button></div></div></header>
+  </header>
   <main id="content">
     <section class="hero container">
       <div class="hero-text">
@@ -132,5 +132,5 @@
   </main>
   <footer class="footer"><div class="container footer-top"><a class="brand footer-brand" href="#top"><img class="brand-symbol" src="assets/logo.svg" alt="" width="52" height="52"><span class="brand-type">МАКС<span>РЕМОНТ</span><small>РЕМОНТ • ОТДЕЛКА • ИНЖЕНЕРИЯ</small></span></a><div class="footer-links"><a href="#services">Услуги</a><a href="#portfolio">Портфолио</a><a href="#pricing">Прайс</a><a href="#contact">Контакты</a></div></div><div class="container footer-bottom"><span>© <span id="year">2026</span> МаксРемонт. Демонстрационная версия сайта.</span><a href="#top">Наверх ↑</a></div></footer>
   <dialog id="galleryDialog" class="gallery-dialog" aria-label="Фотографии объекта"><div class="dialog-head"><div><span id="galleryCategory"></span><h3 id="galleryTitle"></h3></div><button id="closeGallery" class="dialog-close" type="button" aria-label="Закрыть">✕</button></div><button id="exitPhotoScreen" type="button" aria-label="Выйти из полноэкранного режима">✕</button><div class="gallery-tools" aria-label="Управление масштабом"><button id="zoomOut" type="button" aria-label="Уменьшить">−</button><button id="zoomReset" type="button" aria-label="Сбросить масштаб">100%</button><button id="zoomIn" type="button" aria-label="Увеличить">+</button><button id="galleryScreen" type="button" aria-pressed="false">⛶ <span>Во весь экран</span></button></div><div class="dialog-image-wrap"><button id="prevPhoto" type="button" aria-label="Предыдущее фото">←</button><div id="photoViewport"><img id="galleryPhoto" alt="" draggable="false"><canvas id="photoPaintLayer" aria-hidden="true"></canvas></div><button id="clearPhotoPainting" type="button" aria-label="Очистить рисунок на фотографии" hidden>↶ Очистить рисунок</button><button id="nextPhoto" type="button" aria-label="Следующее фото">→</button></div><div id="galleryThumbs" class="gallery-thumbs" aria-label="Ракурсы объекта"></div><div class="dialog-bottom"><span id="galleryCount"></span><p id="galleryDescription"></p><a id="galleryFull" target="_blank" rel="noopener" href="#">Открыть оригинал WebP ↗</a></div></dialog>
-<script defer src="assets/js/effects.js?v=7"></script><script defer src="assets/js/brush.js?v=2"></script><script defer src="assets/js/gallery.js?v=7"></script></body>
+<script defer src="assets/js/effects.js?v=7"></script><script defer src="assets/js/brush.js?v=3"></script><script defer src="assets/js/gallery.js?v=7"></script></body>
 </html>

@@ -17,3 +17,5 @@ html:has(.mr-strip):not(.mr-installed){scroll-padding-top:146px}
 #mr-guide summary{color:#8ee9ff;font-weight:650;cursor:pointer}
 #mr-guide button{display:block;width:100%;border:0;border-radius:10px;padding:13px;background:#80e7ff;color:#081828;cursor:pointer;font:700 16px system-ui}
 @media(max-width:850px){.mr-strip span{display:none}.mr-strip button{font-size:13px}.mr-strip a{font-size:13px}html:has(.mr-strip):not(.mr-installed){scroll-padding-top:130px}}
+
+[data-mr-install]{background:transparent;border:0;color:#a1a9bd;font:inherit;font-size:12px;padding:8px;min-height:40px;font-weight:500}.paint-toggle{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:transparent;border:0;color:#80e7ff;padding:3px;cursor:pointer}.paint-toggle[aria-pressed=true]{filter:drop-shadow(0 0 6px #80e7ff);color:white}.paint-on #paintLayer{display:block!important;opacity:1!important}.paint-on{cursor:crosshair}.header-inner{gap:16px}.nav{gap:16px}@media(max-width:600px){.paint-toggle svg{width:32px}.header-inner{gap:8px}.brand-type{font-size:17px}}
