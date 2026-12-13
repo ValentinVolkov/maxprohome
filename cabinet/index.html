@@ -48,6 +48,7 @@ function controls(data){
  const panel=add(root,'article','','management')
  root.querySelector('.row').after(panel)
  add(panel,'small','УПРАВЛЕНИЕ')
+ add(panel,'h2','Панель администратора')
  const orders=data.orders, toolbar=add(panel,'div','','row')
  const buttons=[['Заявки · '+orders.length,()=>$('#master').scrollIntoView({block:'start'})],['Календарь',schedule],['Клиенты',()=>clients(0)],['Редактор сайта',editSite]]
  for(const [label,fn] of buttons)add(toolbar,'button',label).onclick=fn
@@ -114,13 +115,13 @@ function start(){picks=[];day='';month=0;book();const current=seq;request('avail
 function emailLogin(){
  const a=$('#auth').parentElement
  const box=add(a,'div','')
- box.innerHTML='<hr><h2>Вход по почте</h2><p class="muted">Войдите с аккаунтом Gmail. Вход по коду из письма станет доступен после подключения почтового сервиса.</p><div id="googleLogin"></div><form><label>Электронная почта<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label hidden>Код из письма<input name="pin" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code"></label><button class="primary wide">Получить код</button><button type="button" hidden>Изменить адрес или запросить заново</button><p role="status"></p></form><small>Почтовый и Telegram-кабинеты раздельны. Для старых заявок войдите прежним способом.</small>'
+ box.innerHTML='<hr><h2>Вход по почте</h2><p class="muted">Вход по почте пока недоступен. Воспользуйтесь Telegram.</p><form><label>Электронная почта<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label hidden>Код из письма<input name="pin" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code"></label><button class="primary wide">Получить код</button><button type="button" hidden>Изменить адрес или запросить заново</button><p role="status"></p></form><small>Почтовый и Telegram-кабинеты раздельны. Для старых заявок войдите прежним способом.</small>'
  const f=box.querySelector('form'),{email,pin}=f.elements,[go,reset]=f.querySelectorAll('button'),msg=f.querySelector('p')
  const show=active=>{
    email.readOnly=pin.required=active
    pin.parentElement.hidden=reset.hidden=!active
    go.textContent=active?'Войти':'Получить код'
-   pin.value=''
+   pin.disabled=!active;pin.value=''
    msg.textContent=active?'Введите 8 цифр из письма в течение 10 минут.':''
    ;(active?pin:email).focus()
  }
@@ -139,19 +140,9 @@ function emailLogin(){
    finally{go.disabled=reset.disabled=false}
  }
  f.onsubmit=e=>{e.preventDefault();enter(pin.required?'email_verify':'email_start',{email:email.value.trim(),code:pin.value})}
- f.hidden=true
- box.insertBefore(msg,f)
- request('availability',{},'').then(x=>{daysOff=new Set(x.closed);if(x.mail){f.hidden=false;box.querySelector('.muted').textContent='Получите код на почту или войдите через Google.'}}).catch(()=>{})
- function render(){
-   if(!box.isConnected||!window.google?.accounts)return
-   const g=google.accounts.id
-   g.initialize({client_id:'1041139105265-r3cq5duul08v4e1u0bc7ns8lbejuvint.apps.googleusercontent.com',callback:r=>enter('google',{credential:r.credential}),auto_select:false})
-   g.renderButton($('#googleLogin'),{theme:'filled_black',size:'large',locale:'ru'})
- }
- if(window.google?.accounts)render()
- else if(!signedLaunch){
-   let script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onload=render;document.head.append(script)
- }
+ pin.disabled=true;f.hidden=true
+ box.insertBefore(msg,f);box.querySelector("small").hidden=true
+ request('availability',{},'').then(x=>{daysOff=new Set(x.closed);if(x.mail){f.hidden=false;box.querySelector("small").hidden=false;box.querySelector('.muted').textContent='Отправим одноразовый код на указанный адрес.'}}).catch(()=>{})
 }
 async function editSite(){
  mode('mine')
