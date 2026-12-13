@@ -35,7 +35,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p public
-          cp index.html admin.html .nojekyll public/
+          cp index.html admin.html .nojekyll app.css pwa.js sw.js manifest.webmanifest public/
+          mkdir -p public/cabinet
+          cp cabinet/index.html cabinet/icon180.png cabinet/icon192.png cabinet/icon512.png public/cabinet/
+          for file in cabinet/index.html cabinet/icon180.png cabinet/icon192.png cabinet/icon512.png app.css pwa.js sw.js manifest.webmanifest; do
+            test -s "public/$file"
+          done
           mkdir -p public/assets
           cp -a assets/css assets/js assets/images public/assets/
           cp assets/logo.svg assets/favicon.svg public/assets/
