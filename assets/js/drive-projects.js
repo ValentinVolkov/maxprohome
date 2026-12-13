@@ -595,282 +595,422 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт дома №05",
+    "title": "Ремонт дома",
     "images": [
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1_tYLa5I5IXHHutynMnugz-OEsYSAKHiF.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1_tYLa5I5IXHHutynMnugz-OEsYSAKHiF.webp",
-        "alt": "Ремонт дома №05 — фото 1"
+        "alt": "Ремонт дома — фото 1"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1oDIiW4t3NYr7C6EfArrbo_Ms6exsaj6T.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1oDIiW4t3NYr7C6EfArrbo_Ms6exsaj6T.webp",
-        "alt": "Ремонт дома №05 — фото 2"
+        "alt": "Ремонт дома — фото 2"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1YgNt5LVzzOuyejef7AB3n8AmYv4DOxKf.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1YgNt5LVzzOuyejef7AB3n8AmYv4DOxKf.webp",
-        "alt": "Ремонт дома №05 — фото 3"
+        "alt": "Ремонт дома — фото 3"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1ePYUerdYoJJZDJcqPq83IWZE2qcLExNL.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1ePYUerdYoJJZDJcqPq83IWZE2qcLExNL.webp",
-        "alt": "Ремонт дома №05 — фото 4"
+        "alt": "Ремонт дома — фото 4"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1KhZIeYGeGQ6zCO43Sv_c35h0vRrV7CcJ.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1KhZIeYGeGQ6zCO43Sv_c35h0vRrV7CcJ.webp",
-        "alt": "Ремонт дома №05 — фото 5"
+        "alt": "Ремонт дома — фото 5"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1pZfxCbD7KXdabYx8mo0jGPi7f_ySowfC.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1pZfxCbD7KXdabYx8mo0jGPi7f_ySowfC.webp",
-        "alt": "Ремонт дома №05 — фото 6"
+        "alt": "Ремонт дома — фото 6"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1iBN_nwyNHnhbPbJ6QXhD8GMJS4VpPAiY.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1iBN_nwyNHnhbPbJ6QXhD8GMJS4VpPAiY.webp",
-        "alt": "Ремонт дома №05 — фото 7"
+        "alt": "Ремонт дома — фото 7"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1ll4sMcPOZM2arvBLdVytx9AE7KLrLM7f.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1ll4sMcPOZM2arvBLdVytx9AE7KLrLM7f.webp",
-        "alt": "Ремонт дома №05 — фото 8"
+        "alt": "Ремонт дома — фото 8"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1T7Zopa0BViEBIRA9r-B7XXGiD5bPGTgA.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1T7Zopa0BViEBIRA9r-B7XXGiD5bPGTgA.webp",
-        "alt": "Ремонт дома №05 — фото 9"
+        "alt": "Ремонт дома — фото 9"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1-JVMUW-89ruHymMvomaFqV-w94nv1N0C.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1-JVMUW-89ruHymMvomaFqV-w94nv1N0C.webp",
-        "alt": "Ремонт дома №05 — фото 10"
+        "alt": "Ремонт дома — фото 10"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1QZujmVs939RkT6U3wu-cwIpGFVnAAGrE.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1QZujmVs939RkT6U3wu-cwIpGFVnAAGrE.webp",
-        "alt": "Ремонт дома №05 — фото 11"
+        "alt": "Ремонт дома — фото 11"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1XToDBPuLKNYenb-5HlzQ8jTUcRXoPYcB.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1XToDBPuLKNYenb-5HlzQ8jTUcRXoPYcB.webp",
-        "alt": "Ремонт дома №05 — фото 12"
+        "alt": "Ремонт дома — фото 12"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1nPErs6u1T7b4gwD6S0tf0PNF1neWx6sC.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1nPErs6u1T7b4gwD6S0tf0PNF1neWx6sC.webp",
-        "alt": "Ремонт дома №05 — фото 13"
+        "alt": "Ремонт дома — фото 13"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-19eK4hOOow4igeKgsjbhQiRGVF9yGkg71.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-19eK4hOOow4igeKgsjbhQiRGVF9yGkg71.webp",
-        "alt": "Ремонт дома №05 — фото 14"
+        "alt": "Ремонт дома — фото 14"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1tqNt4ZUjs5x14ZMA8TBq1H_YdLlWXshB.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1tqNt4ZUjs5x14ZMA8TBq1H_YdLlWXshB.webp",
-        "alt": "Ремонт дома №05 — фото 15"
+        "alt": "Ремонт дома — фото 15"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-10uDZP6EGy2JpqOPNoK2zMv06vEPVskug.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-10uDZP6EGy2JpqOPNoK2zMv06vEPVskug.webp",
-        "alt": "Ремонт дома №05 — фото 16"
+        "alt": "Ремонт дома — фото 16"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lRHofRwsNYDyNZiRouMfwjK00GlOgq78.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lRHofRwsNYDyNZiRouMfwjK00GlOgq78.webp",
-        "alt": "Ремонт дома №05 — фото 17"
+        "alt": "Ремонт дома — фото 17"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1GZDRqoXDoHE707GWtCXGo2QmuMwpUB_G.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1GZDRqoXDoHE707GWtCXGo2QmuMwpUB_G.webp",
-        "alt": "Ремонт дома №05 — фото 18"
+        "alt": "Ремонт дома — фото 18"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1ryF0mKIWfQJ6-7rI6XDE-8wPYPBL0SoI.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1ryF0mKIWfQJ6-7rI6XDE-8wPYPBL0SoI.webp",
-        "alt": "Ремонт дома №05 — фото 19"
+        "alt": "Ремонт дома — фото 19"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1X9zAr27BQmOFZLO6M-4NrTPrbfpJwI8l.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1X9zAr27BQmOFZLO6M-4NrTPrbfpJwI8l.webp",
-        "alt": "Ремонт дома №05 — фото 20"
+        "alt": "Ремонт дома — фото 20"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1oPnoyUtfb-S0dCXMaC-rpxJ4EjkWuChf.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1oPnoyUtfb-S0dCXMaC-rpxJ4EjkWuChf.webp",
-        "alt": "Ремонт дома №05 — фото 21"
+        "alt": "Ремонт дома — фото 21"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1XLr0VmkQ5p2ddjIiI0auaCNKip0q5jep.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1XLr0VmkQ5p2ddjIiI0auaCNKip0q5jep.webp",
-        "alt": "Ремонт дома №05 — фото 22"
+        "alt": "Ремонт дома — фото 22"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-18jfpfmjcNxKzPOTKncEaiaTFncSn_99V.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-18jfpfmjcNxKzPOTKncEaiaTFncSn_99V.webp",
-        "alt": "Ремонт дома №05 — фото 23"
+        "alt": "Ремонт дома — фото 23"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1asD0Yu8oL_X22eEAe1d-joPAwC5P4tB8.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1asD0Yu8oL_X22eEAe1d-joPAwC5P4tB8.webp",
-        "alt": "Ремонт дома №05 — фото 24"
+        "alt": "Ремонт дома — фото 24"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1jiY0iqQSkOrMJYH4GUibyWYnfZh14yQi.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1jiY0iqQSkOrMJYH4GUibyWYnfZh14yQi.webp",
-        "alt": "Ремонт дома №05 — фото 25"
+        "alt": "Ремонт дома — фото 25"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1UOpkWExCylnzOcVYEKen4cSrsmvpY95X.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1UOpkWExCylnzOcVYEKen4cSrsmvpY95X.webp",
-        "alt": "Ремонт дома №05 — фото 26"
+        "alt": "Ремонт дома — фото 26"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1_ZSbS8jqj2U3xL6wbKrlPUYo8gPoJ0xX.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1_ZSbS8jqj2U3xL6wbKrlPUYo8gPoJ0xX.webp",
-        "alt": "Ремонт дома №05 — фото 27"
+        "alt": "Ремонт дома — фото 27"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1rNwYlgGMmS7TeVMc02KEYInVii8ygfJh.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1rNwYlgGMmS7TeVMc02KEYInVii8ygfJh.webp",
-        "alt": "Ремонт дома №05 — фото 28"
+        "alt": "Ремонт дома — фото 28"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lMIU2blSFE5VdVUmNHebMK-vC2ISvvTg.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lMIU2blSFE5VdVUmNHebMK-vC2ISvvTg.webp",
-        "alt": "Ремонт дома №05 — фото 29"
+        "alt": "Ремонт дома — фото 29"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-15EtwnvLyjs7NQPVrpB83f5EcoLJrDyWT.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-15EtwnvLyjs7NQPVrpB83f5EcoLJrDyWT.webp",
-        "alt": "Ремонт дома №05 — фото 30"
+        "alt": "Ремонт дома — фото 30"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1Z64UauD15smYKFe0gdOMu_IwJWOCqtRU.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1Z64UauD15smYKFe0gdOMu_IwJWOCqtRU.webp",
-        "alt": "Ремонт дома №05 — фото 31"
+        "alt": "Ремонт дома — фото 31"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1dks25fEbEfDDvkOTyfqJ2JmGZjHAv-kH.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1dks25fEbEfDDvkOTyfqJ2JmGZjHAv-kH.webp",
-        "alt": "Ремонт дома №05 — фото 32"
+        "alt": "Ремонт дома — фото 32"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1GYp_6n5-6fv9L4p9RoNrUzDPa_l72FrG.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1GYp_6n5-6fv9L4p9RoNrUzDPa_l72FrG.webp",
-        "alt": "Ремонт дома №05 — фото 33"
+        "alt": "Ремонт дома — фото 33"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1CUaJFpydd16zxRuQFT-xeziQmjSVpnQb.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1CUaJFpydd16zxRuQFT-xeziQmjSVpnQb.webp",
-        "alt": "Ремонт дома №05 — фото 34"
+        "alt": "Ремонт дома — фото 34"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-15rIvD3gicemb9_3Drq3M-s9h7D8w6gH4.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-15rIvD3gicemb9_3Drq3M-s9h7D8w6gH4.webp",
-        "alt": "Ремонт дома №05 — фото 35"
+        "alt": "Ремонт дома — фото 35"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1VJFvvkCcPuAS7zmsn98OsLf7AQfSt7iR.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1VJFvvkCcPuAS7zmsn98OsLf7AQfSt7iR.webp",
-        "alt": "Ремонт дома №05 — фото 36"
+        "alt": "Ремонт дома — фото 36"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1aSrRcmpo5YPvLT9gjodHfymxOv55-JsV.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1aSrRcmpo5YPvLT9gjodHfymxOv55-JsV.webp",
-        "alt": "Ремонт дома №05 — фото 37"
+        "alt": "Ремонт дома — фото 37"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lEcV0Uywi62NvW5WYxee6h7nXH_000cM.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lEcV0Uywi62NvW5WYxee6h7nXH_000cM.webp",
-        "alt": "Ремонт дома №05 — фото 38"
+        "alt": "Ремонт дома — фото 38"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1Var6jCQE-vFxTJLH8El2JE3nh2JL4fX7.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1Var6jCQE-vFxTJLH8El2JE3nh2JL4fX7.webp",
-        "alt": "Ремонт дома №05 — фото 39"
+        "alt": "Ремонт дома — фото 39"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-16JnzEBMzj7tgAY6yhPVMM73lXVAcwqyW.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-16JnzEBMzj7tgAY6yhPVMM73lXVAcwqyW.webp",
-        "alt": "Ремонт дома №05 — фото 40"
+        "alt": "Ремонт дома — фото 40"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1vfPodfHYaaWmBudoLwWDKlJLM9RE2fIH.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1vfPodfHYaaWmBudoLwWDKlJLM9RE2fIH.webp",
-        "alt": "Ремонт дома №05 — фото 41"
+        "alt": "Ремонт дома — фото 41"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1SjTDPct2yMxR_lY40U1Whu1-wDharbRt.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1SjTDPct2yMxR_lY40U1Whu1-wDharbRt.webp",
-        "alt": "Ремонт дома №05 — фото 42"
+        "alt": "Ремонт дома — фото 42"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1XLmHXYfXL24jYeTBiv8WLGlkEqd0-MLJ.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1XLmHXYfXL24jYeTBiv8WLGlkEqd0-MLJ.webp",
-        "alt": "Ремонт дома №05 — фото 43"
+        "alt": "Ремонт дома — фото 43"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1OeRSj28B7Og1kFg8OiVszsWGm0HmGqgV.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1OeRSj28B7Og1kFg8OiVszsWGm0HmGqgV.webp",
-        "alt": "Ремонт дома №05 — фото 44"
+        "alt": "Ремонт дома — фото 44"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1W3z4tbP_h305ZyjIueybVMFLKn3uGsOn.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1W3z4tbP_h305ZyjIueybVMFLKn3uGsOn.webp",
-        "alt": "Ремонт дома №05 — фото 45"
+        "alt": "Ремонт дома — фото 45"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1W2mp8XEOIqUvBs6U7seEQHH4-IrYYEdC.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1W2mp8XEOIqUvBs6U7seEQHH4-IrYYEdC.webp",
-        "alt": "Ремонт дома №05 — фото 46"
+        "alt": "Ремонт дома — фото 46"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-159ZU1Z20DiE0TxD2MmYgnPCt5p9cdlIX.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-159ZU1Z20DiE0TxD2MmYgnPCt5p9cdlIX.webp",
-        "alt": "Ремонт дома №05 — фото 47"
+        "alt": "Ремонт дома — фото 47"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1EDqjKYO-FYvonQoTuMJHXUktY9MCAWdU.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1EDqjKYO-FYvonQoTuMJHXUktY9MCAWdU.webp",
-        "alt": "Ремонт дома №05 — фото 48"
+        "alt": "Ремонт дома — фото 48"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1OZ6HsywhxqN5ZvWN1E8QzKZ4gL-A4w1q.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1OZ6HsywhxqN5ZvWN1E8QzKZ4gL-A4w1q.webp",
-        "alt": "Ремонт дома №05 — фото 49"
+        "alt": "Ремонт дома — фото 49"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1SE_7Ty_qXAyrWEIelcrzJOao_cXJ0PyT.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1SE_7Ty_qXAyrWEIelcrzJOao_cXJ0PyT.webp",
-        "alt": "Ремонт дома №05 — фото 50"
+        "alt": "Ремонт дома — фото 50"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lQFGImYBR9jRKJE7T7zBd0V3lUuBzZMQ.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lQFGImYBR9jRKJE7T7zBd0V3lUuBzZMQ.webp",
-        "alt": "Ремонт дома №05 — фото 51"
+        "alt": "Ремонт дома — фото 51"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1QiJfwPOCpiZZ_1LrTAT9B99N6GGz7qRh.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1QiJfwPOCpiZZ_1LrTAT9B99N6GGz7qRh.webp",
-        "alt": "Ремонт дома №05 — фото 52"
+        "alt": "Ремонт дома — фото 52"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1srX2jQdc_iky6A5tBOfL_sGFEfwg4vIK.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1srX2jQdc_iky6A5tBOfL_sGFEfwg4vIK.webp",
-        "alt": "Ремонт дома №05 — фото 53"
+        "alt": "Ремонт дома — фото 53"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-17aC-OYC375A8s5DtxNYiRRCXuEv6nM0X.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-17aC-OYC375A8s5DtxNYiRRCXuEv6nM0X.webp",
-        "alt": "Ремонт дома №05 — фото 54"
+        "alt": "Ремонт дома — фото 54"
       },
       {
         "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1BwJmaE5F1q2VGdRi3xc3HfEvILvpVkZ4.webp",
         "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1BwJmaE5F1q2VGdRi3xc3HfEvILvpVkZ4.webp",
-        "alt": "Ремонт дома №05 — фото 55"
+        "alt": "Ремонт дома — фото 55"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wqOsf7RMVKfwJJK1JZ-fDcz87G-WYeKt.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wqOsf7RMVKfwJJK1JZ-fDcz87G-WYeKt.webp",
+        "alt": "Ремонт дома — фото 56"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1s1VAO9C8LEgXjK9Tnm9PqAJ01viCAXh.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1s1VAO9C8LEgXjK9Tnm9PqAJ01viCAXh.webp",
+        "alt": "Ремонт дома — фото 57"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1y-eNiUVLQhJexo2Mqb5UcZ7mnL5UPPbr.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1y-eNiUVLQhJexo2Mqb5UcZ7mnL5UPPbr.webp",
+        "alt": "Ремонт дома — фото 58"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wyH7cbu6q4HFnyZzjNRwZLWXuJO86X1j.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wyH7cbu6q4HFnyZzjNRwZLWXuJO86X1j.webp",
+        "alt": "Ремонт дома — фото 59"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10KjUgAzAPM3NOIGd8Wkb8EGvpgQmmihH.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10KjUgAzAPM3NOIGd8Wkb8EGvpgQmmihH.webp",
+        "alt": "Ремонт дома — фото 60"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10Su5RvfLCvY00wzjE1VPqpT6kK7oY423.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10Su5RvfLCvY00wzjE1VPqpT6kK7oY423.webp",
+        "alt": "Ремонт дома — фото 61"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UF8czb7KO7uFggbxqGN0dtMnizYqm7zn.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UF8czb7KO7uFggbxqGN0dtMnizYqm7zn.webp",
+        "alt": "Ремонт дома — фото 62"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1_sLjjZ1IkHpUefnUoU7NeTbIr1wiQ6we.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1_sLjjZ1IkHpUefnUoU7NeTbIr1wiQ6we.webp",
+        "alt": "Ремонт дома — фото 63"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1M2ZntJ4wDqswsg2OM1vsFtHKrAu-SM1Y.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1M2ZntJ4wDqswsg2OM1vsFtHKrAu-SM1Y.webp",
+        "alt": "Ремонт дома — фото 64"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1LFipc5k40PHnpo4UUP7njIxGhfr6_pgR.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1LFipc5k40PHnpo4UUP7njIxGhfr6_pgR.webp",
+        "alt": "Ремонт дома — фото 65"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1aBLPRZ8-GEw9H49ByqlGurgj-v9l0ZxI.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1aBLPRZ8-GEw9H49ByqlGurgj-v9l0ZxI.webp",
+        "alt": "Ремонт дома — фото 66"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1D9zOzD-EbFx4meh8KtWYzmHbT1n7O7Y0.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1D9zOzD-EbFx4meh8KtWYzmHbT1n7O7Y0.webp",
+        "alt": "Ремонт дома — фото 67"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UdpFe1H7A8COD1NYi6Bl8TNuLLRD5IM2.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UdpFe1H7A8COD1NYi6Bl8TNuLLRD5IM2.webp",
+        "alt": "Ремонт дома — фото 68"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1JRc8CCqM9mIcg4DZRGBI9SC3Z-jem_hP.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1JRc8CCqM9mIcg4DZRGBI9SC3Z-jem_hP.webp",
+        "alt": "Ремонт дома — фото 69"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1X0iOkbJFvd_QFUQ_XWhc0jwJ4Z_8O0Wo.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1X0iOkbJFvd_QFUQ_XWhc0jwJ4Z_8O0Wo.webp",
+        "alt": "Ремонт дома — фото 70"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1F_iztQinyOmDZEDpp-AAPolDlRBJ9QOe.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1F_iztQinyOmDZEDpp-AAPolDlRBJ9QOe.webp",
+        "alt": "Ремонт дома — фото 71"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-13BVot8m1snVQPsHmUrPsAdb5z-m7yEtp.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-13BVot8m1snVQPsHmUrPsAdb5z-m7yEtp.webp",
+        "alt": "Ремонт дома — фото 72"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1bYRXjQ5s5AKgYvKq3lu0v8ssCiAkp6f5.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1bYRXjQ5s5AKgYvKq3lu0v8ssCiAkp6f5.webp",
+        "alt": "Ремонт дома — фото 73"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1w91eqJmCSoq13ei73LU2-YvKSPVrHRgX.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1w91eqJmCSoq13ei73LU2-YvKSPVrHRgX.webp",
+        "alt": "Ремонт дома — фото 74"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-16u6SEYkEdN3EwJ-gpSSBTgtZVyMl3pms.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-16u6SEYkEdN3EwJ-gpSSBTgtZVyMl3pms.webp",
+        "alt": "Ремонт дома — фото 75"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1xjYgwAd6HVLBkFHDj-uQZt2GDf2SOtaQ.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1xjYgwAd6HVLBkFHDj-uQZt2GDf2SOtaQ.webp",
+        "alt": "Ремонт дома — фото 76"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-12xcKuG0DtiJaXDrJVZEvXRIUzh6rAuyq.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-12xcKuG0DtiJaXDrJVZEvXRIUzh6rAuyq.webp",
+        "alt": "Ремонт дома — фото 77"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1nvWiO3RtFhZgxcQVm-xWRAK0uprtfUHq.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1nvWiO3RtFhZgxcQVm-xWRAK0uprtfUHq.webp",
+        "alt": "Ремонт дома — фото 78"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1ZfXYul4X7BCMyl1uhqZWkWXG9ciaxLxl.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1ZfXYul4X7BCMyl1uhqZWkWXG9ciaxLxl.webp",
+        "alt": "Ремонт дома — фото 79"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1EPtHPk-Rp9_5--AFgLLU4O8TRdSM5ok0.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1EPtHPk-Rp9_5--AFgLLU4O8TRdSM5ok0.webp",
+        "alt": "Ремонт дома — фото 80"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1TZZ_1-iZBu5sdnZVnZ2hdjGe9GFb5pj0.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1TZZ_1-iZBu5sdnZVnZ2hdjGe9GFb5pj0.webp",
+        "alt": "Ремонт дома — фото 81"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1l3e7T-3mNPds_GPYWY7v2a_hJy5FnwJl.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1l3e7T-3mNPds_GPYWY7v2a_hJy5FnwJl.webp",
+        "alt": "Ремонт дома — фото 82"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-14ePhL9gCD3QSWXKinHpz3V8AIFK-z4lJ.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-14ePhL9gCD3QSWXKinHpz3V8AIFK-z4lJ.webp",
+        "alt": "Ремонт дома — фото 83"
       }
     ]
   },
@@ -935,1047 +1075,837 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "квартира",
+    "title": "Ремонт квартиры",
     "images": [
       {
         "thumb": "assets/images/drive/thumbs/1ozNtIkeZa1MEu-hLGsP_1L-IqKlDfNTX-11Qg_7CvpQYVYeFenO0jlUpZOpIJKir2Z.webp",
         "full": "assets/images/drive/full/1ozNtIkeZa1MEu-hLGsP_1L-IqKlDfNTX-11Qg_7CvpQYVYeFenO0jlUpZOpIJKir2Z.webp",
-        "alt": "квартира — фото 1"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт квартиры №08",
-    "images": [
+        "alt": "Ремонт квартиры — фото 1"
+      },
       {
         "thumb": "assets/images/drive/thumbs/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-11aNzMIEGqBLLAHAk2ExaaqeflWWgPbj6.webp",
         "full": "assets/images/drive/full/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-11aNzMIEGqBLLAHAk2ExaaqeflWWgPbj6.webp",
-        "alt": "Ремонт квартиры №08 — фото 1"
+        "alt": "Ремонт квартиры — фото 2"
       },
       {
         "thumb": "assets/images/drive/thumbs/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-1maqFH48WpNdKKoA1F4rd7ZDOyevZdFKS.webp",
         "full": "assets/images/drive/full/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-1maqFH48WpNdKKoA1F4rd7ZDOyevZdFKS.webp",
-        "alt": "Ремонт квартиры №08 — фото 2"
+        "alt": "Ремонт квартиры — фото 3"
       },
       {
         "thumb": "assets/images/drive/thumbs/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-193rKNagCkncPYsV2wFBGAUAWMXzHgM1c.webp",
         "full": "assets/images/drive/full/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-193rKNagCkncPYsV2wFBGAUAWMXzHgM1c.webp",
-        "alt": "Ремонт квартиры №08 — фото 3"
+        "alt": "Ремонт квартиры — фото 4"
       },
       {
         "thumb": "assets/images/drive/thumbs/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-1YFfeobJQ9-wr1dCAX0DO1FT_ybNRTtgi.webp",
         "full": "assets/images/drive/full/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-1YFfeobJQ9-wr1dCAX0DO1FT_ybNRTtgi.webp",
-        "alt": "Ремонт квартиры №08 — фото 4"
+        "alt": "Ремонт квартиры — фото 5"
       },
       {
         "thumb": "assets/images/drive/thumbs/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-11VIF-8qhUR2wHba_MPkwOOQ09NeB1c_W.webp",
         "full": "assets/images/drive/full/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-11VIF-8qhUR2wHba_MPkwOOQ09NeB1c_W.webp",
-        "alt": "Ремонт квартиры №08 — фото 5"
+        "alt": "Ремонт квартиры — фото 6"
       },
       {
         "thumb": "assets/images/drive/thumbs/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-1tQq6x_0wwpZFW0P4QFr-X5VDfvGW_fed.webp",
         "full": "assets/images/drive/full/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-1tQq6x_0wwpZFW0P4QFr-X5VDfvGW_fed.webp",
-        "alt": "Ремонт квартиры №08 — фото 6"
+        "alt": "Ремонт квартиры — фото 7"
       },
       {
         "thumb": "assets/images/drive/thumbs/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-1tY28QzmDHtcJAsApTrtfk1GxG8IaWdEe.webp",
         "full": "assets/images/drive/full/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-1tY28QzmDHtcJAsApTrtfk1GxG8IaWdEe.webp",
-        "alt": "Ремонт квартиры №08 — фото 7"
+        "alt": "Ремонт квартиры — фото 8"
       },
       {
         "thumb": "assets/images/drive/thumbs/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-1TvK0j3-pcgpg94ecKB9cuLKi4_qQx1Jm.webp",
         "full": "assets/images/drive/full/1psuHgzgNcxWhoAxc2mkNMYWrkg5VEIMT-1TvK0j3-pcgpg94ecKB9cuLKi4_qQx1Jm.webp",
-        "alt": "Ремонт квартиры №08 — фото 8"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт квартиры №09",
-    "images": [
+        "alt": "Ремонт квартиры — фото 9"
+      },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1BCe9SyrRyJU-DNF2rgorgfr32-orH3QW.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1BCe9SyrRyJU-DNF2rgorgfr32-orH3QW.webp",
-        "alt": "Ремонт квартиры №09 — фото 1"
+        "alt": "Ремонт квартиры — фото 10"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-18KiQfRspQcl1ciduLlGIKiWX0Yj__SWj.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-18KiQfRspQcl1ciduLlGIKiWX0Yj__SWj.webp",
-        "alt": "Ремонт квартиры №09 — фото 2"
+        "alt": "Ремонт квартиры — фото 11"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1Tasif5GRHa1Vzftizv7EIdTenjZUHIug.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1Tasif5GRHa1Vzftizv7EIdTenjZUHIug.webp",
-        "alt": "Ремонт квартиры №09 — фото 3"
+        "alt": "Ремонт квартиры — фото 12"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-19r51b5qtqADWE-mOTKpz72D8nXbTjQqy.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-19r51b5qtqADWE-mOTKpz72D8nXbTjQqy.webp",
-        "alt": "Ремонт квартиры №09 — фото 4"
+        "alt": "Ремонт квартиры — фото 13"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1QjOf_E-EokV020dSaaiRV-xymIy0bZBF.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1QjOf_E-EokV020dSaaiRV-xymIy0bZBF.webp",
-        "alt": "Ремонт квартиры №09 — фото 5"
+        "alt": "Ремонт квартиры — фото 14"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1s7gJzcD-HcRHV_b8O9vfl1EY4iTtWDXX.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1s7gJzcD-HcRHV_b8O9vfl1EY4iTtWDXX.webp",
-        "alt": "Ремонт квартиры №09 — фото 6"
+        "alt": "Ремонт квартиры — фото 15"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-12j3W1ThnDFtH-N1QvS4YZf7C9aBEuLv8.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-12j3W1ThnDFtH-N1QvS4YZf7C9aBEuLv8.webp",
-        "alt": "Ремонт квартиры №09 — фото 7"
+        "alt": "Ремонт квартиры — фото 16"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-17XLMKxCLwaK5LFQxKNQzzNhGZFa_Ocfz.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-17XLMKxCLwaK5LFQxKNQzzNhGZFa_Ocfz.webp",
-        "alt": "Ремонт квартиры №09 — фото 8"
+        "alt": "Ремонт квартиры — фото 17"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1cBLDwDR3zuGCkY8z0wc4VV5qWyNdsWkI.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1cBLDwDR3zuGCkY8z0wc4VV5qWyNdsWkI.webp",
-        "alt": "Ремонт квартиры №09 — фото 9"
+        "alt": "Ремонт квартиры — фото 18"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1KVoX-W7hNGqTqKc7sbDE6Qali-PDWVTi.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1KVoX-W7hNGqTqKc7sbDE6Qali-PDWVTi.webp",
-        "alt": "Ремонт квартиры №09 — фото 10"
+        "alt": "Ремонт квартиры — фото 19"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1CvTKtUPphCsnyGY2GkLFlyY49teJtrQl.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1CvTKtUPphCsnyGY2GkLFlyY49teJtrQl.webp",
-        "alt": "Ремонт квартиры №09 — фото 11"
+        "alt": "Ремонт квартиры — фото 20"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1947YcQADih1V0EihKXEVEfcqr5C6yp1b.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1947YcQADih1V0EihKXEVEfcqr5C6yp1b.webp",
-        "alt": "Ремонт квартиры №09 — фото 12"
+        "alt": "Ремонт квартиры — фото 21"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1ilv8pN4SOy1weGDw0_VQxXmncfg6CPxI.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1ilv8pN4SOy1weGDw0_VQxXmncfg6CPxI.webp",
-        "alt": "Ремонт квартиры №09 — фото 13"
+        "alt": "Ремонт квартиры — фото 22"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-17_PDTIbXAYctLQI4ibQOrHceT5kGiuQj.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-17_PDTIbXAYctLQI4ibQOrHceT5kGiuQj.webp",
-        "alt": "Ремонт квартиры №09 — фото 14"
+        "alt": "Ремонт квартиры — фото 23"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1pAy90JBkxxJz2HRdvCS7vYmRDeJlQL46.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1pAy90JBkxxJz2HRdvCS7vYmRDeJlQL46.webp",
-        "alt": "Ремонт квартиры №09 — фото 15"
+        "alt": "Ремонт квартиры — фото 24"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1FeSiFN1gOTwjOrl-w-zew8RGuXv_SDTE.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1FeSiFN1gOTwjOrl-w-zew8RGuXv_SDTE.webp",
-        "alt": "Ремонт квартиры №09 — фото 16"
+        "alt": "Ремонт квартиры — фото 25"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1qJ1sm5sMyHc9k0HmVtUrTq00NlXhjvhE.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1qJ1sm5sMyHc9k0HmVtUrTq00NlXhjvhE.webp",
-        "alt": "Ремонт квартиры №09 — фото 17"
+        "alt": "Ремонт квартиры — фото 26"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1-J0qfdPCe3zVdw7f7JTrf0ZNfIgtrj7i.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1-J0qfdPCe3zVdw7f7JTrf0ZNfIgtrj7i.webp",
-        "alt": "Ремонт квартиры №09 — фото 18"
+        "alt": "Ремонт квартиры — фото 27"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-18wLjf2X0hB5mikRWF2odS6mHBPMzvsDZ.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-18wLjf2X0hB5mikRWF2odS6mHBPMzvsDZ.webp",
-        "alt": "Ремонт квартиры №09 — фото 19"
+        "alt": "Ремонт квартиры — фото 28"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1txgJR4wiSP_ThLIS855ZSu2ODMQj6Jim.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1txgJR4wiSP_ThLIS855ZSu2ODMQj6Jim.webp",
-        "alt": "Ремонт квартиры №09 — фото 20"
+        "alt": "Ремонт квартиры — фото 29"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1vyb3_EeWPz_9pBU18aM-tVDX8orl75yl.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1vyb3_EeWPz_9pBU18aM-tVDX8orl75yl.webp",
-        "alt": "Ремонт квартиры №09 — фото 21"
+        "alt": "Ремонт квартиры — фото 30"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1iKCC07nfHBbf3wPhREuoLJ7XPULgR06U.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1iKCC07nfHBbf3wPhREuoLJ7XPULgR06U.webp",
-        "alt": "Ремонт квартиры №09 — фото 22"
+        "alt": "Ремонт квартиры — фото 31"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1iED9oosSPILHrfdtXaO6MfGID70CyiPM.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1iED9oosSPILHrfdtXaO6MfGID70CyiPM.webp",
-        "alt": "Ремонт квартиры №09 — фото 23"
+        "alt": "Ремонт квартиры — фото 32"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1mafLgu5mCcYmgYm5ayA6HTtW5jIzFeSk.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1mafLgu5mCcYmgYm5ayA6HTtW5jIzFeSk.webp",
-        "alt": "Ремонт квартиры №09 — фото 24"
+        "alt": "Ремонт квартиры — фото 33"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1qfh7l49vv-BuOT1-FVzUVSq2ryYxCQLS.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1qfh7l49vv-BuOT1-FVzUVSq2ryYxCQLS.webp",
-        "alt": "Ремонт квартиры №09 — фото 25"
+        "alt": "Ремонт квартиры — фото 34"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1qkJBBJMZV2pL3lGl-EY1-V4owbyDylfi.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1qkJBBJMZV2pL3lGl-EY1-V4owbyDylfi.webp",
-        "alt": "Ремонт квартиры №09 — фото 26"
+        "alt": "Ремонт квартиры — фото 35"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1a6P_W1RyFbw1QCL3EUfgkBsuxQe4dqVh.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1a6P_W1RyFbw1QCL3EUfgkBsuxQe4dqVh.webp",
-        "alt": "Ремонт квартиры №09 — фото 27"
+        "alt": "Ремонт квартиры — фото 36"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1JOgrK1Vwb9NVmICeWAfZMk0Bc2g0_3GS.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1JOgrK1Vwb9NVmICeWAfZMk0Bc2g0_3GS.webp",
-        "alt": "Ремонт квартиры №09 — фото 28"
+        "alt": "Ремонт квартиры — фото 37"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1hHtttoyYAbSt1MplVsujYXEQAVM_X9tj.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1hHtttoyYAbSt1MplVsujYXEQAVM_X9tj.webp",
-        "alt": "Ремонт квартиры №09 — фото 29"
+        "alt": "Ремонт квартиры — фото 38"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1k07kMcOHSyWIKQhr3s7uS_pSNj4M4Qsf.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1k07kMcOHSyWIKQhr3s7uS_pSNj4M4Qsf.webp",
-        "alt": "Ремонт квартиры №09 — фото 30"
+        "alt": "Ремонт квартиры — фото 39"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1o7ibOTmw3OFg8EoYE9xxkf6LzFYZUI0z.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1o7ibOTmw3OFg8EoYE9xxkf6LzFYZUI0z.webp",
-        "alt": "Ремонт квартиры №09 — фото 31"
+        "alt": "Ремонт квартиры — фото 40"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1SCKxVc2UAwG1f4ANi_3aHQeQ1C4HmxQa.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1SCKxVc2UAwG1f4ANi_3aHQeQ1C4HmxQa.webp",
-        "alt": "Ремонт квартиры №09 — фото 32"
+        "alt": "Ремонт квартиры — фото 41"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1Lxkvv22r7S_X-vjPWg0Wj4Ycivi9CGxZ.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1Lxkvv22r7S_X-vjPWg0Wj4Ycivi9CGxZ.webp",
-        "alt": "Ремонт квартиры №09 — фото 33"
+        "alt": "Ремонт квартиры — фото 42"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1lnfZmGxpxkMU6X8UBaQfjREtDcGcTdIN.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1lnfZmGxpxkMU6X8UBaQfjREtDcGcTdIN.webp",
-        "alt": "Ремонт квартиры №09 — фото 34"
+        "alt": "Ремонт квартиры — фото 43"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1NoX12g_soo0XovIi6mvIhHrMKf-Yqh-H.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1NoX12g_soo0XovIi6mvIhHrMKf-Yqh-H.webp",
-        "alt": "Ремонт квартиры №09 — фото 35"
+        "alt": "Ремонт квартиры — фото 44"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1se4a4FU2E842b9ZtSWPXHS-VA43hk1mH.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1se4a4FU2E842b9ZtSWPXHS-VA43hk1mH.webp",
-        "alt": "Ремонт квартиры №09 — фото 36"
+        "alt": "Ремонт квартиры — фото 45"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1ELt-_lXG9FZWrek4molR1oM-kCE8NbjU.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1ELt-_lXG9FZWrek4molR1oM-kCE8NbjU.webp",
-        "alt": "Ремонт квартиры №09 — фото 37"
+        "alt": "Ремонт квартиры — фото 46"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1ANg1yfCSYV6iTgxqKImReGr48KfWNRrk.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1ANg1yfCSYV6iTgxqKImReGr48KfWNRrk.webp",
-        "alt": "Ремонт квартиры №09 — фото 38"
+        "alt": "Ремонт квартиры — фото 47"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-17NYgzmj9Tax1dpBz_8aFLJLCsmkFLSQv.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-17NYgzmj9Tax1dpBz_8aFLJLCsmkFLSQv.webp",
-        "alt": "Ремонт квартиры №09 — фото 39"
+        "alt": "Ремонт квартиры — фото 48"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1C8PgnHy5Qfnb42V3y0i4bXm7NWoNuQ.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1C8PgnHy5Qfnb42V3y0i4bXm7NWoNuQ.webp",
-        "alt": "Ремонт квартиры №09 — фото 40"
+        "alt": "Ремонт квартиры — фото 49"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1BokhWde_jXsS8RMRiqLX6lq6x2ZKh2gM.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1BokhWde_jXsS8RMRiqLX6lq6x2ZKh2gM.webp",
-        "alt": "Ремонт квартиры №09 — фото 41"
+        "alt": "Ремонт квартиры — фото 50"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1_KT4P8SEHcucfDcxheDzYyY7Km4zjbre.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1_KT4P8SEHcucfDcxheDzYyY7Km4zjbre.webp",
-        "alt": "Ремонт квартиры №09 — фото 42"
+        "alt": "Ремонт квартиры — фото 51"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1exSC79O3pCrh2q9ID4OstZ3PpNHdlFYR.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1exSC79O3pCrh2q9ID4OstZ3PpNHdlFYR.webp",
-        "alt": "Ремонт квартиры №09 — фото 43"
+        "alt": "Ремонт квартиры — фото 52"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1-fARWUZO65_vmd2sWhBlSHgLv5vzIR1v.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1-fARWUZO65_vmd2sWhBlSHgLv5vzIR1v.webp",
-        "alt": "Ремонт квартиры №09 — фото 44"
+        "alt": "Ремонт квартиры — фото 53"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1DB8QKTbjc5xVJeZG86-LrG5jQ80zT21M.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1DB8QKTbjc5xVJeZG86-LrG5jQ80zT21M.webp",
-        "alt": "Ремонт квартиры №09 — фото 45"
+        "alt": "Ремонт квартиры — фото 54"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1oO5ba18CdO2rKcub2ECE54DFelpCCEMo.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1oO5ba18CdO2rKcub2ECE54DFelpCCEMo.webp",
-        "alt": "Ремонт квартиры №09 — фото 46"
+        "alt": "Ремонт квартиры — фото 55"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-16_dzzPd2PCNtrQx7P_X2L7Ut8gHAq4pp.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-16_dzzPd2PCNtrQx7P_X2L7Ut8gHAq4pp.webp",
-        "alt": "Ремонт квартиры №09 — фото 47"
+        "alt": "Ремонт квартиры — фото 56"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1ULZ1_3WP_TlBTljgvv9IBldRMoJqhYkT.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1ULZ1_3WP_TlBTljgvv9IBldRMoJqhYkT.webp",
-        "alt": "Ремонт квартиры №09 — фото 48"
+        "alt": "Ремонт квартиры — фото 57"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-14UtUakdq07Y6FrZ5R3noMm15mqJIqU2X.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-14UtUakdq07Y6FrZ5R3noMm15mqJIqU2X.webp",
-        "alt": "Ремонт квартиры №09 — фото 49"
+        "alt": "Ремонт квартиры — фото 58"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1s7WIb_1o-egH9HnFP0dYp1S1QqfhM6bH.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1s7WIb_1o-egH9HnFP0dYp1S1QqfhM6bH.webp",
-        "alt": "Ремонт квартиры №09 — фото 50"
+        "alt": "Ремонт квартиры — фото 59"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1PNAhS7vsq6xJ4AJ31J_GDEe-1siLNDRm.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1PNAhS7vsq6xJ4AJ31J_GDEe-1siLNDRm.webp",
-        "alt": "Ремонт квартиры №09 — фото 51"
+        "alt": "Ремонт квартиры — фото 60"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-12rtnmk35QVjxvqx-U7TueRJtEs05g_iO.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-12rtnmk35QVjxvqx-U7TueRJtEs05g_iO.webp",
-        "alt": "Ремонт квартиры №09 — фото 52"
+        "alt": "Ремонт квартиры — фото 61"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1sn2PYt4jl3xY6HcODyskvCLR5zaUfYYo.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1sn2PYt4jl3xY6HcODyskvCLR5zaUfYYo.webp",
-        "alt": "Ремонт квартиры №09 — фото 53"
+        "alt": "Ремонт квартиры — фото 62"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1o3lcrN56xXVpWhu0Zzf05owjhgbPQTdr.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1o3lcrN56xXVpWhu0Zzf05owjhgbPQTdr.webp",
-        "alt": "Ремонт квартиры №09 — фото 54"
+        "alt": "Ремонт квартиры — фото 63"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1on8Di-3niwz5_WCimjS15FHhiHYrp1Ac.webp",
         "full": "assets/images/drive/full/1SfEzUkhg0W5yTMZ721sF7YpfsEDHFGjS-1on8Di-3niwz5_WCimjS15FHhiHYrp1Ac.webp",
-        "alt": "Ремонт квартиры №09 — фото 55"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт квартиры №10",
-    "images": [
+        "alt": "Ремонт квартиры — фото 64"
+      },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1naJjdFbLPD5tjrqI_nBPrFlmeVTPnrlV.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1naJjdFbLPD5tjrqI_nBPrFlmeVTPnrlV.webp",
-        "alt": "Ремонт квартиры №10 — фото 1"
+        "alt": "Ремонт квартиры — фото 65"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1T-gKpS9yn4xXw8zqZkPveHm7BIzTciUS.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1T-gKpS9yn4xXw8zqZkPveHm7BIzTciUS.webp",
-        "alt": "Ремонт квартиры №10 — фото 2"
+        "alt": "Ремонт квартиры — фото 66"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1HK1JsmmsftyYZc5ht5pBKBfDrpwaXD7B.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1HK1JsmmsftyYZc5ht5pBKBfDrpwaXD7B.webp",
-        "alt": "Ремонт квартиры №10 — фото 3"
+        "alt": "Ремонт квартиры — фото 67"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1IMadJkpW2O70Dd9fH9p-oXce0O0Cw31o.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1IMadJkpW2O70Dd9fH9p-oXce0O0Cw31o.webp",
-        "alt": "Ремонт квартиры №10 — фото 4"
+        "alt": "Ремонт квартиры — фото 68"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1NCKR9VNnzhpGqwYbtYWz9sOJcPsr6wLc.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1NCKR9VNnzhpGqwYbtYWz9sOJcPsr6wLc.webp",
-        "alt": "Ремонт квартиры №10 — фото 5"
+        "alt": "Ремонт квартиры — фото 69"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-12pbnwWQTor2OEl05rzefnK83yhq_iWo1.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-12pbnwWQTor2OEl05rzefnK83yhq_iWo1.webp",
-        "alt": "Ремонт квартиры №10 — фото 6"
+        "alt": "Ремонт квартиры — фото 70"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1VC57KC1ieDXlNFe7HYUx6bAMTyfRpc1L.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1VC57KC1ieDXlNFe7HYUx6bAMTyfRpc1L.webp",
-        "alt": "Ремонт квартиры №10 — фото 7"
+        "alt": "Ремонт квартиры — фото 71"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-19JxWnLXlafQWtJRgYSQlzfej__kyb_xj.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-19JxWnLXlafQWtJRgYSQlzfej__kyb_xj.webp",
-        "alt": "Ремонт квартиры №10 — фото 8"
+        "alt": "Ремонт квартиры — фото 72"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1asugO668t-MxFuyp8PA1Zk38k4l5hCLw.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1asugO668t-MxFuyp8PA1Zk38k4l5hCLw.webp",
-        "alt": "Ремонт квартиры №10 — фото 9"
+        "alt": "Ремонт квартиры — фото 73"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1eVKzrqHFvXpFvvp8JmgF4OYYMhWx3aYe.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1eVKzrqHFvXpFvvp8JmgF4OYYMhWx3aYe.webp",
-        "alt": "Ремонт квартиры №10 — фото 10"
+        "alt": "Ремонт квартиры — фото 74"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1YiNAIqIGo78ptyU0mKzXFd5lqls7I_sD.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1YiNAIqIGo78ptyU0mKzXFd5lqls7I_sD.webp",
-        "alt": "Ремонт квартиры №10 — фото 11"
+        "alt": "Ремонт квартиры — фото 75"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1f2Z4GLkgtWn0LkqYpWxI9nOuySQQ3MLL.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1f2Z4GLkgtWn0LkqYpWxI9nOuySQQ3MLL.webp",
-        "alt": "Ремонт квартиры №10 — фото 12"
+        "alt": "Ремонт квартиры — фото 76"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1YpCL5sFeVR6iyH8UQJ4Z04G1djDVY2Pe.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1YpCL5sFeVR6iyH8UQJ4Z04G1djDVY2Pe.webp",
-        "alt": "Ремонт квартиры №10 — фото 13"
+        "alt": "Ремонт квартиры — фото 77"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1DGyrpo0SFHP72y5nU4zEqgtTDd4ssXeC.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1DGyrpo0SFHP72y5nU4zEqgtTDd4ssXeC.webp",
-        "alt": "Ремонт квартиры №10 — фото 14"
+        "alt": "Ремонт квартиры — фото 78"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1ANDzOycn-s14A8PvtlOFqsa0vfni4JEO.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1ANDzOycn-s14A8PvtlOFqsa0vfni4JEO.webp",
-        "alt": "Ремонт квартиры №10 — фото 15"
+        "alt": "Ремонт квартиры — фото 79"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1wOr5DZQnZozrovrA2WW8Yufp_aKKTJEP.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1wOr5DZQnZozrovrA2WW8Yufp_aKKTJEP.webp",
-        "alt": "Ремонт квартиры №10 — фото 16"
+        "alt": "Ремонт квартиры — фото 80"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1vj5XFpSEX5FBmPTizCG6lXuH6T_2mHzm.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1vj5XFpSEX5FBmPTizCG6lXuH6T_2mHzm.webp",
-        "alt": "Ремонт квартиры №10 — фото 17"
+        "alt": "Ремонт квартиры — фото 81"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1_-LSfTqEvrsclyspE1qfzzzDLyKa_Wux.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1_-LSfTqEvrsclyspE1qfzzzDLyKa_Wux.webp",
-        "alt": "Ремонт квартиры №10 — фото 18"
+        "alt": "Ремонт квартиры — фото 82"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1AbTNQGk2Pxlb182cFhcY3XzJ0GAKaCm_.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1AbTNQGk2Pxlb182cFhcY3XzJ0GAKaCm_.webp",
-        "alt": "Ремонт квартиры №10 — фото 19"
+        "alt": "Ремонт квартиры — фото 83"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1dWyT7xf_FNvJzykb70ujdzDH2_13uxVJ.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1dWyT7xf_FNvJzykb70ujdzDH2_13uxVJ.webp",
-        "alt": "Ремонт квартиры №10 — фото 20"
+        "alt": "Ремонт квартиры — фото 84"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1QVW19fzU7PNRnT_tHars5NEbGdFOflJj.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1QVW19fzU7PNRnT_tHars5NEbGdFOflJj.webp",
-        "alt": "Ремонт квартиры №10 — фото 21"
+        "alt": "Ремонт квартиры — фото 85"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1tZhpd5WbS-BCupGBrv3dQX9VMM_fKQfM.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1tZhpd5WbS-BCupGBrv3dQX9VMM_fKQfM.webp",
-        "alt": "Ремонт квартиры №10 — фото 22"
+        "alt": "Ремонт квартиры — фото 86"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-13Sxhg5AHAvS8ZOG_pin1Q-sKin5BSf7u.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-13Sxhg5AHAvS8ZOG_pin1Q-sKin5BSf7u.webp",
-        "alt": "Ремонт квартиры №10 — фото 23"
+        "alt": "Ремонт квартиры — фото 87"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1eDcf9lgXdI1_F5LHcw2m1oIipepxJzlM.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1eDcf9lgXdI1_F5LHcw2m1oIipepxJzlM.webp",
-        "alt": "Ремонт квартиры №10 — фото 24"
+        "alt": "Ремонт квартиры — фото 88"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1laAKQuwfDbJRm2qQ46hIcq7FpI1yELXp.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1laAKQuwfDbJRm2qQ46hIcq7FpI1yELXp.webp",
-        "alt": "Ремонт квартиры №10 — фото 25"
+        "alt": "Ремонт квартиры — фото 89"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1lorUB5ELTkjkEgxr0spunbN2mbG9Lp0U.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1lorUB5ELTkjkEgxr0spunbN2mbG9Lp0U.webp",
-        "alt": "Ремонт квартиры №10 — фото 26"
+        "alt": "Ремонт квартиры — фото 90"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-10cZ6PDuqEk_GZyzYLQKYHIi2TmEs6_MF.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-10cZ6PDuqEk_GZyzYLQKYHIi2TmEs6_MF.webp",
-        "alt": "Ремонт квартиры №10 — фото 27"
+        "alt": "Ремонт квартиры — фото 91"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1887Cq8-DSm_fHyFyvoq5cHncnMfZ1FHv.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1887Cq8-DSm_fHyFyvoq5cHncnMfZ1FHv.webp",
-        "alt": "Ремонт квартиры №10 — фото 28"
+        "alt": "Ремонт квартиры — фото 92"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-148Eo2c_a_6QpOJCsA5nWXO38vI3akJO0.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-148Eo2c_a_6QpOJCsA5nWXO38vI3akJO0.webp",
-        "alt": "Ремонт квартиры №10 — фото 29"
+        "alt": "Ремонт квартиры — фото 93"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1ToWeSWJUS635ryo0BS_ANYkvjU5R-O6u.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1ToWeSWJUS635ryo0BS_ANYkvjU5R-O6u.webp",
-        "alt": "Ремонт квартиры №10 — фото 30"
+        "alt": "Ремонт квартиры — фото 94"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1jJfpxVDz4cIUK7sqg5UKOwU2L3VP9jQ5.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1jJfpxVDz4cIUK7sqg5UKOwU2L3VP9jQ5.webp",
-        "alt": "Ремонт квартиры №10 — фото 31"
+        "alt": "Ремонт квартиры — фото 95"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1Y24aVfY30XYHnBxhrcql9yycrVHIX-iP.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1Y24aVfY30XYHnBxhrcql9yycrVHIX-iP.webp",
-        "alt": "Ремонт квартиры №10 — фото 32"
+        "alt": "Ремонт квартиры — фото 96"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1tdFTLc0aUPK9K0yVons3IncVrEOcu1Hi.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1tdFTLc0aUPK9K0yVons3IncVrEOcu1Hi.webp",
-        "alt": "Ремонт квартиры №10 — фото 33"
+        "alt": "Ремонт квартиры — фото 97"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1CLHA_y99T3WQCcealCRYYjTQT1JC-9ha.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1CLHA_y99T3WQCcealCRYYjTQT1JC-9ha.webp",
-        "alt": "Ремонт квартиры №10 — фото 34"
+        "alt": "Ремонт квартиры — фото 98"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-14ZrkMK7zAoo_mPEsOzKuEn0ZuT-GpIU7.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-14ZrkMK7zAoo_mPEsOzKuEn0ZuT-GpIU7.webp",
-        "alt": "Ремонт квартиры №10 — фото 35"
+        "alt": "Ремонт квартиры — фото 99"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1d5piI4bATEtGNTrVMN825MKYsPz5Zymp.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1d5piI4bATEtGNTrVMN825MKYsPz5Zymp.webp",
-        "alt": "Ремонт квартиры №10 — фото 36"
+        "alt": "Ремонт квартиры — фото 100"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1a-GSG4YCI70AYNxOuBcBlJpuHBY2xdw5.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1a-GSG4YCI70AYNxOuBcBlJpuHBY2xdw5.webp",
-        "alt": "Ремонт квартиры №10 — фото 37"
+        "alt": "Ремонт квартиры — фото 101"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1lN8NIDvuDiqjxyfgNjnh2VXWoACopTyk.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1lN8NIDvuDiqjxyfgNjnh2VXWoACopTyk.webp",
-        "alt": "Ремонт квартиры №10 — фото 38"
+        "alt": "Ремонт квартиры — фото 102"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1t1fxOX23RXY3Cc4Dvphafkp4HFPlUOIw.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1t1fxOX23RXY3Cc4Dvphafkp4HFPlUOIw.webp",
-        "alt": "Ремонт квартиры №10 — фото 39"
+        "alt": "Ремонт квартиры — фото 103"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1Ft-ZCmaeJQ4eHz2NHkW4Z4JjvvgA6J9u.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1Ft-ZCmaeJQ4eHz2NHkW4Z4JjvvgA6J9u.webp",
-        "alt": "Ремонт квартиры №10 — фото 40"
+        "alt": "Ремонт квартиры — фото 104"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1A9Km0ucJCTFaXyFTw32F7MclTCjEXn_a.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1A9Km0ucJCTFaXyFTw32F7MclTCjEXn_a.webp",
-        "alt": "Ремонт квартиры №10 — фото 41"
+        "alt": "Ремонт квартиры — фото 105"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1HwYkvPy9YOdW1EQvjESKMFShVtwBQ-1y.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1HwYkvPy9YOdW1EQvjESKMFShVtwBQ-1y.webp",
-        "alt": "Ремонт квартиры №10 — фото 42"
+        "alt": "Ремонт квартиры — фото 106"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-10ws5nfe3n1x4_9t8UUPANtFnSUDTYqbD.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-10ws5nfe3n1x4_9t8UUPANtFnSUDTYqbD.webp",
-        "alt": "Ремонт квартиры №10 — фото 43"
+        "alt": "Ремонт квартиры — фото 107"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1R6_JpHghKopg6zGhA2CU2ZfH2YruYFmv.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1R6_JpHghKopg6zGhA2CU2ZfH2YruYFmv.webp",
-        "alt": "Ремонт квартиры №10 — фото 44"
+        "alt": "Ремонт квартиры — фото 108"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1OZP5293XbtZ4oAMmiUDu0Wh6qrChZdP5.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1OZP5293XbtZ4oAMmiUDu0Wh6qrChZdP5.webp",
-        "alt": "Ремонт квартиры №10 — фото 45"
+        "alt": "Ремонт квартиры — фото 109"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-14Kg7ZE46-7uNrlshugMhdCkOWoDt6Rf6.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-14Kg7ZE46-7uNrlshugMhdCkOWoDt6Rf6.webp",
-        "alt": "Ремонт квартиры №10 — фото 46"
+        "alt": "Ремонт квартиры — фото 110"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1IlmEYWAHkOeAsTtM1Bf9CK-JhrJ6t2zk.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1IlmEYWAHkOeAsTtM1Bf9CK-JhrJ6t2zk.webp",
-        "alt": "Ремонт квартиры №10 — фото 47"
+        "alt": "Ремонт квартиры — фото 111"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1E27IwxtWfKF3PEeJgOfhlkbNsYXnBoWv.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1E27IwxtWfKF3PEeJgOfhlkbNsYXnBoWv.webp",
-        "alt": "Ремонт квартиры №10 — фото 48"
+        "alt": "Ремонт квартиры — фото 112"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1jVfTaAMKZsRvtImsooWu8fMVC0ijZ-0b.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1jVfTaAMKZsRvtImsooWu8fMVC0ijZ-0b.webp",
-        "alt": "Ремонт квартиры №10 — фото 49"
+        "alt": "Ремонт квартиры — фото 113"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1CSZsf2ytNc_mqFBIcMAzdmivNWUx2J7K.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1CSZsf2ytNc_mqFBIcMAzdmivNWUx2J7K.webp",
-        "alt": "Ремонт квартиры №10 — фото 50"
+        "alt": "Ремонт квартиры — фото 114"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1GqpqartE79Cu4XS-ECm8hW8QLlhBfJk3.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1GqpqartE79Cu4XS-ECm8hW8QLlhBfJk3.webp",
-        "alt": "Ремонт квартиры №10 — фото 51"
+        "alt": "Ремонт квартиры — фото 115"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1G3jcgOgvadK3eEoMA4lNIno1NN-VPziA.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1G3jcgOgvadK3eEoMA4lNIno1NN-VPziA.webp",
-        "alt": "Ремонт квартиры №10 — фото 52"
+        "alt": "Ремонт квартиры — фото 116"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-11m6G8IjPx9cuTFrH6hfuL8ZmURbRVQT4.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-11m6G8IjPx9cuTFrH6hfuL8ZmURbRVQT4.webp",
-        "alt": "Ремонт квартиры №10 — фото 53"
+        "alt": "Ремонт квартиры — фото 117"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1U3e5ynRJtvT_Dy8JCL8Pfx1ZPhZctUsX.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1U3e5ynRJtvT_Dy8JCL8Pfx1ZPhZctUsX.webp",
-        "alt": "Ремонт квартиры №10 — фото 54"
+        "alt": "Ремонт квартиры — фото 118"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1MMviQhpLHyzUhFpBhGF2xFpnfyzjdjgJ.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1MMviQhpLHyzUhFpBhGF2xFpnfyzjdjgJ.webp",
-        "alt": "Ремонт квартиры №10 — фото 55"
+        "alt": "Ремонт квартиры — фото 119"
       },
       {
         "thumb": "assets/images/drive/thumbs/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1LaFbui6I_SUkSb_jKFXjRnU9OIQ9s-0k.webp",
         "full": "assets/images/drive/full/12CwufQTUTzlJpT44snxq-tVI44C3U7Dl-1LaFbui6I_SUkSb_jKFXjRnU9OIQ9s-0k.webp",
-        "alt": "Ремонт квартиры №10 — фото 56"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт квартиры №11",
-    "images": [
+        "alt": "Ремонт квартиры — фото 120"
+      },
       {
         "thumb": "assets/images/drive/thumbs/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1cRpHqZyj6-4Mie4IleY2HHSK-uAzYcj_.webp",
         "full": "assets/images/drive/full/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1cRpHqZyj6-4Mie4IleY2HHSK-uAzYcj_.webp",
-        "alt": "Ремонт квартиры №11 — фото 1"
+        "alt": "Ремонт квартиры — фото 121"
       },
       {
         "thumb": "assets/images/drive/thumbs/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1fSobBwB2-WdGeTxhJkrdIiGcFz23txKm.webp",
         "full": "assets/images/drive/full/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1fSobBwB2-WdGeTxhJkrdIiGcFz23txKm.webp",
-        "alt": "Ремонт квартиры №11 — фото 2"
+        "alt": "Ремонт квартиры — фото 122"
       },
       {
         "thumb": "assets/images/drive/thumbs/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1RjBwcI_iC49KPxIPdO3t2W0c3cVueWEY.webp",
         "full": "assets/images/drive/full/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1RjBwcI_iC49KPxIPdO3t2W0c3cVueWEY.webp",
-        "alt": "Ремонт квартиры №11 — фото 3"
+        "alt": "Ремонт квартиры — фото 123"
       },
       {
         "thumb": "assets/images/drive/thumbs/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1PvB2uYAA-O7WrXDV0wsoLjselX5uPQQB.webp",
         "full": "assets/images/drive/full/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1PvB2uYAA-O7WrXDV0wsoLjselX5uPQQB.webp",
-        "alt": "Ремонт квартиры №11 — фото 4"
+        "alt": "Ремонт квартиры — фото 124"
       },
       {
         "thumb": "assets/images/drive/thumbs/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1BwHmctUzPj7dr48A2NIB9Yrnjx3rPBw4.webp",
         "full": "assets/images/drive/full/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1BwHmctUzPj7dr48A2NIB9Yrnjx3rPBw4.webp",
-        "alt": "Ремонт квартиры №11 — фото 5"
+        "alt": "Ремонт квартиры — фото 125"
       },
       {
         "thumb": "assets/images/drive/thumbs/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-18Ct2vREQaoKbEE-HofUXTdZVIegeiWjO.webp",
         "full": "assets/images/drive/full/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-18Ct2vREQaoKbEE-HofUXTdZVIegeiWjO.webp",
-        "alt": "Ремонт квартиры №11 — фото 6"
+        "alt": "Ремонт квартиры — фото 126"
       },
       {
         "thumb": "assets/images/drive/thumbs/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1EjwSwq-xUkIdPhk_4F_4LRUAOXSGmd6z.webp",
         "full": "assets/images/drive/full/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1EjwSwq-xUkIdPhk_4F_4LRUAOXSGmd6z.webp",
-        "alt": "Ремонт квартиры №11 — фото 7"
+        "alt": "Ремонт квартиры — фото 127"
       },
       {
         "thumb": "assets/images/drive/thumbs/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1mmQT1OrTG097UNOuTZCX-KBi1W-7GgJO.webp",
         "full": "assets/images/drive/full/1msoRBFLyaQIo_c5JbZNrTOelBUov8VKX-1mmQT1OrTG097UNOuTZCX-KBi1W-7GgJO.webp",
-        "alt": "Ремонт квартиры №11 — фото 8"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт квартиры №12",
-    "images": [
+        "alt": "Ремонт квартиры — фото 128"
+      },
       {
         "thumb": "assets/images/drive/thumbs/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1jr2aWKW68TAMFTb9GuekKQaJkwBsEH-T.webp",
         "full": "assets/images/drive/full/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1jr2aWKW68TAMFTb9GuekKQaJkwBsEH-T.webp",
-        "alt": "Ремонт квартиры №12 — фото 1"
+        "alt": "Ремонт квартиры — фото 129"
       },
       {
         "thumb": "assets/images/drive/thumbs/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-19RNGAUQWIbN9N1blg1dReDL0nbkU854k.webp",
         "full": "assets/images/drive/full/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-19RNGAUQWIbN9N1blg1dReDL0nbkU854k.webp",
-        "alt": "Ремонт квартиры №12 — фото 2"
+        "alt": "Ремонт квартиры — фото 130"
       },
       {
         "thumb": "assets/images/drive/thumbs/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1mS9RjioTHLmGhh-8s_VHI5nPZQM22KEO.webp",
         "full": "assets/images/drive/full/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1mS9RjioTHLmGhh-8s_VHI5nPZQM22KEO.webp",
-        "alt": "Ремонт квартиры №12 — фото 3"
+        "alt": "Ремонт квартиры — фото 131"
       },
       {
         "thumb": "assets/images/drive/thumbs/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1u6ERyVQOWnlKtqOjDq4AKv4gCdHJZQ08.webp",
         "full": "assets/images/drive/full/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1u6ERyVQOWnlKtqOjDq4AKv4gCdHJZQ08.webp",
-        "alt": "Ремонт квартиры №12 — фото 4"
+        "alt": "Ремонт квартиры — фото 132"
       },
       {
         "thumb": "assets/images/drive/thumbs/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1Bms2EKJ6KE79lP-5crKUV2AnVumYTSLz.webp",
         "full": "assets/images/drive/full/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1Bms2EKJ6KE79lP-5crKUV2AnVumYTSLz.webp",
-        "alt": "Ремонт квартиры №12 — фото 5"
+        "alt": "Ремонт квартиры — фото 133"
       },
       {
         "thumb": "assets/images/drive/thumbs/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1v_LmsxnVFDcI7YRz4I57I34a5Gqa29T6.webp",
         "full": "assets/images/drive/full/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1v_LmsxnVFDcI7YRz4I57I34a5Gqa29T6.webp",
-        "alt": "Ремонт квартиры №12 — фото 6"
+        "alt": "Ремонт квартиры — фото 134"
       },
       {
         "thumb": "assets/images/drive/thumbs/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1Bukl8BALizN3tm07uOYqRAPg6kN0btDQ.webp",
         "full": "assets/images/drive/full/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1Bukl8BALizN3tm07uOYqRAPg6kN0btDQ.webp",
-        "alt": "Ремонт квартиры №12 — фото 7"
+        "alt": "Ремонт квартиры — фото 135"
       },
       {
         "thumb": "assets/images/drive/thumbs/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1ZOOp6LmxO41oDtdkrS9lek6a5MHiSJDN.webp",
         "full": "assets/images/drive/full/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1ZOOp6LmxO41oDtdkrS9lek6a5MHiSJDN.webp",
-        "alt": "Ремонт квартиры №12 — фото 8"
+        "alt": "Ремонт квартиры — фото 136"
       },
       {
         "thumb": "assets/images/drive/thumbs/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1EzkC9nJsuWxYo4ilkhvVQdYr1CboDunn.webp",
         "full": "assets/images/drive/full/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1EzkC9nJsuWxYo4ilkhvVQdYr1CboDunn.webp",
-        "alt": "Ремонт квартиры №12 — фото 9"
+        "alt": "Ремонт квартиры — фото 137"
       },
       {
         "thumb": "assets/images/drive/thumbs/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-16Z3ZHwb_AgvaF3_ZDxtl8zYCfTf_qqyI.webp",
         "full": "assets/images/drive/full/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-16Z3ZHwb_AgvaF3_ZDxtl8zYCfTf_qqyI.webp",
-        "alt": "Ремонт квартиры №12 — фото 10"
+        "alt": "Ремонт квартиры — фото 138"
       },
       {
         "thumb": "assets/images/drive/thumbs/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1GviuNjCFKD5Jl0OfNL76SLzDZrLBQNEj.webp",
         "full": "assets/images/drive/full/1KSu2ginA8IxhuqdloSwhkpWwgNTWf0A6-1GviuNjCFKD5Jl0OfNL76SLzDZrLBQNEj.webp",
-        "alt": "Ремонт квартиры №12 — фото 11"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт квартиры №13",
-    "images": [
+        "alt": "Ремонт квартиры — фото 139"
+      },
       {
         "thumb": "assets/images/drive/thumbs/1PH3uuqjVzU7OL9W-h3SDAhJqllDwFPNq-183e4CGbuosGdK62iGXGSZlTf90nxFXqa.webp",
         "full": "assets/images/drive/full/1PH3uuqjVzU7OL9W-h3SDAhJqllDwFPNq-183e4CGbuosGdK62iGXGSZlTf90nxFXqa.webp",
-        "alt": "Ремонт квартиры №13 — фото 1"
+        "alt": "Ремонт квартиры — фото 140"
       },
       {
         "thumb": "assets/images/drive/thumbs/1PH3uuqjVzU7OL9W-h3SDAhJqllDwFPNq-1Aj4ImJ55Yawju43hBfbizQunkLTyXPNh.webp",
         "full": "assets/images/drive/full/1PH3uuqjVzU7OL9W-h3SDAhJqllDwFPNq-1Aj4ImJ55Yawju43hBfbizQunkLTyXPNh.webp",
-        "alt": "Ремонт квартиры №13 — фото 2"
+        "alt": "Ремонт квартиры — фото 141"
       },
       {
         "thumb": "assets/images/drive/thumbs/1PH3uuqjVzU7OL9W-h3SDAhJqllDwFPNq-1qfHKyNwZ9kXdGezJb5oik_DFTCIVuPrt.webp",
         "full": "assets/images/drive/full/1PH3uuqjVzU7OL9W-h3SDAhJqllDwFPNq-1qfHKyNwZ9kXdGezJb5oik_DFTCIVuPrt.webp",
-        "alt": "Ремонт квартиры №13 — фото 3"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт квартиры №14",
-    "images": [
+        "alt": "Ремонт квартиры — фото 142"
+      },
       {
         "thumb": "assets/images/drive/thumbs/13qnn2P7di5QEAU6UIDR8h5Y6OKVD9V-h-1GRqulxrOfteqsc-vbU9Xm9kY7jKMyUWG.webp",
         "full": "assets/images/drive/full/13qnn2P7di5QEAU6UIDR8h5Y6OKVD9V-h-1GRqulxrOfteqsc-vbU9Xm9kY7jKMyUWG.webp",
-        "alt": "Ремонт квартиры №14 — фото 1"
+        "alt": "Ремонт квартиры — фото 143"
       },
       {
         "thumb": "assets/images/drive/thumbs/13qnn2P7di5QEAU6UIDR8h5Y6OKVD9V-h-1eap3mjo1xkagC2IPaYTkyq_A1DGimbo4.webp",
         "full": "assets/images/drive/full/13qnn2P7di5QEAU6UIDR8h5Y6OKVD9V-h-1eap3mjo1xkagC2IPaYTkyq_A1DGimbo4.webp",
-        "alt": "Ремонт квартиры №14 — фото 2"
+        "alt": "Ремонт квартиры — фото 144"
       },
       {
         "thumb": "assets/images/drive/thumbs/13qnn2P7di5QEAU6UIDR8h5Y6OKVD9V-h-1PfDOahEYK7O5MSQ0IwsEKI5K4N-bup-m.webp",
         "full": "assets/images/drive/full/13qnn2P7di5QEAU6UIDR8h5Y6OKVD9V-h-1PfDOahEYK7O5MSQ0IwsEKI5K4N-bup-m.webp",
-        "alt": "Ремонт квартиры №14 — фото 3"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт квартиры №15",
-    "images": [
+        "alt": "Ремонт квартиры — фото 145"
+      },
       {
         "thumb": "assets/images/drive/thumbs/1hamPOR2PkwkxM0IgQrL-4Raz4i5AJAIF-1pDQxmXBKojvxM5fypl2IwyFN-3YSQbMm.webp",
         "full": "assets/images/drive/full/1hamPOR2PkwkxM0IgQrL-4Raz4i5AJAIF-1pDQxmXBKojvxM5fypl2IwyFN-3YSQbMm.webp",
-        "alt": "Ремонт квартиры №15 — фото 1"
+        "alt": "Ремонт квартиры — фото 146"
       },
       {
         "thumb": "assets/images/drive/thumbs/1hamPOR2PkwkxM0IgQrL-4Raz4i5AJAIF-1Xl900ErEiyODEnA38hMrKiZvkPjc0WfM.webp",
         "full": "assets/images/drive/full/1hamPOR2PkwkxM0IgQrL-4Raz4i5AJAIF-1Xl900ErEiyODEnA38hMrKiZvkPjc0WfM.webp",
-        "alt": "Ремонт квартиры №15 — фото 2"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт квартиры №16",
-    "images": [
+        "alt": "Ремонт квартиры — фото 147"
+      },
       {
         "thumb": "assets/images/drive/thumbs/1wJTfp1mCkkc7IcohHFyaSzSzOJ75b8Dq-1MRYbQbu18NGdf6TXXzUuPp6AEQgHuunK.webp",
         "full": "assets/images/drive/full/1wJTfp1mCkkc7IcohHFyaSzSzOJ75b8Dq-1MRYbQbu18NGdf6TXXzUuPp6AEQgHuunK.webp",
-        "alt": "Ремонт квартиры №16 — фото 1"
+        "alt": "Ремонт квартиры — фото 148"
       },
       {
         "thumb": "assets/images/drive/thumbs/1wJTfp1mCkkc7IcohHFyaSzSzOJ75b8Dq-1_HqiRBI0fQdwD01rzapZMK7fPyfhVajK.webp",
         "full": "assets/images/drive/full/1wJTfp1mCkkc7IcohHFyaSzSzOJ75b8Dq-1_HqiRBI0fQdwD01rzapZMK7fPyfhVajK.webp",
-        "alt": "Ремонт квартиры №16 — фото 2"
+        "alt": "Ремонт квартиры — фото 149"
       },
       {
         "thumb": "assets/images/drive/thumbs/1wJTfp1mCkkc7IcohHFyaSzSzOJ75b8Dq-1h-n-NcCVqfrm1mxI5rL8xK6yIgzEysZ5.webp",
         "full": "assets/images/drive/full/1wJTfp1mCkkc7IcohHFyaSzSzOJ75b8Dq-1h-n-NcCVqfrm1mxI5rL8xK6yIgzEysZ5.webp",
-        "alt": "Ремонт квартиры №16 — фото 3"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт квартиры №17",
-    "images": [
+        "alt": "Ремонт квартиры — фото 150"
+      },
       {
         "thumb": "assets/images/drive/thumbs/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1ssGuMZ80usPgD9f3yCniDnkixam67RNS.webp",
         "full": "assets/images/drive/full/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1ssGuMZ80usPgD9f3yCniDnkixam67RNS.webp",
-        "alt": "Ремонт квартиры №17 — фото 1"
+        "alt": "Ремонт квартиры — фото 151"
       },
       {
         "thumb": "assets/images/drive/thumbs/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1LQIrt-V_6U7yrxEWKYkqYXgG6F6R7jKo.webp",
         "full": "assets/images/drive/full/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1LQIrt-V_6U7yrxEWKYkqYXgG6F6R7jKo.webp",
-        "alt": "Ремонт квартиры №17 — фото 2"
+        "alt": "Ремонт квартиры — фото 152"
       },
       {
         "thumb": "assets/images/drive/thumbs/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-10Px4JRMegYiPNom5qyVhaSUY2OY6NQE0.webp",
         "full": "assets/images/drive/full/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-10Px4JRMegYiPNom5qyVhaSUY2OY6NQE0.webp",
-        "alt": "Ремонт квартиры №17 — фото 3"
+        "alt": "Ремонт квартиры — фото 153"
       },
       {
         "thumb": "assets/images/drive/thumbs/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1UY0-TYPX55N9XILux7Y3y164TSFNAwkl.webp",
         "full": "assets/images/drive/full/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1UY0-TYPX55N9XILux7Y3y164TSFNAwkl.webp",
-        "alt": "Ремонт квартиры №17 — фото 4"
+        "alt": "Ремонт квартиры — фото 154"
       },
       {
         "thumb": "assets/images/drive/thumbs/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1uuzGumjrzgzcV4SkXH_xidkb3-T0wTOB.webp",
         "full": "assets/images/drive/full/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1uuzGumjrzgzcV4SkXH_xidkb3-T0wTOB.webp",
-        "alt": "Ремонт квартиры №17 — фото 5"
+        "alt": "Ремонт квартиры — фото 155"
       },
       {
         "thumb": "assets/images/drive/thumbs/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1R6zbYqzTqb-MwKAlUIFPpHLshaGTQABp.webp",
         "full": "assets/images/drive/full/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1R6zbYqzTqb-MwKAlUIFPpHLshaGTQABp.webp",
-        "alt": "Ремонт квартиры №17 — фото 6"
+        "alt": "Ремонт квартиры — фото 156"
       },
       {
         "thumb": "assets/images/drive/thumbs/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1dWA4FYTYv1YWAJJq-7LCbeJAC9C3e2go.webp",
         "full": "assets/images/drive/full/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1dWA4FYTYv1YWAJJq-7LCbeJAC9C3e2go.webp",
-        "alt": "Ремонт квартиры №17 — фото 7"
+        "alt": "Ремонт квартиры — фото 157"
       },
       {
         "thumb": "assets/images/drive/thumbs/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1QCdalHFkjFcZ_epeinQrLD_s4IyOF7PL.webp",
         "full": "assets/images/drive/full/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1QCdalHFkjFcZ_epeinQrLD_s4IyOF7PL.webp",
-        "alt": "Ремонт квартиры №17 — фото 8"
+        "alt": "Ремонт квартиры — фото 158"
       },
       {
         "thumb": "assets/images/drive/thumbs/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1msFizR6cYtBUt7aMzPjZc_nV_K4IC29t.webp",
         "full": "assets/images/drive/full/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1msFizR6cYtBUt7aMzPjZc_nV_K4IC29t.webp",
-        "alt": "Ремонт квартиры №17 — фото 9"
+        "alt": "Ремонт квартиры — фото 159"
       },
       {
         "thumb": "assets/images/drive/thumbs/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1IjKi78pAeFm9SOn6FHREDuYl2wQqy_RP.webp",
         "full": "assets/images/drive/full/1nCkgfu0DM6akIQ0uyWt3UtSuVh8dmX-J-1IjKi78pAeFm9SOn6FHREDuYl2wQqy_RP.webp",
-        "alt": "Ремонт квартиры №17 — фото 10"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт квартиры №18",
-    "images": [
+        "alt": "Ремонт квартиры — фото 160"
+      },
       {
         "thumb": "assets/images/drive/thumbs/1hpmJWIKMhEgRG_TUGneaosQMbeBI44dv-1Z-5zDjzZPj5L6uywhsTz-nzqfpn3O1xP.webp",
         "full": "assets/images/drive/full/1hpmJWIKMhEgRG_TUGneaosQMbeBI44dv-1Z-5zDjzZPj5L6uywhsTz-nzqfpn3O1xP.webp",
-        "alt": "Ремонт квартиры №18 — фото 1"
+        "alt": "Ремонт квартиры — фото 161"
       },
       {
         "thumb": "assets/images/drive/thumbs/1hpmJWIKMhEgRG_TUGneaosQMbeBI44dv-1BtxATadp0cKNyDrwzUpjQ6DGd8E06JC.webp",
         "full": "assets/images/drive/full/1hpmJWIKMhEgRG_TUGneaosQMbeBI44dv-1BtxATadp0cKNyDrwzUpjQ6DGd8E06JC.webp",
-        "alt": "Ремонт квартиры №18 — фото 2"
+        "alt": "Ремонт квартиры — фото 162"
       },
       {
         "thumb": "assets/images/drive/thumbs/1hpmJWIKMhEgRG_TUGneaosQMbeBI44dv-1TDE2WODqDDYfm-ZejkSrDEEiq6upNhcI.webp",
         "full": "assets/images/drive/full/1hpmJWIKMhEgRG_TUGneaosQMbeBI44dv-1TDE2WODqDDYfm-ZejkSrDEEiq6upNhcI.webp",
-        "alt": "Ремонт квартиры №18 — фото 3"
+        "alt": "Ремонт квартиры — фото 163"
       },
       {
         "thumb": "assets/images/drive/thumbs/1hpmJWIKMhEgRG_TUGneaosQMbeBI44dv-1-1QTM0k3GYri_crTORkU45FmONXolsDB.webp",
         "full": "assets/images/drive/full/1hpmJWIKMhEgRG_TUGneaosQMbeBI44dv-1-1QTM0k3GYri_crTORkU45FmONXolsDB.webp",
-        "alt": "Ремонт квартиры №18 — фото 4"
+        "alt": "Ремонт квартиры — фото 164"
       },
       {
         "thumb": "assets/images/drive/thumbs/1hpmJWIKMhEgRG_TUGneaosQMbeBI44dv-1Ytc3XL805MXC9AxflqaqSs7QHzAn1e_4.webp",
         "full": "assets/images/drive/full/1hpmJWIKMhEgRG_TUGneaosQMbeBI44dv-1Ytc3XL805MXC9AxflqaqSs7QHzAn1e_4.webp",
-        "alt": "Ремонт квартиры №18 — фото 5"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт дома №19",
-    "images": [
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wqOsf7RMVKfwJJK1JZ-fDcz87G-WYeKt.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wqOsf7RMVKfwJJK1JZ-fDcz87G-WYeKt.webp",
-        "alt": "Ремонт дома №19 — фото 1"
+        "alt": "Ремонт квартиры — фото 165"
       },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1s1VAO9C8LEgXjK9Tnm9PqAJ01viCAXh.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1s1VAO9C8LEgXjK9Tnm9PqAJ01viCAXh.webp",
-        "alt": "Ремонт дома №19 — фото 2"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1y-eNiUVLQhJexo2Mqb5UcZ7mnL5UPPbr.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1y-eNiUVLQhJexo2Mqb5UcZ7mnL5UPPbr.webp",
-        "alt": "Ремонт дома №19 — фото 3"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wyH7cbu6q4HFnyZzjNRwZLWXuJO86X1j.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wyH7cbu6q4HFnyZzjNRwZLWXuJO86X1j.webp",
-        "alt": "Ремонт дома №19 — фото 4"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10KjUgAzAPM3NOIGd8Wkb8EGvpgQmmihH.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10KjUgAzAPM3NOIGd8Wkb8EGvpgQmmihH.webp",
-        "alt": "Ремонт дома №19 — фото 5"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10Su5RvfLCvY00wzjE1VPqpT6kK7oY423.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10Su5RvfLCvY00wzjE1VPqpT6kK7oY423.webp",
-        "alt": "Ремонт дома №19 — фото 6"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UF8czb7KO7uFggbxqGN0dtMnizYqm7zn.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UF8czb7KO7uFggbxqGN0dtMnizYqm7zn.webp",
-        "alt": "Ремонт дома №19 — фото 7"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1_sLjjZ1IkHpUefnUoU7NeTbIr1wiQ6we.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1_sLjjZ1IkHpUefnUoU7NeTbIr1wiQ6we.webp",
-        "alt": "Ремонт дома №19 — фото 8"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1M2ZntJ4wDqswsg2OM1vsFtHKrAu-SM1Y.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1M2ZntJ4wDqswsg2OM1vsFtHKrAu-SM1Y.webp",
-        "alt": "Ремонт дома №19 — фото 9"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1LFipc5k40PHnpo4UUP7njIxGhfr6_pgR.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1LFipc5k40PHnpo4UUP7njIxGhfr6_pgR.webp",
-        "alt": "Ремонт дома №19 — фото 10"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1aBLPRZ8-GEw9H49ByqlGurgj-v9l0ZxI.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1aBLPRZ8-GEw9H49ByqlGurgj-v9l0ZxI.webp",
-        "alt": "Ремонт дома №19 — фото 11"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1D9zOzD-EbFx4meh8KtWYzmHbT1n7O7Y0.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1D9zOzD-EbFx4meh8KtWYzmHbT1n7O7Y0.webp",
-        "alt": "Ремонт дома №19 — фото 12"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UdpFe1H7A8COD1NYi6Bl8TNuLLRD5IM2.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UdpFe1H7A8COD1NYi6Bl8TNuLLRD5IM2.webp",
-        "alt": "Ремонт дома №19 — фото 13"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1JRc8CCqM9mIcg4DZRGBI9SC3Z-jem_hP.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1JRc8CCqM9mIcg4DZRGBI9SC3Z-jem_hP.webp",
-        "alt": "Ремонт дома №19 — фото 14"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1X0iOkbJFvd_QFUQ_XWhc0jwJ4Z_8O0Wo.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1X0iOkbJFvd_QFUQ_XWhc0jwJ4Z_8O0Wo.webp",
-        "alt": "Ремонт дома №19 — фото 15"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1F_iztQinyOmDZEDpp-AAPolDlRBJ9QOe.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1F_iztQinyOmDZEDpp-AAPolDlRBJ9QOe.webp",
-        "alt": "Ремонт дома №19 — фото 16"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-13BVot8m1snVQPsHmUrPsAdb5z-m7yEtp.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-13BVot8m1snVQPsHmUrPsAdb5z-m7yEtp.webp",
-        "alt": "Ремонт дома №19 — фото 17"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1bYRXjQ5s5AKgYvKq3lu0v8ssCiAkp6f5.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1bYRXjQ5s5AKgYvKq3lu0v8ssCiAkp6f5.webp",
-        "alt": "Ремонт дома №19 — фото 18"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт дома №20",
-    "images": [
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1w91eqJmCSoq13ei73LU2-YvKSPVrHRgX.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1w91eqJmCSoq13ei73LU2-YvKSPVrHRgX.webp",
-        "alt": "Ремонт дома №20 — фото 1"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-16u6SEYkEdN3EwJ-gpSSBTgtZVyMl3pms.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-16u6SEYkEdN3EwJ-gpSSBTgtZVyMl3pms.webp",
-        "alt": "Ремонт дома №20 — фото 2"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1xjYgwAd6HVLBkFHDj-uQZt2GDf2SOtaQ.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1xjYgwAd6HVLBkFHDj-uQZt2GDf2SOtaQ.webp",
-        "alt": "Ремонт дома №20 — фото 3"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-12xcKuG0DtiJaXDrJVZEvXRIUzh6rAuyq.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-12xcKuG0DtiJaXDrJVZEvXRIUzh6rAuyq.webp",
-        "alt": "Ремонт дома №20 — фото 4"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1nvWiO3RtFhZgxcQVm-xWRAK0uprtfUHq.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1nvWiO3RtFhZgxcQVm-xWRAK0uprtfUHq.webp",
-        "alt": "Ремонт дома №20 — фото 5"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1ZfXYul4X7BCMyl1uhqZWkWXG9ciaxLxl.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1ZfXYul4X7BCMyl1uhqZWkWXG9ciaxLxl.webp",
-        "alt": "Ремонт дома №20 — фото 6"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1EPtHPk-Rp9_5--AFgLLU4O8TRdSM5ok0.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1EPtHPk-Rp9_5--AFgLLU4O8TRdSM5ok0.webp",
-        "alt": "Ремонт дома №20 — фото 7"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1TZZ_1-iZBu5sdnZVnZ2hdjGe9GFb5pj0.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1TZZ_1-iZBu5sdnZVnZ2hdjGe9GFb5pj0.webp",
-        "alt": "Ремонт дома №20 — фото 8"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1l3e7T-3mNPds_GPYWY7v2a_hJy5FnwJl.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1l3e7T-3mNPds_GPYWY7v2a_hJy5FnwJl.webp",
-        "alt": "Ремонт дома №20 — фото 9"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-14ePhL9gCD3QSWXKinHpz3V8AIFK-z4lJ.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-14ePhL9gCD3QSWXKinHpz3V8AIFK-z4lJ.webp",
-        "alt": "Ремонт дома №20 — фото 10"
-      }
-    ]
-  },
-  {
-    "title": "Ремонт квартиры №21",
-    "images": [
       {
         "thumb": "assets/images/drive/thumbs/1fmADFcTl8RmDl3JnhXtEaXId3O5Vqo47-1SrnmpmxpJeVjmkqgWYiwnzF_lyWMYLRH.webp",
         "full": "assets/images/drive/full/1fmADFcTl8RmDl3JnhXtEaXId3O5Vqo47-1SrnmpmxpJeVjmkqgWYiwnzF_lyWMYLRH.webp",
-        "alt": "Ремонт квартиры №21 — фото 1"
+        "alt": "Ремонт квартиры — фото 166"
       }
     ]
   },
@@ -2030,47 +1960,47 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Отделка санузла №24",
+    "title": "Отделка санузла",
     "images": [
       {
         "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1EosqS8bRFnjLh9ZocRwo4rYaPLGVbnnY.webp",
         "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1EosqS8bRFnjLh9ZocRwo4rYaPLGVbnnY.webp",
-        "alt": "Отделка санузла №24 — фото 1"
+        "alt": "Отделка санузла — фото 1"
       },
       {
         "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1pdwcqoKrapDXxC7S6Or2IiuouFUp2fbw.webp",
         "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1pdwcqoKrapDXxC7S6Or2IiuouFUp2fbw.webp",
-        "alt": "Отделка санузла №24 — фото 2"
+        "alt": "Отделка санузла — фото 2"
       },
       {
         "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1as8f-YL0Tj1zJu6RuewlUZWH0wqqU3ev.webp",
         "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1as8f-YL0Tj1zJu6RuewlUZWH0wqqU3ev.webp",
-        "alt": "Отделка санузла №24 — фото 3"
+        "alt": "Отделка санузла — фото 3"
       },
       {
         "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1WWnckbODUpU8M-moVL7SWC22vuLZw-XL.webp",
         "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1WWnckbODUpU8M-moVL7SWC22vuLZw-XL.webp",
-        "alt": "Отделка санузла №24 — фото 4"
+        "alt": "Отделка санузла — фото 4"
       },
       {
         "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1VaONfA3vKB-iHcYIniNXzNsxVWejFoC0.webp",
         "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1VaONfA3vKB-iHcYIniNXzNsxVWejFoC0.webp",
-        "alt": "Отделка санузла №24 — фото 5"
+        "alt": "Отделка санузла — фото 5"
       },
       {
         "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-117XgaueE1aCOpePCWDCaCY7HOt_yh2cs.webp",
         "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-117XgaueE1aCOpePCWDCaCY7HOt_yh2cs.webp",
-        "alt": "Отделка санузла №24 — фото 6"
+        "alt": "Отделка санузла — фото 6"
       },
       {
         "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-19YuW_tRx-DLGEdJZVKPOcn-QZMvHJo2T.webp",
         "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-19YuW_tRx-DLGEdJZVKPOcn-QZMvHJo2T.webp",
-        "alt": "Отделка санузла №24 — фото 7"
+        "alt": "Отделка санузла — фото 7"
       },
       {
         "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-11b495gQaUPHjY69w5GtrRh6Ef3gawGg_.webp",
         "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-11b495gQaUPHjY69w5GtrRh6Ef3gawGg_.webp",
-        "alt": "Отделка санузла №24 — фото 8"
+        "alt": "Отделка санузла — фото 8"
       }
     ]
   },
