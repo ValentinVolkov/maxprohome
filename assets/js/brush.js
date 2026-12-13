@@ -46,7 +46,7 @@
   let ratio = 1;
 
   function enabled() {
-    return document.body.classList.contains('fx-on');
+    return document.body.classList.contains('brush-on');
   }
 
   function shouldIgnore(target) {

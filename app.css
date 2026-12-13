@@ -86,13 +86,13 @@ body .wrap .calendar button.booked::after{content:'';position:absolute;bottom:3p
  .planner .month-nav strong{font-size:16px}
 }
 @media (pointer:fine){
- body.fx-on,body.fx-on :where(main,section,div,article,aside,p,h1,h2,h3,span,img,canvas,figure,footer,ul,li,table,td,th),body.fx-on #photoViewport,body.fx-on #photoViewport *{cursor:var(--mr-brush,crosshair)!important}
- body.fx-on :is(a,button,summary,select,[role=button]),body.fx-on :is(a,button,summary,select,[role=button]) *{cursor:pointer!important}
- body.fx-on :is(input,textarea,[contenteditable]){cursor:text!important}
- body.fx-on #fxToggle,body.fx-on #fxToggle *,body.fx-on.is-painting,body.fx-on.is-painting *{cursor:var(--mr-brush,crosshair)!important}
+ body.brush-on,body.brush-on :where(main,section,div,article,aside,p,h1,h2,h3,span,img,canvas,figure,footer,ul,li,table,td,th),body.brush-on #photoViewport,body.brush-on #photoViewport *{cursor:var(--mr-brush,crosshair)!important}
+ body.brush-on :is(a,button,summary,select,[role=button]),body.brush-on :is(a,button,summary,select,[role=button]) *{cursor:pointer!important}
+ body.brush-on :is(input,textarea,[contenteditable]){cursor:text!important}
+ body.brush-on #fxToggle,body.brush-on #fxToggle *,body.brush-on.is-painting,body.brush-on.is-painting *{cursor:var(--mr-brush,crosshair)!important}
 }
-body.fx-on :is(main,footer) :where(p,h1,h2,h3,h4,figure,img,div,section,article,aside,li):not(:has(input,textarea,button,a)),body.fx-on #photoViewport{touch-action:pinch-zoom}
-body.fx-on :is(a,button,select,input,textarea,summary){touch-action:manipulation}
+body.brush-on :is(main,footer) :where(p,h1,h2,h3,h4,figure,img,div,section,article,aside,li):not(:has(input,textarea,button,a)),body.brush-on #photoViewport{touch-action:pinch-zoom}
+body.brush-on :is(a,button,select,input,textarea,summary){touch-action:manipulation}
 @media print{.planner{break-inside:avoid}}
 
 .brush-tip{position:fixed;top:0;left:0;z-index:2147483647;width:42px;height:42px;pointer-events:none;filter:drop-shadow(0 1px 3px #001122aa);will-change:transform}
@@ -139,3 +139,22 @@ body .wrap .btn{gap:10px;font-weight:650}
 body .wrap .admin-link{margin-left:auto}
 @media(max-width:800px){.client-data{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.client-data{grid-template-columns:1fr}.client-card-title{font-size:17px}}
+
+body{cursor:crosshair}
+body>#fxToggle{position:fixed;z-index:42;right:max(12px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0;padding:5px;border:1px solid #477b99;background:#0a1828ed;color:#b1eafa;border-radius:14px;box-shadow:0 6px 24px #02081270}
+body>#fxToggle[aria-pressed=true]{border-color:#85faff;box-shadow:0 0 18px #65eaff77}
+body .wrap .management .calendar{max-width:560px}
+body .management .calendar button.noted:before{content:'';position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#ffcc7c}
+body .wrap .calendar button[aria-pressed=true]{outline:2px solid #8cecff;outline-offset:-2px}
+.management .day-panel{padding:18px;border:1px solid #325066;background:#0c1622;max-width:560px}
+.management .day-panel textarea{min-height:100px;resize:vertical;margin:8px 0}
+.management .day-panel p{margin:8px 0}
+.management .row,.management section{margin-top:14px}
+.management .client-card{margin-top:14px}
+.management .client-field a{color:#acf0ff}
+.wrap .editor{padding-bottom:80px}
+.wrap .editor details{padding:12px;border:1px solid #345266}
+.wrap .editor label{color:#c4e6f4}
+#root .editor input[type=checkbox]{width:20px!important;min-height:20px;vertical-align:middle}
+body .wrap .editor .savebar{position:sticky;bottom:0;background:#101722;padding:12px 0 15px;z-index:2;padding-right:64px}
+body .wrap .editor .savebar p{margin:6px 0}
