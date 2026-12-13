@@ -7,15 +7,26 @@ export default {async fetch(r,env){
  if(p==='/me'){
   if(r.headers.get('origin')!==origin||Number(r.headers.get('content-length')||999)>80)return send({},403);
  }else{
-  const sum=await crypto.subtle.digest('SHA-256',new TextEncoder().encode((r.headers.get('x-relay')||'')+'\n'));
-  if([...new Uint8Array(sum)].map(x=>x.toString(16).padStart(2,'0')).join('')!=='029afab372354134d3cd7fb593463bf6df977d5c78e3d17960b6094a2ff5bd43')return send({},403);
+  if(Number(r.headers.get('content-length')||999999)>300000)return send({},413);
+  const ts=r.headers.get('x-time'),nonce=r.headers.get('x-nonce'),sig=r.headers.get('x-signature');
+  if(!/^\d{10}$/.test(ts)||Math.abs(Date.now()/1000-Number(ts))>90||!/^[a-f0-9]{32}$/.test(nonce)||!/^[a-f0-9]{128}$/.test(sig))return send({},403);
+  const bytes=h=>Uint8Array.from(h.match(/../g),v=>parseInt(v,16));
+  const key=await crypto.subtle.importKey('raw',bytes('040200468943d871aa4445b3e06863473f98821eba4735512e99a7554bb24d362f17909da7027d85013623be1d643ae7a7fddda49620d61b58b183eccc29f30e68'),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  const data=new TextEncoder().encode([p,ts,nonce,await r.clone().text()].join('\n'));
+  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,bytes(sig),data))return send({},403);
  }
  return env.LINK.get(env.LINK.idFromName('orders')).fetch(r);
 }};
 export class Link {
- constructor(){this.waiting=new Map();this.limits=new Map()}
+ constructor(){this.nonces=new Map();this.waiting=new Map();this.limits=new Map()}
  async fetch(r){
   const path=new URL(r.url).pathname;
+  if(path!=='/me'){
+   const nonce=r.headers.get('x-nonce');
+   for(const [k,v] of this.nonces)if(v<Date.now())this.nonces.delete(k);
+   if(this.nonces.has(nonce))return send({},403);
+   this.nonces.set(nonce,Date.now()+185000);
+  }
   if(path==='/reply'){
    const {id,data}=await r.json();this.waiting.get(id)?.finish(send(data||{},data?200:401));return send({});
   }
