@@ -1,5 +1,5 @@
-const name='maxremont-site-v5',base=new URL(self.registration.scope);
-const files=['./','./cabinet/','./app.css?v=9','./pwa.js','./manifest.webmanifest?v=5','./assets/favicon.svg?v=5','./cabinet/icon192.png?v=5','./cabinet/icon512.png?v=5','./cabinet/icon180.png?v=5','./assets/logo.svg?v=5','./assets/css/style.css?v=16','./assets/js/app.js?v=14','./assets/js/data.js','./assets/js/drive-projects.js','./assets/js/site-content.js','./assets/js/lead-config.js','./assets/js/effects.js?v=9','./assets/js/brush.js?v=5','./assets/js/gallery.js?v=7','./assets/images/full/project-01-01.webp'];
+const name='maxremont-site-v6',base=new URL(self.registration.scope);
+const files=['./','./cabinet/','./app.css?v=10','./pwa.js','./manifest.webmanifest?v=5','./assets/favicon.svg?v=5','./cabinet/icon192.png?v=5','./cabinet/icon512.png?v=5','./cabinet/icon180.png?v=5','./assets/logo.svg?v=5','./assets/css/style.css?v=17','./assets/js/app.js?v=15','./assets/js/data.js','./assets/js/drive-projects.js','./assets/js/site-content.js','./assets/js/lead-config.js','./assets/js/effects.js?v=9','./assets/js/brush.js?v=5','./assets/js/gallery.js?v=7','./assets/images/full/project-01-01.webp'];
 self.oninstall=e=>e.waitUntil((async()=>{const cache=await caches.open(name);await Promise.allSettled(files.map(f=>cache.add(f)));await self.skipWaiting()})());
 self.onactivate=e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k==='maxremont-cabinet-v1'||k.startsWith('maxremont-site-')&&k!==name)await caches.delete(k);await self.clients.claim()})());
 self.onfetch=e=>{

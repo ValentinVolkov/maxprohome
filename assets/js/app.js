@@ -60,7 +60,8 @@ if(Array.isArray(siteContent.services)&&siteContent.services.length){
       const icon=document.createElement('div');icon.className='service-icon';icon.textContent=icons[i%icons.length];
       const title=document.createElement('h3');title.textContent=service.title||'Услуга';
       const description=document.createElement('p');description.textContent=service.description||'';
-      const link=document.createElement('a');link.href='#contact';link.textContent='Уточнить детали ↗';
+      const link=document.createElement('a');link.href='#contact';link.textContent='Уточнить детали';
+      const arrow=document.createElement('i');arrow.className='mr-arrow';arrow.setAttribute('aria-hidden','true');link.append(arrow);
       card.append(num,icon,title,description,link);grid.appendChild(card);
     });
   }
