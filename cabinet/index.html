@@ -65,7 +65,8 @@ function controls(data){
      for(const c of r.clients){
        const entry=add(zone,'details','')
        add(entry,'summary',(c.profile.name||c.account)+' · заявок '+c.jobs)
-       add(entry,'p',[c.account,c.profile.phone,c.profile.email,c.profile.address].filter(Boolean).join(' · '),'info')
+     add(entry,'div','Контакты и заявка','client-section-label')
+     add(entry,'p',[c.account,c.profile.phone,c.profile.email,c.profile.address].filter(Boolean).join(' · '),'info')
      }
      if(page)add(zone,'button','← Назад').onclick=()=>clients(page-1)
      if(r.more)add(zone,'button','Далее →').onclick=()=>clients(page+1)
@@ -340,12 +341,12 @@ function files(card,j,admin){
 function dashboard(data){
  mode('mine');root.onclick=null;
  root.innerHTML='<div class="row between"><h1>Личный кабинет</h1><button id="refresh">Обновить ↻</button></div><div class="cols"><section id="jobs"></section><div class="side"><aside id="planner" class="planner" aria-label="Календарь записи"></aside><aside><small>Настройки аккаунта</small><h2>Мой профиль</h2><form id="profile"><label>Имя и фамилия<input name="name" autocomplete="name" maxlength="100" required></label><label>Телефон<input type="tel" name="phone" autocomplete="tel" maxlength="32" required></label><label>Электронная почта<input type="email" name="email" autocomplete="email" maxlength="160"></label><label>Адрес объекта<input name="address" maxlength="250"></label><label>Пожелания и детали<textarea name="notes" rows="4" maxlength="1500"></textarea></label><p class="muted">Мастер увидит эти данные в Вашей заявке.</p><button class="primary wide">Сохранить профиль</button><output role="status"></output></form><button id="exit" class="wide">Выйти</button></aside></div></div>';
- daysOff=new Set(data.closed||[]);availabilityReady=true;availabilityError=false;initPlanner(data.jobs);if(data.editor)controls(data)
+ daysOff=new Set(data.closed||[]);availabilityReady=true;availabilityError=false;initPlanner(data.jobs);if(data.editor){$('#new')?.remove();document.querySelector('.tabs .link')?.classList.add('admin-link');const planner=$('#planner');planner.innerHTML='<small>Рабочий календарь</small><h2>Календарь мастера</h2><p class="explain">Запись клиентов управляется через раздел «Календарь» в панели администратора. Сам администратор не может создать клиентскую запись.</p>';controls(data)}
  const form=$('#profile');for(const [k,v] of Object.entries(data.profile||{}))form.elements.namedItem(k).value=v;
  form.onsubmit=async e=>{e.preventDefault();const out=form.querySelector('output');out.textContent='Сохраняем…';try{await request('save',Object.fromEntries(new FormData(form)));out.textContent='Профиль сохранён'}catch(e){out.textContent=e.message}};
  $('#refresh').onclick=mine;$('#exit').onclick=()=>{request('logout').catch(()=>{});remember('');try{sessionStorage.removeItem('mr-launch')}catch{}mine()};
  const list=$('#jobs');
- if(!data.jobs.some(j=>j.stage<2)){list.innerHTML='<article><small>Мои заявки</small><h2>Запланируйте ремонт</h2><p>После записи здесь появятся очередь, файлы и счёт на предоплату.</p><button class="primary wide" id="go">Выбрать дату →</button></article>';$('#go').onclick=start}
+ if(!data.editor&&!data.jobs.some(j=>j.stage<2)){list.innerHTML='<article><small>Мои заявки</small><h2>Запланируйте ремонт</h2><p>После записи здесь появятся очередь, файлы и счёт на предоплату.</p><button class="primary wide" id="go">Выбрать дату →</button></article>';$('#go').onclick=start}
  for(const j of data.jobs){
  const card=add(list,'article','');add(card,'small','Заявка № '+j.id+' · '+pretty(j.created));add(card,'h2',j.status,'info');
  if(j.position)add(card,'div','№ '+j.position+' в очереди','big');
@@ -359,8 +360,13 @@ function dashboard(data){
  if(j.stage===0){const cancel=add(card,'button','Отменить заявку','link cancel');cancel.onclick=()=>confirm('Отменить заявку № '+j.id+'?')&&act(cancel,'cancel',{job:j.id})}
  }
  for(const msg of data.inbox||[])add($('#jobs'),'article',msg)
- if(data.orders){add(list,'h2','Кабинет мастера').id='master';if(!data.orders.length)add(list,'p','Активных заявок пока нет.');for(const j of data.orders){
- const card=add(list,'article','');add(card,'small','Заявка № '+j.id);add(card,'p',Object.values(j.profile).filter(Boolean).join('\n'),'info');files(card,j,true);
+ if(data.orders){add(list,'h2','Кабинет мастера').id='master';add(list,'p','Расширенная карточка содержит контакты, адрес, дату заявки, выбранные работы и прикреплённые документы.','muted');if(!data.orders.length)add(list,'p','Активных заявок пока нет.');for(const j of data.orders){
+ const card=add(list,'article','client-card');
+ add(card,'div','Заявка № '+j.id+' · '+(j.day?pretty(j.day):'дата не выбрана'),'client-card-title');
+ const details=add(card,'div','','client-data');
+ const profile=j.profile||{};
+ [['Клиент',profile.name||'Не указано'],['Телефон',profile.phone||'Не указано'],['Почта',profile.email||'Не указано'],['Адрес объекта',profile.address||'Не указан'],['Пожелания',profile.notes||'Не указаны'],['Создана заявка',j.created?pretty(j.created):'Дата не указана'],['Дата визита',j.day?pretty(j.day):'Не назначена'],['Время',j.slot||'Не указано'],['Статус',j.approved?'Дата подтверждена':(j.stage?'В работе':'В очереди')]].forEach(([label,value])=>{const cell=add(details,'div','client-field');add(cell,'small',label);add(cell,'strong',value)})
+ add(card,'p',j.details||'Описание заявки отсутствует','info');files(card,j,true);
  card.dataset.visit=j.day||''
  add(card,'p',j.details,'info')
  add(card,'div',(j.stage?'В работе':'В очереди')+(j.approved?' · Визит подтверждён':''),'status')

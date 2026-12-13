@@ -312,3 +312,13 @@ body.is-painting,body.is-painting *{
   .gallery-dialog.expanded[open] #clearPhotoPainting,
   .gallery-dialog:fullscreen #clearPhotoPainting{bottom:max(15px,env(safe-area-inset-bottom))}
 }
+
+/* Gallery actions stay above the image, including in browser fullscreen. */
+.gallery-tools #galleryFull{display:inline-flex;align-items:center;gap:8px;margin-left:10px;color:#a6eaff;font:700 12px/1.2 monospace;white-space:nowrap}
+.gallery-tools #galleryScreen{margin-left:auto}
+.gallery-dialog.expanded .gallery-tools,.gallery-dialog:fullscreen .gallery-tools{display:flex!important;position:relative;z-index:30}
+.gallery-dialog.expanded .gallery-thumbs,.gallery-dialog:fullscreen .gallery-thumbs,.gallery-dialog.expanded .dialog-bottom,.gallery-dialog:fullscreen .dialog-bottom{display:none!important}
+.gallery-dialog.expanded .dialog-image-wrap,.gallery-dialog:fullscreen .dialog-image-wrap{margin:0;flex:1;height:auto;min-height:0;border:0}
+.gallery-dialog.expanded .dialog-head,.gallery-dialog:fullscreen .dialog-head{display:none!important}
+.gallery-dialog.expanded #photoViewport,.gallery-dialog:fullscreen #photoViewport{inset:0}
+@media(max-width:620px){.gallery-tools #galleryFull{font-size:10px;margin-left:3px}.gallery-tools #galleryFull .mr-arrow{display:none}.gallery-tools #galleryScreen{margin-left:auto}}
