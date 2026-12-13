@@ -141,8 +141,8 @@ body .wrap .admin-link{margin-left:auto}
 @media(max-width:480px){.client-data{grid-template-columns:1fr}.client-card-title{font-size:17px}}
 
 body{cursor:crosshair}
-body>#fxToggle{position:fixed;z-index:42;right:max(12px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0;padding:5px;border:1px solid #477b99;background:#0a1828ed;color:#b1eafa;border-radius:14px;box-shadow:0 6px 24px #02081270}
-body>#fxToggle[aria-pressed=true]{border-color:#85faff;box-shadow:0 0 18px #65eaff77}
+.mr-footer-row>#fxToggle{position:static;flex:none;display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0;padding:5px;border:1px solid #477b99;background:#0a1828ed;color:#b1eafa;border-radius:14px;box-shadow:0 6px 24px #02081270}
+.mr-footer-row>#fxToggle[aria-pressed=true]{border-color:#85faff;box-shadow:0 0 18px #65eaff77}
 body .wrap .management .calendar{max-width:560px}
 body .management .calendar button.noted:before{content:'';position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#ffcc7c}
 body .wrap .calendar button[aria-pressed=true]{outline:2px solid #8cecff;outline-offset:-2px}
@@ -158,3 +158,7 @@ body .wrap .calendar button[aria-pressed=true]{outline:2px solid #8cecff;outline
 #root .editor input[type=checkbox]{width:20px!important;min-height:20px;vertical-align:middle}
 body .wrap .editor .savebar{position:sticky;bottom:0;background:#101722;padding:12px 0 15px;z-index:2;padding-right:64px}
 body .wrap .editor .savebar p{margin:6px 0}
+
+.footer .mr-footer-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(10px,2vw,24px);align-items:center;padding-block:16px max(16px,env(safe-area-inset-bottom));font-size:14px;color:#a6bfd1}
+.footer .mr-footer-row>a{white-space:nowrap;color:#c3eafa}
+@media(max-width:480px){.footer .mr-footer-row{grid-template-columns:1fr auto;gap:8px 12px}.mr-footer-row>#fxToggle{grid-column:2;grid-row:1/3;align-self:center}}
