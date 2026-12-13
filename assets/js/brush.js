@@ -10,12 +10,6 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const toggle=document.querySelector('.paint-toggle');
-  toggle?.addEventListener('click',()=>{
-    const on=document.body.classList.toggle('paint-on');
-    toggle.setAttribute('aria-pressed',String(on));
-    toggle.title=on?'Выключить кисть':'Рисовать кистью';
-  });
   const strokes = [];
   const MAX_STROKES = 120;
   const MAX_POINTS = 24000;
@@ -28,7 +22,7 @@
   let ratio = 1;
 
   function enabled() {
-    return document.body.classList.contains('paint-on');
+    return document.body.classList.contains('fx-on');
   }
 
   function shouldIgnore(target) {
@@ -96,7 +90,7 @@
     pointsTotal = 0;
     current = null;
     pointerId = null;
-    document.body.classList.remove('is-painting');
+    if(document.body.classList.contains('is-painting')) document.body.classList.remove('is-painting');
     updateButton();
     scheduleDraw();
   }
@@ -145,7 +139,7 @@
     if (e && pointerId !== e.pointerId) return;
     pointerId = null;
     current = null;
-    document.body.classList.remove('is-painting');
+    if(document.body.classList.contains('is-painting')) document.body.classList.remove('is-painting');
   }
 
   document.addEventListener('pointerup', finish);
@@ -242,7 +236,7 @@
         photoStrokes = [];
         activePhotoStroke = null;
         activePhotoPointer = null;
-        document.body.classList.remove('is-painting');
+        if(document.body.classList.contains('is-painting')) document.body.classList.remove('is-painting');
         photoButton();
         schedulePhoto();
       }
@@ -281,7 +275,7 @@
         if (e && activePhotoPointer !== e.pointerId) return;
         activePhotoPointer = null;
         activePhotoStroke = null;
-        document.body.classList.remove('is-painting');
+        if(document.body.classList.contains('is-painting')) document.body.classList.remove('is-painting');
       }
       document.addEventListener('pointerup', finishPhoto);
       document.addEventListener('pointercancel', finishPhoto);
