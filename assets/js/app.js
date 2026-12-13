@@ -1,4 +1,4 @@
-(() => {
+(async () => {
 'use strict';
 const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
@@ -9,6 +9,13 @@ menu.addEventListener('click',()=>{let on=nav.classList.toggle('open');menu.setA
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 
 // Render owner-editable content safely without HTML injection.
+try{
+ const response=await fetch('https://maxremont-cabinet.studia182.workers.dev/content',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(2400)});
+ if(response.ok){
+  const {content}=await response.json();
+  if(content?.texts && Array.isArray(content.services) && Array.isArray(content.prices))window.MAX_SITE_CONTENT=content;
+ }
+}catch{}
 const siteContent=window.MAX_SITE_CONTENT || {};
 const trimSpaces=s=>String(s||'').replace(/\s+/g,' ').trim();
 const textSelectors={
@@ -311,3 +318,4 @@ if(!endpointOk||!sitekey){
 
 
 document.addEventListener('click', e => {const a=e.target.closest('a[href="#top"]');if(!a)return;e.preventDefault();document.getElementById('nav')?.classList.remove('open');const m=document.getElementById('menuToggle');m?.setAttribute('aria-expanded','false');m?.setAttribute('aria-label','Открыть меню');window.scrollTo({top:0,left:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
+
