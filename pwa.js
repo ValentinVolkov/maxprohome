@@ -1,16 +1,33 @@
 (()=>{
+ const style=document.createElement('style');style.textContent='[data-open-app][hidden]{display:none!important}';document.head.append(style);
  const root=new URL('./',document.currentScript.src);
  const mode=matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui), (display-mode: window-controls-overlay)');
  let installed=false,offer=null;
+ const standalone=()=>matchMedia('(display-mode: standalone),(display-mode: window-controls-overlay),(display-mode: minimal-ui)').matches||navigator.standalone===true;
+ function mark(){installed=true;try{localStorage.setItem('mr-installed','1')}catch{}}
+ try{installed=localStorage.getItem('mr-installed')==='1'}catch{}
+ if(standalone())mark();
+ if(standalone()&&new URLSearchParams(location.search).has('open')){
+ const target=new URLSearchParams(location.search).get('open');
+ location.replace(new URL(target==='web+maxremont:account'?'cabinet/':'./',root));return}
+ addEventListener('storage',e=>{if(e.key==='mr-installed'){installed=e.newValue==='1';sync()}});
+ navigator.getInstalledRelatedApps?.().then(list=>{if(list.some(a=>a.platform==='webapp'&&a.url===new URL('manifest.webmanifest',root).href)){mark();sync()}}).catch(()=>{});
  const inApp=()=>installed||mode.matches||navigator.standalone===true||document.referrer.startsWith('android-app://');
  function sync(){
-  const hide=inApp();
+  const mini=document.documentElement.classList.contains('tg-mini')||!!window.Telegram?.WebApp?.initData;
+  const hide=inApp()||mini;
+  document.querySelectorAll('[data-mr-install]').forEach(el=>{
+    if(!el.nextElementSibling?.hasAttribute('data-open-app')){
+      const a=document.createElement('a');a.dataset.openApp='';a.textContent='Открыть в приложении';a.href='web+maxremont:'+(location.pathname.includes('/cabinet/')?'account':'home');el.after(a)
+    }
+    el.nextElementSibling.hidden=!installed||mini||mode.matches||standalone();
+  });
   document.documentElement.classList.toggle('mr-installed',hide);
   document.querySelectorAll('[data-mr-install]').forEach(el=>{el.hidden=hide});
   if(hide)document.getElementById('mr-guide')?.close();
  }
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;sync()});
- addEventListener('appinstalled',()=>{installed=true;offer=null;sync()});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;if(!standalone()){installed=false;try{localStorage.removeItem('mr-installed')}catch{}}sync()});
+ addEventListener('appinstalled',()=>{mark();offer=null;sync()});
  mode.addEventListener?.('change',sync);
  addEventListener('pageshow',sync);
  addEventListener('DOMContentLoaded',()=>{
@@ -19,7 +36,7 @@
    if(inApp())return;
    if(offer){
     const current=offer;offer=null;
-    try{await current.prompt();if((await current.userChoice).outcome==='accepted'){installed=true;sync()}return}catch{}
+    try{await current.prompt();if((await current.userChoice).outcome==='accepted'){mark();sync()}return}catch{}
    }
    let dialog=document.getElementById('mr-guide');
    if(!dialog){
