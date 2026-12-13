@@ -1,0 +1,19 @@
+[data-mr-install][hidden],.mr-installed [data-mr-install],.mr-installed .mr-strip{display:none!important}
+@media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui),(display-mode:window-controls-overlay),print{[data-mr-install],.mr-strip{display:none!important}}
+[data-mr-install]{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 14px;border:1px solid #80e7ff77;border-radius:10px;background:#11243a;color:#a1efff;cursor:pointer;font:700 14px/1.35 system-ui,sans-serif;white-space:nowrap}
+[data-mr-install]:hover,[data-mr-install]:focus-visible{background:#83edff;color:#071322}
+.mr-strip{background:linear-gradient(100deg,#13263b,#171e36);border-top:1px solid #afdbff22}
+.mr-strip .container{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0}
+.mr-strip a{color:#d7efff;font:600 14px/1.25 system-ui,sans-serif}
+.mr-strip a:hover{color:#80e7ff}
+.mr-strip span{font-size:13px;color:#b8cce1;margin-right:auto}
+.mr-strip button{min-height:36px;padding:7px 13px}
+html:has(.mr-strip):not(.mr-installed){scroll-padding-top:146px}
+#mr-guide{width:min(440px,92vw);max-height:88dvh;overflow:auto;background:#111b2e;color:#eef6ff;border:1px solid #476787;border-radius:20px;box-shadow:0 20px 70px #0009;padding:24px;text-align:left;font:16px/1.5 system-ui,sans-serif;margin:auto}
+#mr-guide::backdrop{background:#020713c4;backdrop-filter:blur(4px)}
+#mr-guide h2{color:#fff;font-size:26px;margin:6px 0}
+#mr-guide p{font-size:15px;color:#bdcce1;margin:10px 0 16px}
+#mr-guide details{border-top:1px solid #31435c;padding:12px 0;margin:0}
+#mr-guide summary{color:#8ee9ff;font-weight:650;cursor:pointer}
+#mr-guide button{display:block;width:100%;border:0;border-radius:10px;padding:13px;background:#80e7ff;color:#081828;cursor:pointer;font:700 16px system-ui}
+@media(max-width:850px){.mr-strip span{display:none}.mr-strip button{font-size:13px}.mr-strip a{font-size:13px}html:has(.mr-strip):not(.mr-installed){scroll-padding-top:130px}}

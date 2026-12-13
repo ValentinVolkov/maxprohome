@@ -1,0 +1,26 @@
+const name='maxremont-site-v2',base=new URL(self.registration.scope);
+const files=['./','./cabinet/','./app.css','./pwa.js','./manifest.webmanifest','./cabinet/icon192.png','./cabinet/icon512.png','./cabinet/icon180.png','./assets/logo.svg','./assets/css/style.css?v=15','./assets/js/app.js?v=14','./assets/js/data.js','./assets/js/drive-projects.js','./assets/js/site-content.js','./assets/js/lead-config.js','./assets/js/effects.js?v=7','./assets/js/brush.js?v=2','./assets/js/gallery.js?v=7','./assets/images/full/project-01-01.webp'];
+self.oninstall=e=>e.waitUntil((async()=>{const cache=await caches.open(name);await Promise.allSettled(files.map(f=>cache.add(f)));await self.skipWaiting()})());
+self.onactivate=e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k==='maxremont-cabinet-v1'||k.startsWith('maxremont-site-')&&k!==name)await caches.delete(k);await self.clients.claim()})());
+self.onfetch=e=>{
+ const req=e.request,u=new URL(req.url);
+ if(req.method!=='GET'||u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||req.headers.has('authorization'))return;
+ const path=u.pathname.slice(base.pathname.length);
+ if(!['','index.html','cabinet/','cabinet/index.html','pwa.js','app.css','manifest.webmanifest'].includes(path)&&!path.startsWith('assets/')&&!/^cabinet\/icon\d+.png$/.test(path))return;
+ if(u.search&&!/^\?v=\d+$/.test(u.search))return;
+ const key=u.href.replace(/\/index\.html$/,'/'),photo=path.startsWith('assets/images/');
+ e.respondWith((async()=>{
+  const cache=await caches.open(name),saved=await cache.match(key);
+  if(photo&&saved)return saved;
+  try{
+   const res=await fetch(req);
+   if(res.ok&&!res.redirected&&res.status===200&&!/private|no-store/.test(res.headers.get('cache-control')||'')){
+    try{
+     if(photo){const list=(await cache.keys()).filter(k=>k.url.includes('/assets/images/'));if(list.length>=48)await cache.delete(list[0])}
+     await cache.put(key,res.clone())
+    }catch{}
+   }
+   return res
+  }catch{return saved||new Response('Нет сети. Откройте страницу после подключения.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})}
+ })())
+};

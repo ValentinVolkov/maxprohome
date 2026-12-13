@@ -59,12 +59,12 @@
     @media(max-width:620px){.layout{padding:12px}.hero{padding:26px 0 16px}.panel{padding:12px}.fields{grid-template-columns:1fr}}
   </style>
   
-</head>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./cabinet/icon180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="МаксРемонт"><link rel="stylesheet" href="./app.css"><script src="./pwa.js" defer></script></head>
 <body>
   <div class="layout">
     <header>
       <div class="logo">МАКС<b>РЕМОНТ</b> <span class="muted small">/ ADMIN</span></div>
-      <div class="top-actions"><span class="muted small" id="identity">Не авторизованы</span><button type="button" id="signout" hidden>Выйти</button><a class="button" href="./">← На сайт</a></div>
+      <div class="top-actions"><button type="button" data-mr-install hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Установить</button><span class="muted small" id="identity">Не авторизованы</span><button type="button" id="signout" hidden>Выйти</button><a class="button" href="./">← На сайт</a></div>
     </header>
     <div class="hero"><span class="tag">GITHUB CMS / DIRECT CONTENT EDITOR</span><h1>Управление<br><span style="color:var(--cyan)">сайтом.</span></h1><p>Прайс, услуги и тексты сохраняются напрямую в GitHub. После публикации изменений сайт обновляется автоматически — без Google Sheets, Cloudflare и отдельного сервера.</p></div>
     <div id="message" class="message" role="status" aria-live="polite" hidden></div>
