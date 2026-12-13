@@ -67,6 +67,18 @@ window.MAX_DRIVE_PROJECTS = [
     "description": "Фотографии выполненных работ.",
     "images": [
       {
+        "thumb": "assets/images/drive/thumbs/1-ivy3-dlVB9M6Q5nqwWXXSkftbOkrCg_-1lwRN8m9KtLjhA95zWz1_jnEBTEPEga-8.webp",
+        "full": "assets/images/drive/full/1-ivy3-dlVB9M6Q5nqwWXXSkftbOkrCg_-1lwRN8m9KtLjhA95zWz1_jnEBTEPEga-8.webp",
+        "alt": "Ремонт квартиры — фото 1"
+      }
+    ]
+  },
+  {
+    "title": "Ремонт квартиры — объект 03",
+    "category": "Квартиры",
+    "description": "Фотографии выполненных работ.",
+    "images": [
+      {
         "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1rwadwO8p36rMnbnSHHdFdhhxqCRlApWE.webp",
         "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1rwadwO8p36rMnbnSHHdFdhhxqCRlApWE.webp",
         "alt": "Ремонт квартиры — фото 1"
@@ -569,7 +581,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Плиточные работы — объект 03",
+    "title": "Плиточные работы — объект 04",
     "category": "Плитка",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -591,7 +603,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт дома — объект 04",
+    "title": "Ремонт дома — объект 05",
     "category": "Дома",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -873,7 +885,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Инженерные работы — объект 05",
+    "title": "Инженерные работы — объект 06",
     "category": "Инженерия",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -935,7 +947,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 06",
+    "title": "Ремонт квартиры — объект 07",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -947,7 +959,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 07",
+    "title": "Ремонт квартиры — объект 08",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -994,7 +1006,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 08",
+    "title": "Ремонт квартиры — объект 09",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -1276,7 +1288,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 09",
+    "title": "Ремонт квартиры — объект 10",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -1563,7 +1575,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 10",
+    "title": "Ремонт квартиры — объект 11",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -1610,7 +1622,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 11",
+    "title": "Ремонт квартиры — объект 12",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -1672,7 +1684,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 12",
+    "title": "Ремонт квартиры — объект 13",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -1694,7 +1706,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 13",
+    "title": "Ремонт квартиры — объект 14",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -1716,7 +1728,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 14",
+    "title": "Ремонт квартиры — объект 15",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -1733,7 +1745,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 15",
+    "title": "Ремонт квартиры — объект 16",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -1755,7 +1767,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 16",
+    "title": "Ремонт квартиры — объект 17",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -1812,7 +1824,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 17",
+    "title": "Ремонт квартиры — объект 18",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -1844,7 +1856,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт дома — объект 18",
+    "title": "Ремонт дома — объект 19",
     "category": "Дома",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -1941,7 +1953,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт дома — объект 19",
+    "title": "Ремонт дома — объект 20",
     "category": "Дома",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -1998,7 +2010,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 20",
+    "title": "Ремонт квартиры — объект 21",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -2010,7 +2022,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 21",
+    "title": "Ремонт квартиры — объект 22",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -2042,7 +2054,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 22",
+    "title": "Ремонт квартиры — объект 23",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -2064,7 +2076,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Отделка санузла — объект 23",
+    "title": "Отделка санузла — объект 24",
     "category": "Санузлы",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -2111,7 +2123,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт квартиры — объект 24",
+    "title": "Ремонт квартиры — объект 25",
     "category": "Квартиры",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -2123,7 +2135,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт дома — объект 25",
+    "title": "Ремонт дома — объект 26",
     "category": "Дома",
     "description": "Фотографии выполненных работ.",
     "images": [
@@ -2390,7 +2402,7 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Инженерные работы — объект 26",
+    "title": "Инженерные работы — объект 27",
     "category": "Инженерия",
     "description": "Фотографии выполненных работ.",
     "images": [
