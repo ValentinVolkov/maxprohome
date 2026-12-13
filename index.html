@@ -16,7 +16,7 @@
   <script defer src="assets/js/site-content.js"></script>
   <script defer src="assets/js/lead-config.js"></script>
   <script defer src="assets/js/app.js?v=14"></script>
-</head>
+<style>@media(min-width: 760px){.nav:not(.open) .mobile-account{display:none}}</style></head>
 <body id="top"><canvas id="fx" aria-hidden="true"></canvas><canvas id="paintLayer" aria-hidden="true"></canvas><button id="clearPainting" type="button" title="Удалить светящиеся линии" aria-label="Очистить рисунок" hidden>↶ Очистить рисунок</button>
   <a class="skip-link" href="#content">Перейти к содержимому</a>
   <header class="header">
@@ -27,9 +27,9 @@
       </a>
       <button id="fxToggle" type="button" aria-pressed="true"><span class="fx-indicator" aria-hidden="true"></span><span id="fxLabel">Эффекты: вкл.</span></button>
       <nav class="nav" id="nav" aria-label="Основное меню">
-        <a href="#services">Услуги</a><a href="#portfolio">Работы</a><a href="#pricing">Прайс</a><a href="#steps">Как работаем</a><a href="#contact">Контакты</a>
+        <a class="mobile-account" href="cabinet/">Личный кабинет ↗</a><a href="#services">Услуги</a><a href="#portfolio">Работы</a><a href="#pricing">Прайс</a><a href="#steps">Как работаем</a><a href="#contact">Контакты</a>
       </nav>
-      <a class="header-cta" href="#contact">Обсудить ремонт <span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="cabinet/">Личный кабинет <span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -39,7 +39,7 @@
         <div class="eyebrow"><span class="eyebrow-dash"></span> РЕМОНТ И ОТДЕЛКА ПОМЕЩЕНИЙ</div>
         <h1>Ремонт, <em>который видно</em> по деталям.</h1>
         <p>От электрики и черновой подготовки до финального штриха. Показываем реальные объекты, подробно рассказываем об услугах и помогаем разобраться в стоимости работ.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#portfolio">Посмотреть работы <span>↗</span></a><a class="btn btn-ghost" href="#pricing">Узнать цены <span>→</span></a></div>
+        <div class="hero-actions"><a class="btn btn-primary" href="#portfolio">Посмотреть работы <span>↗</span></a><a class="btn btn-ghost" href="#pricing">Узнать цены <span>→</span></a><a class="btn btn-ghost" href="cabinet/">Кабинет и запись ↗</a></div>
         <div class="hero-meta"><div><strong>14</strong><span>подборок реальных объектов</span></div><i></i><div><strong>29</strong><span>фотографий в портфолио</span></div></div>
       </div>
       <div class="hero-art" aria-label="Фотографии выполненных ремонтов">
@@ -82,10 +82,10 @@
     </section>
 
     <section class="cta-section" id="contact"><div class="container contact-grid"><div class="contact-copy"><span class="kicker">05 / СВЯЗЬ</span><h2>Есть задача?<br><em>Разберём её вместе.</em></h2>
-<p>Запись в очередь и личный кабинет в Telegram готовятся к запуску. Пока бот не подтвердил запись номером заявки, место в очереди не занято.</p>
-<div class="hero-actions" style="flex-wrap:wrap" role="group" aria-label="МаксРемонт в Telegram">
-  <a class="btn btn-primary" href="https://t.me/maxproremont_bot?start=queue" target="_blank" rel="noopener noreferrer">Записаться в очередь ↗</a>
-  <a class="btn btn-ghost" href="https://t.me/maxproremont_bot?start=cabinet" target="_blank" rel="noopener noreferrer">Личный кабинет ↗</a>
+<p>Выберите работы и дату в календаре. Подтвердите заявку в Telegram и следите за очередью в личном кабинете.</p>
+<div class="hero-actions" style="flex-wrap:wrap" role="group" aria-label="Запись на ремонт"><a class="btn btn-primary" href="cabinet/#new">Выбрать дату</a>
+  <a class="btn btn-primary" href="https://t.me/maxproremont_bot?start=queue" target="_blank" rel="noopener noreferrer">Запись в Telegram ↗</a>
+  <a class="btn btn-ghost" href="cabinet/">Личный кабинет ↗</a>
 </div>
 <p>Почтовая форма с вложениями пока недоступна.</p></div>
 <form class="contact-form" id="contactForm" method="POST" autocomplete="on">

@@ -1,0 +1,80 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><link rel="icon" href="icon192.png">
+<title>МаксРемонт · Личный кабинет</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10131b;color:#f5f8ff;font:16px/1.5 system-ui,sans-serif;--a:#87e8ff;--l:#30384a;--m:#acbbd1;color-scheme:dark}a{color:inherit;text-decoration:none}button,input,.btn{border-radius:13px;border:1px solid var(--l);padding:12px 17px;font:inherit;background:#1a2130;color:inherit;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}button:hover,.btn:hover,button:focus-visible,input:focus{border-color:var(--a)}[hidden]{display:none!important}.primary,.selected{background:var(--a);font-weight:700;color:#101722;border-color:transparent}.wrap{max-width:1060px;margin:auto;padding:0 24px}header,.row,.logo,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--l)}.logo{font-weight:900;letter-spacing:-.7px;gap:0}.logo img{width:44px;margin-right:6px;border-radius:12px}.logo span,small,.link{color:var(--a)}small{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}nav{gap:4px;padding-top:24px}nav button,.link{background:none;border-color:transparent;font-weight:600}nav button{color:var(--m)}nav .on{background:#263443;color:var(--a)}main{padding:30px 0 80px}h1,h2,p{margin:0 0 16px}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.6px;line-height:1.13}h2{font-size:23px;line-height:1.2;letter-spacing:-.6px}p,summary{color:var(--m)}article,aside,dialog{padding:clamp(18px,3vw,34px);background:#181e2a;border:1px solid var(--l);border-radius:22px;min-width:0}article{margin-bottom:16px}aside{background:linear-gradient(145deg,#243452,#181f2d 80%);align-self:start}aside h2{margin-top:16px}.cols{display:grid;grid-template-columns:1.65fr 1fr;gap:20px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choices button{min-height:72px;text-align:left;justify-content:space-between;font-weight:600;gap:6px}.choices button:after{content:'›';font-size:24px}.wide{width:100%;margin-top:10px}.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--l)}.line span{color:var(--m)}.line b{text-align:right}input{width:100%;text-align:left;background:#10131b;cursor:text}details{margin-top:22px}summary{cursor:pointer}form{margin-top:14px}.progress{display:flex;gap:5px;margin:12px 0 26px}.progress i{height:4px;background:var(--l);flex:1;border-radius:6px}.progress .done{background:var(--a)}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:15px 0}.calendar button{padding:0;min-height:40px;border-radius:10px}.calendar span{color:var(--m);font-size:13px;padding:7px 0}button:disabled{opacity:.33;cursor:default;border-color:transparent}.between{justify-content:space-between}.status{background:#223d44;color:#97f2dc;padding:6px 12px;border-radius:12px;font-weight:650;font-size:14px}.info{white-space:pre-line;overflow-wrap:anywhere;margin-top:12px}.warn{color:#ffd39e}dialog{max-width:440px;width:92%;color:white}dialog::backdrop{background:#080b12cd}.big{font-size:44px;font-weight:750;color:var(--a)}#install{padding:8px 13px;font-size:14px}.cancel{color:#ffb5ad}.muted{color:var(--m);font-size:14px}a:focus-visible,button:focus-visible{outline:2px solid #fff}
+@media(max-width:720px){.wrap{padding:0 15px}.cols{grid-template-columns:1fr;gap:0}header{padding:12px 0;gap:4px}.logo{font-size:14px}.logo img{width:34px}.choices button{font-size:15px;padding:10px;overflow-wrap:anywhere}.choices{gap:7px}nav{padding-top:16px}nav button{font-size:14px;padding:8px 12px}main{padding-top:24px}.calendar button{min-height:38px}#install{min-height:40px}aside{margin-bottom:16px}.line{font-size:14px}}
+</style></head>
+<body><div class="wrap"><header><a class="logo" href="../"><img src="icon192.png" alt="">МАКС<span>РЕМОНТ</span></a><button id="install">↓ Установить</button></header>
+<nav><button id="mine">Мои заявки</button><button id="new">＋ Записаться</button><a class="link" href="../#pricing">Прайс ↗</a></nav>
+<main id="root" aria-live="polite"></main></div>
+<dialog id="how"><h2>Установка приложения</h2><p>На iPhone или iPad откройте страницу в Safari, нажмите «Поделиться» и «На экран Домой».</p><p>В Chrome или Edge откройте меню браузера и выберите установку приложения или добавление на главный экран. Если Вы в Telegram, сначала откройте ссылку во внешнем браузере.</p><form method="dialog"><button class="wide">Понятно</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s),root=$('#root'),tg='https://t.me/maxproremont_bot?start=',api='https://maxremont-cabinet.studia182.workers.dev/me';
+const groups=[['Ремонт под ключ','Отделка','Плитка и санузел','Электрика','Сантехника','Металлоконструкции','Другое'],['Квартира','Дом','Офис','Другое помещение'],['До 20 м²','20–40 м²','40–60 м²','60–100 м²','Более 100 м²','Нужен замер'],['Центр','В черте города','За городом','Уточню с мастером'],['09–12','12–15','15–18','18–21','Любое время']];
+const titles=['Какие работы нужны?','Выберите объект','Какая площадь?','Где находится объект?','Удобное время по Москве','Желаемая дата','Проверьте заявку'],labels=['Работы','Объект','Площадь','Район','Время','Дата'];
+let picks=[],day='',month=0,seq=0,promptEvent;
+let key=sessionStorage.getItem('mr-session')||'';
+function remember(k){key=k;if(k)sessionStorage.setItem('mr-session',k);else sessionStorage.removeItem('mr-session')}
+function mode(n){seq++;for(let b of ['mine','new'])$('#'+b).classList.toggle('on',b===n);root.replaceChildren();window.scrollTo(0,0)}
+const iso=d=>d.toISOString().slice(0,10),pretty=d=>d.split('-').reverse().join('.');
+function calendar(){
+ let now=new Date(Date.now()+10800000),min=new Date(iso(now)+'T00:00:00Z');min.setUTCDate(min.getUTCDate()+1);
+ let max=new Date(+min+179*86400000),first=new Date(Date.UTC(min.getUTCFullYear(),min.getUTCMonth()+month,1)),next=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,1));
+ let html='<div class="row between"><button aria-label="Предыдущий месяц" id="prev" '+(!month?'disabled':'')+'>‹</button><b>'+first.toLocaleDateString('ru',{month:'long',year:'numeric',timeZone:'UTC'})+'</b><button aria-label="Следующий месяц" id="next" '+(next>max?'disabled':'')+'>›</button></div><div class="calendar">'+ 'Пн Вт Ср Чт Пт Сб Вс'.split(' ').map(s=>'<span>'+s+'</span>').join('')+'<i></i>'.repeat((first.getUTCDay()+6)%7);
+ for(let d=first;d<next;d=new Date(+d+86400000))html+='<button data-day="'+iso(d)+'" '+(d<min||d>max?'disabled':'')+'>'+d.getUTCDate()+'</button>';
+ return html+'</div><p class="muted">Мастер подтвердит дату отдельно.</p>'
+}
+function book(){
+ mode('new');let n=picks.length+(day?1:0);
+ let body=n<5?'<div class="choices">'+groups[n].map((s,i)=>'<button data-pick="'+i+'">'+s+'</button>').join('')+'</div>':n===5?calendar():'<p>Откройте Telegram и нажмите «Запустить». Проверьте параметры и подтвердите запись у бота. Когда появится номер заявки, Вы в очереди.</p><a class="btn primary wide" href="'+tg+'book_'+picks.join('')+'_'+day+'">Продолжить в Telegram ↗</a>';
+ let info=labels.map((s,i)=>'<div class="line"><span>'+s+'</span><b>'+(i===5?(day?pretty(day):'—'):groups[i][picks[i]]||'—')+'</b></div>').join('');
+ root.innerHTML='<h1>Запись на ремонт</h1><div class="cols"><article><small>Шаг '+Math.min(6,n+1)+' из 6</small><div class="progress">'+Array.from({length:6},(_,i)=>'<i class="'+(i<=n?'done':'')+'"></i>').join('')+'</div><h2>'+titles[n]+'</h2>'+body+'<button class="link" id="back">← Назад</button></article><aside><small>Ваша заявка</small>'+info+'</aside></div>';
+ root.onclick=e=>{let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pick)picks.push(+b.dataset.pick);else if(b.dataset.day)day=b.dataset.day;else if(b.id==='prev')month--;else if(b.id==='next')month++;else if(b.id==='back'){if(day)day='';else if(picks.length)picks.pop();else return mine()}else return;book()}
+}
+function start(){picks=[];day='';month=0;book()}
+function login(msg=''){
+ root.innerHTML='<h1>Личный кабинет</h1><div class="cols"><article><h2>Мои заявки</h2><p>Следите за очередью, проверяйте дату визита и историю работ.</p><p class="warn" id="notice"></p><a class="btn primary wide" href="'+tg+'web" target="_blank" rel="noopener">Войти через Telegram ↗</a><p class="muted info">В боте нажмите «Запустить», затем «Открыть кабинет». Для входа здесь вставьте код из сообщения бота.</p><form id="auth"><label>Код из Telegram<input autocomplete="off" type="password" maxlength="40" required placeholder="Вставьте код"></label><button class="wide">Войти по коду</button></form></article><aside><small>Новый заказ</small><h2>Запланируйте ремонт</h2><p>Выберите работы, площадь и удобную дату в календаре. Вход для выбора не нужен.</p><button id="go" class="wide">Выбрать дату →</button></aside></div>';
+ $('#notice').textContent=msg;$('#go').onclick=start;
+ $('#auth').onsubmit=e=>{e.preventDefault();let k=$('input').value.trim();if(!/^[a-f0-9]{32}$/.test(k))return $('#notice').textContent='Нужен код из 32 символов из раздела «Приложение».';remember(k);mine()}
+}
+async function mine(){
+ mode('mine');root.onclick=null;let id=seq;
+ if(!key)return login();
+ root.innerHTML='<h1>Мои заявки</h1><p>Обновляем данные…</p>';
+ try{
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key));
+ const r=await fetch(api,{method:'POST',body:Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join(''),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(14000)});
+ if(seq!==id)return;
+ if(r.status===401){remember('');return login('Код недействителен или истёк. Получите новый в боте.')}
+ if(!r.ok)throw Error();
+ const data=await r.json();if(seq!==id)return;
+ root.innerHTML='<div class="row between"><h1>Мои заявки</h1><button id="refresh">Обновить ↻</button></div><div class="cols"><section id="jobs"></section><aside><small>Мой кабинет</small><h2>МаксРемонт</h2><p>Вход через Telegram. Для завершения всех сеансов отправьте боту /logout.</p><a class="btn wide" href="'+tg+'cabinet">Открыть бота ↗</a><button id="exit" class="wide">Выйти на устройстве</button></aside></div>';
+ $('#refresh').onclick=mine;$('#exit').onclick=()=>{remember('');mine()};
+ let list=$('#jobs');
+ if(!data.jobs.some(j=>j.stage<2)){
+ list.innerHTML='<article><h2>Нет активных заявок</h2><button class="primary wide" id="go">Записаться на ремонт</button></article>';$('#go').onclick=start}
+ for(let j of data.jobs){
+ let card=document.createElement('article');list.append(card);
+ let put=(tag,value,cls='')=>{let el=document.createElement(tag);el.className=cls;el.textContent=value;card.append(el);return el};
+ put('small','№ '+j.id+' · '+pretty(j.created));put('h2',j.status,'info');
+ if(j.position)put('div','№ '+j.position+' в очереди','big');
+ put('p',j.details,'info');if(j.day&&j.stage<2)put('div',j.approved?'Дата подтверждена':'Ожидает подтверждения даты','status');
+ if(j.stage===0)put('a','Отменить через Telegram','btn wide cancel').href=tg+'cancel_'+Number(j.id);
+ }
+ }catch(e){if(id===seq){root.innerHTML='<h2>Не удалось загрузить заявки</h2><p>Проверьте подключение или откройте кабинет в Telegram.</p><button id="retry">Повторить</button> <a class="link" href="'+tg+'cabinet">Telegram ↗</a>';$('#retry').onclick=mine}}
+}
+function route(){
+ let value=location.hash.slice(1);
+ if(value.startsWith('key=')){history.replaceState(null,'',location.pathname);if(/^key=[a-f0-9]{32}$/.test(value))remember(value.slice(4))}
+ if(value==='new')start();else mine()
+}
+$('#new').onclick=start;$('#mine').onclick=mine;window.onhashchange=route;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e});
+$('#install').onclick=async()=>{if(promptEvent){let e=promptEvent;promptEvent=null;await e.prompt()}else $('#how').showModal()};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#install').hidden=true;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+route()
+</script></body></html>
