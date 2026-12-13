@@ -69,25 +69,28 @@ if(Array.isArray(siteContent.services)&&siteContent.services.length){
 
 // Portfolios assembled from photographs supplied in the connected Google Drive.
 const projects=(Array.isArray(window.MAX_DRIVE_PROJECTS)&&window.MAX_DRIVE_PROJECTS.length ? window.MAX_DRIVE_PROJECTS : window.MAX_PROJECTS)||[];
-const categories=['Все','Квартиры','Санузлы','Дома','Инженерия','Плитка','Металл'];
-let currentFilter='Все',activeProject=0,activePhoto=0;
+const categories=[null,...new Set(projects.map(p=>p.title))];
+let currentFilter=null,activeProject=0,activePhoto=0;
 const grid=$('#projectsGrid');
 function drawFilters(){
  const holder=$('#projectFilters');holder.replaceChildren();
- for(const c of categories){const b=document.createElement('button');b.type='button';b.textContent=c;b.className=(c===currentFilter?'active':'');b.setAttribute('aria-pressed',String(c===currentFilter));b.addEventListener('click',()=>{currentFilter=c;drawFilters();drawProjects()});holder.appendChild(b)}
+ for(const c of categories){const b=document.createElement('button');b.type='button';b.textContent=c??(categories.includes('Все')?'Все проекты':'Все');b.className=(c===currentFilter?'active':'');b.setAttribute('aria-pressed',String(c===currentFilter));b.addEventListener('click',()=>{currentFilter=c;drawFilters();drawProjects()});holder.appendChild(b)}
 }
 function drawProjects(){
- grid.replaceChildren();let filtered=projects.map((p,i)=>({...p,idx:i})).filter(p=>currentFilter==='Все'||p.category===currentFilter);
+ grid.replaceChildren();let filtered=projects.map((p,i)=>({...p,idx:i})).filter(p=>currentFilter===null||p.title===currentFilter);
  for(const p of filtered){
   const card=document.createElement('button');card.type='button';card.className='project-card';card.setAttribute('aria-label','Открыть фотографии: '+p.title);
-  card.innerHTML='<div class="project-photo"><span class="frame-id">MR / '+String(p.idx+1).padStart(2,'0')+'</span><img loading="lazy" decoding="async" src="'+p.images[0].thumb+'" alt="'+p.images[0].alt+'"><span class="photocount">'+p.images.length+' фото</span></div><div class="project-description"><small>'+p.category+'</small><h3>'+p.title+'</h3><p>'+p.description+'</p></div>';
+  card.innerHTML='<div class="project-photo"><img loading="lazy" decoding="async" alt=""><span class="photocount"></span></div><div class="project-description"><h3></h3></div>';
+  card.querySelector('img').src=p.images[0].thumb;
+  card.querySelector('.photocount').textContent=p.images.length+' фото';
+  card.querySelector('h3').textContent=p.title;
   card.addEventListener('click',()=>openProject(p.idx));grid.appendChild(card);
  }
- $('#projectsCount').textContent='Показано '+filtered.length+' из '+projects.length+' подборок';
+ $('#projectsCount').textContent='Показано '+filtered.length+' из '+projects.length+' проектов';
 }
 const dialog=$('#galleryDialog');
 function openProject(i){activeProject=i;activePhoto=0;updateGallery();dialog.showModal()}
-function updateGallery(){const p=projects[activeProject],im=p.images[activePhoto];$('#galleryCategory').textContent=p.category;$('#galleryTitle').textContent=p.title;$('#galleryPhoto').src=im.full;$('#galleryPhoto').alt=im.alt;$('#galleryCount').textContent=(activePhoto+1)+' / '+p.images.length;$('#galleryDescription').textContent=p.description;$('#galleryFull').href=im.full;const thumbs=$('#galleryThumbs');thumbs.replaceChildren();p.images.forEach((photo,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Фото '+(i+1));b.setAttribute('aria-pressed',String(i===activePhoto));const img=document.createElement('img');img.src=photo.thumb;img.alt='';b.append(img);b.onclick=()=>{activePhoto=i;updateGallery()};thumbs.append(b)});$('#prevPhoto').disabled=p.images.length<2;$('#nextPhoto').disabled=p.images.length<2}
+function updateGallery(){const p=projects[activeProject],im=p.images[activePhoto];$('#galleryTitle').textContent=p.title;$('#galleryPhoto').src=im.full;$('#galleryPhoto').alt=im.alt;$('#galleryCount').textContent=(activePhoto+1)+' / '+p.images.length;$('#galleryFull').href=im.full;const thumbs=$('#galleryThumbs');thumbs.replaceChildren();p.images.forEach((photo,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Фото '+(i+1));b.setAttribute('aria-pressed',String(i===activePhoto));const img=document.createElement('img');img.src=photo.thumb;img.alt='';b.append(img);b.onclick=()=>{activePhoto=i;updateGallery()};thumbs.append(b)});$('#prevPhoto').disabled=p.images.length<2;$('#nextPhoto').disabled=p.images.length<2}
 function movePhoto(d){const n=projects[activeProject].images.length;activePhoto=(activePhoto+d+n)%n;updateGallery()}
 $('#closeGallery').addEventListener('click',()=>dialog.close());$('#prevPhoto').addEventListener('click',()=>movePhoto(-1));$('#nextPhoto').addEventListener('click',()=>movePhoto(1));dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});document.addEventListener('keydown',e=>{if(!dialog.open)return;if(e.key==='ArrowRight')movePhoto(1);if(e.key==='ArrowLeft')movePhoto(-1)});
 drawFilters();drawProjects();

@@ -75,19 +75,11 @@ def collect(s, folder_id, visited=None, depth=0):
             images.append(item)
     return images
 
-def category(root_name, title):
-    a = (root_name + " " + title).casefold()
-    if "металл" in a or "ворот" in a:
-        return "Металл"
-    if "электрик" in a or "инженер" in a or "коммуникац" in a:
-        return "Инженерия"
-    if "сануз" in a or "ванн" in a:
-        return "Санузлы"
-    if "гараж" in a or "плитк" in a:
-        return "Плитка"
-    if "коттедж" in a or "дом " in a or "баня" in a:
-        return "Дома"
-    return "Квартиры"
+ALIASES = {'1b7ebdbe1a89a29bf49334389f3618d6cf97c01658182af738d09da8989b5898': 'Ремонт дома №05', '4c117da0a4a5042760a3577b38cee3d29685a4d57acd005cd0c40b8ed4752fe9': 'Ремонт квартиры №08', 'ac1b28c02e3d50e919cb6f2199d2d0462e69e2a624cb3c705611eb0269a14a2c': 'Ремонт квартиры №09', '7f857ab0fafbbe196c1f04a72c5e26a2a752d0a14562159d8adebc6492a50678': 'Ремонт квартиры №10', '4a831975120d30fc110132908bc498cee210b1a23de361794a436499ba16d30d': 'Ремонт квартиры №11', '4640e1da60b7d4e979abf4d180053ee475b5cda5480677867e7be7572b4ca953': 'Ремонт квартиры №12', 'c509a7f37d579857f8abb9c245ac6feafedef9dfb2b6b6e94461ef474e610305': 'Ремонт квартиры №13', 'f481b6d32ee9a0543cba7b71c28788a84172acaeb73f5c638b1c17cd846ac8d6': 'Ремонт квартиры №14', '4773f22342b029c46f2c3d64551c634104e8fd8dad85e86924d710f991a4bbc0': 'Ремонт квартиры №15', 'd11f724705de9ebc8a9e10d26e2e07d77ed6ec735241700158d38d7e74a3198b': 'Ремонт квартиры №16', '4b20d9dc23d21275f10012fa4f42c4a8f7b67b30686524d096a30cae80252af6': 'Ремонт квартиры №17', '1639313b5216cff2ef5fd67f9a46fe3fe3c2acfb9b1e6304690d34baba6cde57': 'Ремонт квартиры №18', '01df39f3a2edf52da3c385eb746deedec5dacceb2ace7dfa4d29b20ba943a1c5': 'Ремонт дома №19', '04e168dd878bc50b31608d56b3163a64f29ca8f1b6be56f080ab239ef73072a1': 'Ремонт дома №20', 'ec07b4fc9034bd73114b208deeecaccf404f797bdd1e7bb3ee511678ac93d978': 'Ремонт квартиры №21', '721b16a92d3170a5cc584411afd5d6a61c23440f0d2c3df7f94f0f63f7f9a37c': 'Отделка санузла №24'}
+
+def project_title(name):
+    name = " ".join(name.split())
+    return ALIASES.get(hashlib.sha256(name.casefold().encode()).hexdigest(), name)
 
 def safe_part(name):
     x = re.sub(r"[^a-zA-Z0-9_-]+", "-", name).strip("-")
@@ -153,40 +145,27 @@ def main():
 
     old = load_cache()
     new_cache = {}
-    projects = []
+    by_name = {}
     desired = set()
     for root in roots:
         if root["mimeType"] != "application/vnd.google-apps.folder":
             continue
-        if root["name"].casefold() == "ремонты":
-            groups = [(p["name"], p["id"], root["name"]) for p in get_items(s, root["id"])
+        if root["name"].strip().casefold() == "ремонты":
+            groups = [(p["name"], p["id"]) for p in get_items(s, root["id"])
                       if p["mimeType"] == "application/vnd.google-apps.folder"]
         else:
-            groups = [(root["name"], root["id"], root["name"])]
-        for title, fid, root_name in groups:
+            groups = [(root["name"], root["id"])]
+        for title, fid in groups:
             files = collect(s, fid)
             if not files:
                 continue
             if len(files) > MAX_PER_PROJECT:
-                print("Photo limit applied:", title, MAX_PER_PROJECT, "of", len(files))
+                print("Photo limit applied:", fid, MAX_PER_PROJECT, "of", len(files))
                 files = files[:MAX_PER_PROJECT]
-            safe_category = category(root_name, title)
-            safe_label = {
-                "Квартиры": "Ремонт квартиры",
-                "Санузлы": "Отделка санузла",
-                "Дома": "Ремонт дома",
-                "Инженерия": "Инженерные работы",
-                "Плитка": "Плиточные работы",
-                "Металл": "Металлоконструкции",
-            }.get(safe_category, "Ремонтные работы")
-            # Folder names may contain clients' names or precise addresses;
-            # never include them in the public photo gallery manifest.
-            project = {
-                "title": safe_label + " — объект " + str(len(projects) + 1).zfill(2),
-                "category": safe_category,
-                "description": "Фотографии выполненных работ.",
-                "images": []
-            }
+            label = project_title(title)
+            if not label:
+                continue
+            project = by_name.setdefault(label.casefold(), {"title": label, "images": []})
             for item in files:
                 if int(item.get("size", "0")) > MAX_FILE_BYTES:
                     continue
@@ -196,7 +175,7 @@ def main():
                 ready = all((ROOT / p).is_file() for p in paths.values())
                 if not ready or old.get(cache_key) != stamp:
                     if DRY_RUN:
-                        print("Would render:", title, item["name"])
+                        print("Would render:", fid, item["id"])
                         continue
                     if not render_image(s, item, paths, watermark):
                         continue
@@ -204,10 +183,9 @@ def main():
                 desired.update(paths.values())
                 project["images"].append({
                     **paths,
-                    "alt": safe_label + " — фото " + str(len(project["images"]) + 1)
+                    "alt": project["title"] + " — фото " + str(len(project["images"]) + 1)
                 })
-            if project["images"]:
-                projects.append(project)
+    projects = [p for p in by_name.values() if p["images"]]
     if not projects and not DRY_RUN:
         raise RuntimeError("No supported images accessible. Existing site was left untouched.")
     if DRY_RUN:
@@ -227,3 +205,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
