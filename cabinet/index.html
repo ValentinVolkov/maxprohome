@@ -2,7 +2,7 @@
 <meta name="theme-color" content="#10131b"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
 <link rel="icon" href="icon192.png?v=5">
 <title>МаксРемонт · Личный кабинет</title>
-<link rel="stylesheet" href="../assets/css/style.css?v=17"><style>
+<link rel="stylesheet" href="../assets/css/style.css?v=18"><style>
 *{box-sizing:border-box}body{margin:0;background:#10131b;color:#f5f8ff;font:16px/1.5 system-ui,sans-serif;--a:#87e8ff;--l:#30384a;--m:#acbbd1;color-scheme:dark}a{color:inherit;text-decoration:none}.wrap button,.wrap input,.wrap .btn{border-radius:13px;border:1px solid var(--l);padding:12px 17px;font:inherit;background:#1a2130;color:inherit;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}button:hover,.btn:hover,button:focus-visible,input:focus{border-color:var(--a)}[hidden]{display:none!important}.primary,.selected{background:var(--a);font-weight:700;color:#101722;border-color:transparent}.wrap{max-width:1060px;margin:auto;padding:0 24px}.row,.logo,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.unused{justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--l)}.logo{font-weight:900;letter-spacing:-.7px;gap:0}.logo img{width:44px;margin-right:6px;border-radius:12px}.logo span,small,.link{color:var(--a)}small{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}.tabs{gap:4px;padding-top:24px}.tabs button,.link{background:none;border-color:transparent;font-weight:600}.tabs button{color:var(--m)}.tabs .on{background:#263443;color:var(--a)}main{padding:30px 0 80px}h1,h2,p{margin:0 0 16px}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.6px;line-height:1.13}h2{font-size:23px;line-height:1.2;letter-spacing:-.6px}p,summary{color:var(--m)}article,aside,dialog{padding:clamp(18px,3vw,34px);background:#181e2a;border:1px solid var(--l);border-radius:22px;min-width:0}article{margin-bottom:16px}aside{background:linear-gradient(145deg,#243452,#181f2d 80%);align-self:start}aside h2{margin-top:16px}.cols{display:grid;grid-template-columns:1.65fr 1fr;gap:20px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choices button{min-height:72px;text-align:left;justify-content:space-between;font-weight:600;gap:6px}.choices button:after{content:'›';font-size:24px}.wide{width:100%;margin-top:10px}.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--l)}.line span{color:var(--m)}.line b{text-align:right}input{width:100%;text-align:left;background:#10131b;cursor:text}details{margin-top:22px}summary{cursor:pointer}form{margin-top:14px}.progress{display:flex;gap:5px;margin:12px 0 26px}.progress i{height:4px;background:var(--l);flex:1;border-radius:6px}.progress .done{background:var(--a)}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:15px 0}.calendar button{padding:0;min-height:40px;border-radius:10px}.calendar span{color:var(--m);font-size:13px;padding:7px 0}button:disabled{opacity:.33;cursor:default;border-color:transparent}.between{justify-content:space-between}.status{background:#223d44;color:#97f2dc;padding:6px 12px;border-radius:12px;font-weight:650;font-size:14px}.info{white-space:pre-line;overflow-wrap:anywhere;margin-top:12px}.warn{color:#ffd39e}dialog{max-width:440px;width:92%;color:white}dialog::backdrop{background:#080b12cd}.big{font-size:44px;font-weight:750;color:var(--a)}.cancel{color:#ffb5ad}.muted{color:var(--m);font-size:14px}a:focus-visible,button:focus-visible{outline:2px solid #fff}
 @media(max-width:720px){.wrap{padding:0 15px}.cols{grid-template-columns:1fr;gap:0}.unused{padding:12px 0;gap:4px}.logo{font-size:14px}.logo img{width:34px}.choices button{font-size:15px;padding:10px;overflow-wrap:anywhere}.choices{gap:7px}.tabs{padding-top:16px}.tabs button{font-size:14px;padding:8px 12px}main{padding-top:24px}.calendar button{min-height:38px}aside{margin-bottom:16px}.line{font-size:14px}}
 body{background:#0f1116;color:#80e7ff;font-family:Manrope,Arial,sans-serif;--a:#80e7ff;--l:#2c3240;--m:#a1a9bd}article,aside,dialog{background:#16181f;border-radius:0}button,input,.btn{border-radius:0}h1,h2{font-weight:800}.unused{background:rgba(9,13,28,.93)}.logo img{border-radius:0}.wrap{max-width:1240px}aside{background:#191d25}nav .on{background:#80e7ff;color:#151923}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"><link rel="manifest" href="../manifest.webmanifest?v=5"><link rel="apple-touch-icon" href="../cabinet/icon180.png?v=5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="МаксРемонт"><link rel="stylesheet" href="../app.css?v=11"><script src="../pwa.js" defer></script><script>
@@ -52,7 +52,7 @@ function controls(data){
  add(panel,'small','Рабочие разделы')
 
  const orders=data.orders, toolbar=add(panel,'div','','row')
- const buttons=[['Заявки · '+orders.length,()=>{revision++;zone.replaceChildren();$('#master').scrollIntoView({block:'start'})}],['Отменённые · '+(data.cancelled||[]).length,archive],['Календарь',()=>schedule()],['Клиенты',()=>clients(0)],['Редактор сайта',editSite]]
+ const buttons=[['Заявки · '+orders.length,()=>{revision++;zone.replaceChildren();$('#master').scrollIntoView({block:'start'})}],['Отменённые · '+(data.cancelled||[]).length,archive],['Календарь',()=>schedule()],['Клиенты',()=>clients(0)],['Галерея',editGallery],['Редактор сайта',editSite]]
  for(const [label,fn] of buttons)add(toolbar,'button',label).onclick=fn
  const zone=add(panel,'section','')
  let revision=0
@@ -291,6 +291,74 @@ function emailLogin(){
    renderPlanner($('#planner'),[],false,true)
  })
 }
+async function editGallery(){
+ mode('mine')
+ const id=seq,w=add(root,'section','','editor')
+ add(w,'h1','Галерея')
+ add(w,'button','← В кабинет').onclick=mine
+ const msg=add(w,'p','Загружаем проекты…')
+ msg.setAttribute('role','status')
+ let r
+ try{r=await request('cms')
+ if(!window.MAX_DRIVE_PROJECTS)await new Promise((ok,fail)=>{const s=document.createElement('script');s.src='../assets/js/drive-projects.js?v=3';s.onload=ok;s.onerror=()=>fail(Error('Не удалось загрузить список проектов'));document.head.append(s)})}
+ catch(e){msg.textContent=e.message;return}
+ if(seq!==id)return
+ if(!r.galleryEnabled){msg.textContent='Сервер галереи ещё не обновлён';return}
+ const edits=r.content.gallery=Object.assign(Object.create(null),r.content.gallery),base=new Map(window.MAX_DRIVE_PROJECTS.map(p=>[p.title,p.images]))
+ const panel=add(w,'fieldset',''),sel=add(panel,'select','')
+ sel.setAttribute('aria-label','Проект')
+ for(const name of new Set([...base.keys(),...Object.keys(edits)]))sel.add(new Option(edits[name]?.title||name,name))
+ const create=add(panel,'button','＋ Новый проект'),title=add(panel,'input','')
+ title.maxLength=160;title.setAttribute('aria-label','Название и тег')
+ const label=add(panel,'label','Добавить фото'),input=add(label,'input','')
+ input.type='file';input.multiple=true;input.accept='image/jpeg,image/png,image/webp'
+ add(panel,'p','Снимки с Диска можно убрать из галереи и вернуть. Исходные файлы останутся на Диске. Новые фото сохраняются на сайте.')
+ const save=add(panel,'button','Опубликовать галерею','primary wide'),grid=add(panel,'div','')
+ grid.style='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:12px;margin-top:16px'
+ const usage=()=>new Blob([JSON.stringify(edits)]).size
+ function status(t){msg.textContent=t+' · '+Math.round(usage()/1000)+' из 2500 КБ';save.textContent=t==='Опубликовано'?'Опубликовано ✓':'Опубликовать галерею'}
+ let key,g
+ function change(){edits[key]=g;status('Изменения не опубликованы')}
+ function show(){
+ key=sel.value;g=Object.hasOwn(edits,key)?edits[key]:{title:key,photos:[],hidden:[]}
+ title.value=g.title;grid.replaceChildren()
+ function tile(src,text,act){
+ const box=add(grid,'div',''),im=add(box,'img','')
+ im.src=src;im.loading='lazy';im.alt=g.title;im.style='width:100%;height:112px;object-fit:cover;border-radius:8px'
+ add(box,'button',text).onclick=()=>{act();change();show()}
+ }
+ g.photos.forEach((src,i)=>tile(src,'Удалить',()=>{if(confirm('Удалить фото из галереи после публикации?'))g.photos.splice(i,1)}))
+ for(const im of base.get(key)||[]){
+ const hidden=g.hidden.includes(im.full)
+ tile('../'+im.thumb,hidden?'Вернуть':'Убрать с сайта',()=>{if(hidden)g.hidden=g.hidden.filter(x=>x!==im.full);else g.hidden.push(im.full)})
+ }
+ }
+ sel.onchange=show
+ create.onclick=()=>{let n=prompt('Название проекта')?.trim();if(!n||n.length>160)return
+ if([...sel.options].some(o=>o.value===n||o.text.toLowerCase()===n.toLowerCase())||n in Object.prototype)return alert('Выберите другое имя')
+ sel.add(new Option(n,n));sel.value=n;show();change()}
+ title.oninput=()=>{g.title=title.value.trim();sel.selectedOptions[0].text=g.title||key;change()}
+ input.onchange=async()=>{
+ panel.disabled=true
+ try{for(const file of input.files){
+ if(file.size>25000000)throw Error('Максимальный размер файла 25 МБ')
+ const im=await createImageBitmap(file),canvas=document.createElement('canvas'),k=Math.min(1,1600/Math.max(im.width,im.height))
+ canvas.width=Math.round(im.width*k);canvas.height=Math.round(im.height*k)
+ canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);im.close()
+ const jpg=canvas.toDataURL('image/jpeg',.79)
+ if(usage()+jpg.length>2500000)throw Error('Недостаточно места. Для больших подборок используйте Google Drive.')
+ g.photos.push(jpg);change()
+ }}catch(e){alert(e.message)}finally{panel.disabled=false;input.value='';show()}
+ }
+ save.onclick=async()=>{
+ if(Object.values(edits).some(x=>!x.title))return alert('Заполните названия проектов')
+ if(!confirm('Опубликовать изменения галереи на сайте?'))return
+ panel.disabled=true
+ try{const res=await request('publish',{sha:r.sha,content:r.content});r.sha=res.sha;status('Опубликовано')}
+ catch(e){alert(e.message)}finally{panel.disabled=false}
+ }
+ status('Название проекта станет тегом');show()
+}
 async function editSite(){
  mode('mine')
  const id=seq,wrap=add(root,'section','','editor')
@@ -471,4 +539,4 @@ function route(){
 }
 $('#new').onclick=start;$('#mine').onclick=mine;window.onhashchange=route;
 route()
-</script><script>const menu=document.querySelector('#menuToggle'),links=document.querySelector('#nav');function expand(open){links.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}menu.onclick=()=>expand(!links.classList.contains('open'));links.onclick=()=>expand(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')expand(false)})</script><script defer src="../assets/js/effects.js?v=10"></script><script defer src="../assets/js/brush.js?v=6"></script></body></html>
+</script><script>const menu=document.querySelector('#menuToggle'),links=document.querySelector('#nav');function expand(open){links.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}menu.onclick=()=>expand(!links.classList.contains('open'));links.onclick=()=>expand(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')expand(false)})</script><script defer src="../assets/js/effects.js?v=11"></script><script defer src="../assets/js/brush.js?v=6"></script></body></html>

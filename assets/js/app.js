@@ -10,7 +10,7 @@ $$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('op
 
 // Render owner-editable content safely without HTML injection.
 try{
- const response=await fetch('https://maxremont-cabinet.studia182.workers.dev/content',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(2400)});
+ const response=await fetch('https://maxremont-cabinet.studia182.workers.dev/content',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
  if(response.ok){
   const {content}=await response.json();
   if(content?.texts && Array.isArray(content.services) && Array.isArray(content.prices))window.MAX_SITE_CONTENT=content;
@@ -68,7 +68,18 @@ if(Array.isArray(siteContent.services)&&siteContent.services.length){
 }
 
 // Portfolios assembled from photographs supplied in the connected Google Drive.
-const projects=(Array.isArray(window.MAX_DRIVE_PROJECTS)&&window.MAX_DRIVE_PROJECTS.length ? window.MAX_DRIVE_PROJECTS : window.MAX_PROJECTS)||[];
+const originals=window.MAX_DRIVE_PROJECTS?.length?window.MAX_DRIVE_PROJECTS:window.MAX_PROJECTS||[];
+const overrides=siteContent.gallery||{},albums=new Map();
+for(const name of new Set([...originals.map(p=>p.title),...Object.keys(overrides)])){
+ const g=Object.hasOwn(overrides,name)?overrides[name]:null,title=g?.title||name;
+ const pics=(g?.photos||[]).map(full=>({full,thumb:full,alt:title}));
+ for(const p of originals)if(p.title===name)for(const im of p.images)if(!g?.hidden.includes(im.full))pics.push({...im,alt:title});
+ if(!pics.length)continue;
+ const key=title.trim().toLowerCase();
+ if(!albums.has(key))albums.set(key,{title,images:[]});
+ albums.get(key).images.push(...pics);
+}
+const projects=[...albums.values()];
 const categories=[null,...new Set(projects.map(p=>p.title))];
 let currentFilter=null,activeProject=0,activePhoto=0;
 const grid=$('#projectsGrid');
@@ -90,7 +101,7 @@ function drawProjects(){
 }
 const dialog=$('#galleryDialog');
 function openProject(i){activeProject=i;activePhoto=0;updateGallery();dialog.showModal()}
-function updateGallery(){const p=projects[activeProject],im=p.images[activePhoto];$('#galleryTitle').textContent=p.title;$('#galleryPhoto').src=im.full;$('#galleryPhoto').alt=im.alt;$('#galleryCount').textContent=(activePhoto+1)+' / '+p.images.length;$('#galleryFull').href=im.full;const thumbs=$('#galleryThumbs');thumbs.replaceChildren();p.images.forEach((photo,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Фото '+(i+1));b.setAttribute('aria-pressed',String(i===activePhoto));const img=document.createElement('img');img.src=photo.thumb;img.alt='';b.append(img);b.onclick=()=>{activePhoto=i;updateGallery()};thumbs.append(b)});$('#prevPhoto').disabled=p.images.length<2;$('#nextPhoto').disabled=p.images.length<2}
+function updateGallery(){const p=projects[activeProject],im=p.images[activePhoto];$('#galleryTitle').textContent=p.title;$('#galleryPhoto').src=im.full;$('#galleryPhoto').alt=im.alt;$('#galleryCount').textContent=(activePhoto+1)+' / '+p.images.length;$('#galleryFull').href=im.full;const thumbs=$('#galleryThumbs');thumbs.replaceChildren();p.images.forEach((photo,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Фото '+(i+1));b.setAttribute('aria-pressed',String(i===activePhoto));const img=document.createElement('img');img.loading='lazy';img.src=photo.thumb;img.alt='';b.append(img);b.onclick=()=>{activePhoto=i;updateGallery()};thumbs.append(b)});$('#prevPhoto').disabled=p.images.length<2;$('#nextPhoto').disabled=p.images.length<2}
 function movePhoto(d){const n=projects[activeProject].images.length;activePhoto=(activePhoto+d+n)%n;updateGallery()}
 $('#closeGallery').addEventListener('click',()=>dialog.close());$('#prevPhoto').addEventListener('click',()=>movePhoto(-1));$('#nextPhoto').addEventListener('click',()=>movePhoto(1));dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});document.addEventListener('keydown',e=>{if(!dialog.open)return;if(e.key==='ArrowRight')movePhoto(1);if(e.key==='ArrowLeft')movePhoto(-1)});
 drawFilters();drawProjects();

@@ -322,3 +322,13 @@ body.is-painting,body.is-painting *{
 .gallery-dialog.expanded .dialog-head,.gallery-dialog:fullscreen .dialog-head{display:none!important}
 .gallery-dialog.expanded #photoViewport,.gallery-dialog:fullscreen #photoViewport{inset:0}
 @media(max-width:620px){.gallery-tools #galleryFull{font-size:10px;margin-left:3px}.gallery-tools #galleryFull .mr-arrow{display:none}.gallery-tools #galleryScreen{margin-left:auto}}
+
+html.photo-expanded,html.photo-expanded body{overflow:hidden;overscroll-behavior:none}
+#galleryDialog.expanded[open]{inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;max-width:none!important;margin:0!important;padding:0!important;background:#000;border:0;overflow:hidden}
+#galleryDialog.expanded .dialog-image-wrap,#galleryDialog.expanded #photoViewport{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;padding:0!important}
+#galleryDialog.expanded #galleryPhoto{width:100%;height:100%;max-height:none;object-fit:contain}
+#galleryDialog.expanded .gallery-tools{display:none!important}
+#galleryDialog.expanded #galleryThumbs{display:flex!important;position:absolute;inset:auto max(56px,8vw) max(10px,env(safe-area-inset-bottom));box-sizing:border-box;width:auto;z-index:140;background:#050d19cb;border:0;border-radius:12px;padding:8px;gap:6px;overflow-x:auto;overscroll-behavior:contain;opacity:0;pointer-events:none;transition:opacity .25s;scrollbar-width:thin;touch-action:pan-x}
+#galleryDialog.expanded.show-strip #galleryThumbs,#galleryDialog.expanded #galleryThumbs:has(:focus-visible){opacity:1;pointer-events:auto}
+#galleryDialog.expanded #galleryThumbs button{flex:0 0 clamp(46px,8vh,74px);height:clamp(42px,7vh,62px)}
+#galleryDialog.expanded #clearPhotoPainting{bottom:110px}

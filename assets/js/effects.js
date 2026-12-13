@@ -18,3 +18,12 @@ reduced.addEventListener('change',startEffects)
 startEffects()
 paint(false)
 })();
+
+;(()=>{const n=document.getElementById('nav'),b=document.getElementById('menuToggle');
+let last=scrollY,y=0;
+function close(){if(n?.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Открыть меню')}}
+window.addEventListener('scroll',()=>{if(scrollY>last)close();last=scrollY},{passive:true});
+document.addEventListener('wheel',e=>{if(e.deltaY>0)close()},{passive:true});
+document.addEventListener('touchstart',e=>{y=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchmove',e=>{if(y-e.touches[0].clientY>10)close()},{passive:true});
+})();
