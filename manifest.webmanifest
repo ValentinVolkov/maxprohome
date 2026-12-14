@@ -4,7 +4,7 @@
   "short_name": "AS4",
   "description": "Работы, цены, расчёт сметы и запись на ремонт",
   "lang": "ru",
-  "start_url": "./",
+  "start_url": "./cabinet/",
   "scope": "./",
   "display": "standalone",
   "background_color": "#080c19",
@@ -24,20 +24,20 @@
   ],
   "shortcuts": [
     {
+      "name": "Личный кабинет",
+      "url": "./cabinet/"
+    },
+    {
+      "name": "Чат с мастером",
+      "url": "./cabinet/#chat"
+    },
+    {
       "name": "Наши работы",
       "url": "./#portfolio"
     },
     {
       "name": "Прайс и смета",
       "url": "./#pricing"
-    },
-    {
-      "name": "Записаться",
-      "url": "./cabinet/#new"
-    },
-    {
-      "name": "Личный кабинет",
-      "url": "./cabinet/"
     }
   ],
   "launch_handler": {
@@ -46,8 +46,8 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "https://valentinvolkov.github.io/maxprohome/manifest.webmanifest",
-      "id": "https://valentinvolkov.github.io/maxprohome/cabinet/"
+      "url": "https://as4.ru/manifest.webmanifest",
+      "id": "https://as4.ru/cabinet/"
     }
   ],
   "protocol_handlers": [
