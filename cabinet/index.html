@@ -57,7 +57,7 @@ function controls(data){
  add(panel,'small','Рабочие разделы')
 
  const orders=data.orders, toolbar=add(panel,'div','','row')
- const buttons=[['Заявки · '+orders.length,()=>{revision++;zone.replaceChildren();$('#master').scrollIntoView({block:'start'})}],['Отменённые · '+(data.cancelled||[]).length,archive],['Календарь',()=>schedule()],['Клиенты',()=>clients(0)],['Галерея',editGallery],['Редактор сайта',editSite]]
+ const buttons=[['Чат с клиентами',()=>root.querySelector('.support')?.scrollIntoView({block:'start'})],['Заявки · '+orders.length,()=>{revision++;zone.replaceChildren();$('#master').scrollIntoView({block:'start'})}],['Отменённые · '+(data.cancelled||[]).length,archive],['Календарь',()=>schedule()],['Клиенты',()=>clients(0)],['Галерея',editGallery],['Редактор сайта',editSite]]
  for(const [label,fn] of buttons)add(toolbar,'button',label).onclick=fn
  const zone=add(panel,'section','')
  let revision=0
@@ -647,7 +647,27 @@ function dashboard(data){
  }else initPlanner(data.jobs)
  if(data.avatar&&/^(https:\/\/|data:image\/jpeg;base64,)/.test(data.avatar)){const img=add(root.querySelector('.row'),'img','','portrait');img.src=data.avatar;img.referrerPolicy='no-referrer';img.alt='Фото профиля';root.querySelector('.row').prepend(img)}
  if(!manager||data.editor)chat(!!data.editor)
- if(data.editor)passwordPanel(data)
+ if(data.editor){
+   passwordPanel(data)
+   const tools=root.querySelector('.management')
+   if(tools)root.firstElementChild.after(tools)
+ }else{
+   const row=root.firstElementChild
+   if(!manager)add(row,'button','Чат с мастером').onclick=()=>root.querySelector('.support')?.scrollIntoView({block:'start'})
+   const access=add(root,manager?'article':'details','')
+   if(manager)row.after(access)
+   add(access,manager?'h2':'summary','Вход администратора')
+   add(access,'p','Чат с клиентами, галерея, календарь и редактор сайта доступны по почте администратора. При переходе Вы выйдете из текущего кабинета.')
+   add(access,'button','Выйти и войти как администратор').onclick=()=>{
+     $('#exit').click()
+     const pass=$('#passLogin')
+     if(pass){
+       pass.closest('details').open=true
+       $('#notice').textContent='Войдите по коду из письма или с паролем администратора.'
+       $('#mailBox').scrollIntoView({block:'start'})
+     }
+   }
+ }
  const form=$('#profile');for(const [k,v] of Object.entries(data.profile||{}))form.elements.namedItem(k).value=v;
  form.onsubmit=async e=>{e.preventDefault();const out=form.querySelector('output');out.textContent='Сохраняем…';try{await request('save',Object.fromEntries(new FormData(form)));out.textContent='Профиль сохранён'}catch(e){out.textContent=e.message}};
  $('#refresh').onclick=mine;$('#exit').onclick=()=>{request('logout').catch(()=>{});remember('');try{sessionStorage.removeItem('mr-launch');sessionStorage.removeItem('mr-bound')}catch{}mine()};
