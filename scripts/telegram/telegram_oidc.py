@@ -4,9 +4,39 @@ import hmac
 import os
 import re
 import jwt
+import gzip
+import io
+import json
+import urllib.request
+import zlib
+
+class TelegramKeys(jwt.PyJWKClient):
+    def fetch_data(self):
+        limit = 262144
+        req = urllib.request.Request(self.uri, headers={'Accept-Encoding':'gzip, identity'})
+        try:
+            with urllib.request.urlopen(req, timeout=5) as response:
+                raw = response.read(limit+1)
+            if len(raw) > limit:
+                raise ValueError('oversized response')
+            if raw.startswith(bytes.fromhex('1f8b')):
+                with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
+                    raw = stream.read(limit+1)
+            if len(raw) > limit:
+                raise ValueError('oversized key set')
+            data = json.loads(raw.decode('utf-8'))
+            if not isinstance(data, dict) or not isinstance(data.get('keys'),list) or not data['keys']:
+                raise ValueError('missing keys')
+            jwt.PyJWKSet.from_dict(data)
+        except (OSError, EOFError, zlib.error, ValueError, TypeError) as exc:
+            raise jwt.PyJWKClientError('Cannot load Telegram keys') from exc
+        if self.jwk_set_cache is not None:
+            self.jwk_set_cache.put(data)
+        return data
+
 
 ISSUER = 'https://oauth.telegram.org'
-KEYS = jwt.PyJWKClient(ISSUER + '/.well-known/jwks.json', timeout=5)
+KEYS = TelegramKeys(ISSUER + '/.well-known/jwks.json', timeout=5)
 
 def challenge(binding, stamp):
     token = os.environ['BOT_TOKEN']
