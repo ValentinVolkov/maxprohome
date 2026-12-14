@@ -540,7 +540,7 @@ function passwordPanel(data){
 function chat(staff){
  const pane=add(root,'article','','support')
  root.firstElementChild.after(pane)
- if(location.hash==='#chat')requestAnimationFrame(()=>{if(pane.isConnected)pane.scrollIntoView({block:'center'})})
+ if(location.hash==='#chat'||new URLSearchParams(location.search).get('chat')==='1')requestAnimationFrame(()=>{if(pane.isConnected)pane.scrollIntoView({block:'center'})})
  add(pane,'h2',staff?'Сообщения клиентов':'Чат с мастером')
  const select=add(pane,'select','');select.hidden=true;select.setAttribute('aria-label','Выберите диалог')
  let contacts=[],threads=[],current='',query,channel,recipient
