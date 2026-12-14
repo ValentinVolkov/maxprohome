@@ -2,6 +2,11 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <script>
+    if(new URLSearchParams(location.hash.slice(1)).get('tgWebAppData')){
+      location.replace('./cabinet/?mini=1'+location.hash)
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080c19">
   <meta name="description" content="МаксРемонт — ремонт и отделка квартир и домов. Реальные фотографии выполненных работ, услуги, прайс и предварительная смета.">
