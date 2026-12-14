@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
-  <title>МаксРемонт</title>
-  <g stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M5 31V18L32 3L59 18V31M5 42V47L18 54M46 54L59 47V42" stroke="#52b9d1" stroke-width="1.8"/>
-    <path d="M10 28L32 15L54 28M32 9V14" stroke="#e8fbff" stroke-width="2.8"/>
-    <path d="M14 45V31L23 36V49M41 49V36L50 31V45" stroke="#77eaff" stroke-width="3.6"/>
-    <path d="M23 36L32 42L41 36M32 42V56" stroke="#77eaff" stroke-width="3.6"/>
-    <path d="M23 28L32 23L41 28L32 33Z" stroke="#baf6ff" stroke-width="2"/>
-    <path d="M23 56L32 61L41 56" stroke="#e8fbff" stroke-width="2"/>
-  </g>
-  <g fill="#88f1ff"><path d="M3 34H7V38H3ZM57 34H61V38H57Z"/><circle cx="32" cy="3" r="2.6"/></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b6ffff"/><stop offset="1" stop-color="#00b6f7"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="15" fill="#081929" stroke="#32607b"/><path d="M8 31 32 10l24 21M14 30v22h15V36l-7 6M50 30v22H37V29l-5 4" stroke="url(#l)" stroke-width="4" stroke-linecap="square" stroke-linejoin="round"/><path d="M46 10h6v10l-6-5z" fill="#73ffdb"/><path d="m22 32 10-9 5 4" stroke="#ecffff" stroke-width="3"/></svg>

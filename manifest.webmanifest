@@ -1,7 +1,7 @@
 {
   "id": "./cabinet/",
-  "name": "otdelki.net",
-  "short_name": "otdelki.net",
+  "name": "AS4",
+  "short_name": "AS4",
   "description": "Работы, цены, расчёт сметы и запись на ремонт",
   "lang": "ru",
   "start_url": "./",

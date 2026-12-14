@@ -162,3 +162,23 @@ body .wrap .editor .savebar p{margin:6px 0}
 .footer .mr-footer-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(10px,2vw,24px);align-items:center;padding-block:16px max(16px,env(safe-area-inset-bottom));font-size:14px;color:#a6bfd1}
 .footer .mr-footer-row>a{white-space:nowrap;color:#c3eafa}
 @media(max-width:480px){.footer .mr-footer-row{grid-template-columns:1fr auto;gap:8px 12px}.mr-footer-row>#fxToggle{grid-column:2;grid-row:1/3;align-self:center}}
+
+.wrap .tabs[hidden],.support [hidden],.access [hidden]{display:none!important}
+.wrap .access{max-width:510px;margin:clamp(20px,6vh,70px) auto;padding:clamp(18px,4vw,36px);background:linear-gradient(145deg,#102337,#0a1422);border:1px solid #33596d;border-radius:20px}
+.wrap .access h1{font-size:clamp(26px,4vw,36px);margin:14px 0}
+.wrap .access h2{font-size:20px}
+.wrap .access summary,.wrap .passwordPanel{cursor:pointer;color:#a8e8ff}
+.wrap .access details{margin-top:22px;border-top:1px solid #345365;padding-top:18px}
+.wrap #viaTG{border:1px solid #55cbff;color:#b9efff;display:flex;justify-content:center;min-height:50px;align-items:center}
+.wrap .access input,.wrap .support textarea,.wrap .support select{font-size:16px;width:100%;min-width:0;max-width:100%;padding:12px;border:1px solid #365867;background:#08121f;color:#eefaff;border-radius:10px}
+.wrap .support{margin-block:16px;padding:18px;border:1px solid #31516a;border-radius:16px}
+.wrap .stream{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0;color:#d4e4ee;overflow-wrap:anywhere;white-space:pre-wrap}
+.stream>div{max-width:85%;padding:10px 14px;border-radius:14px;background:#203449;align-self:flex-start}
+.stream .own{align-self:flex-end;background:#11444f}
+.stream small{display:block;color:#a9d8e6;font-size:12px;margin-bottom:5px}
+.wrap .support form{display:flex;gap:10px;flex-wrap:wrap}
+.wrap .support textarea{flex:1 1 220px}
+.portrait{width:54px;height:54px;border-radius:50%;object-fit:cover}
+body .brush-tip{display:none!important}
+body.brush-on,body.brush-on *{--mr-brush:crosshair!important}
+body #fxToggle{touch-action:none!important;user-select:none;transition:background .2s,border-color .2s}

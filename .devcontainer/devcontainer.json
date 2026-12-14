@@ -1,0 +1,16 @@
+{
+  "name": "AS4 · MaxRemont",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [
+    8000
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "AS4 · Preview",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "node scripts/check-ui.mjs",
+  "postStartCommand": "python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/as4-preview.log 2>&1 &"
+}

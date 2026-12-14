@@ -79,7 +79,7 @@ for(const name of new Set([...originals.map(p=>p.title),...Object.keys(overrides
  if(!albums.has(key))albums.set(key,{title,images:[]});
  albums.get(key).images.push(...pics);
 }
-const projects=[...albums.values()];
+const projects=[...albums.values()];if($('#projectTotal'))$('#projectTotal').textContent=projects.length;if($('#photoTotal'))$('#photoTotal').textContent=projects.reduce((n,p)=>n+p.images.length,0);
 const categories=[null,...new Set(projects.map(p=>p.title))];
 let currentFilter=null,activeProject=0,activePhoto=0;
 const grid=$('#projectsGrid');
