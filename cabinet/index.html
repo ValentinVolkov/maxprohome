@@ -555,7 +555,7 @@ function chat(staff){
    recipient.textContent=current?'Кому — '+all.get(current):'Выберите получателя из списка'
  }
  if(staff){
-   query=add(pane,'input','');query.type='search';query.placeholder='Имя, телефон, почта или Telegram ID';query.oninput=render
+   query=add(pane,'input','');query.type='search';query.setAttribute('aria-label','Поиск клиента');query.placeholder='Имя, телефон, почта или Telegram ID';query.oninput=render
    pane.append(select);recipient=add(pane,'p','Загружаем клиентов…')
    channel=add(pane,'select','');channel.setAttribute('aria-label','Способ отправки')
    channel.add(new Option('Только в личный кабинет','lk'));channel.add(new Option('В кабинет и копию в Telegram','tg'));channel.hidden=true
@@ -594,8 +594,8 @@ function chat(staff){
    }
    const {messages}=await call({body,client:staff?Number(current):undefined,notify:!!(body&&staff&&channel.value==='tg'&&Number(current)>0)})
    if(ticket!==rev||!pane.isConnected)return
+   status.textContent=body?(staff&&channel.value==='tg'?'Сообщение в кабинете. Копия поставлена в очередь Telegram.':'Сообщение отправлено в кабинет.'):''
    if(body){input.value='';if(staff)channel.value='lk'}
-   status.textContent=''
    const last=select.value+'-'+(messages.at(-1)?.id||0)
    if(stamp===last)return
    stamp=last;stream.replaceChildren()
