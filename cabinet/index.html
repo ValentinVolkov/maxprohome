@@ -453,7 +453,7 @@ function login(msg=''){
    attempt++;choices.hidden=true;panel.hidden=false
    panel.querySelector('input').focus()
    const details=form.closest('details')
-   details.ontoggle=()=>{ $('#mailBox').hidden=details.open;details.querySelector('summary').textContent=details.open?'Войти по коду из письма':'Войти с паролем администратора';if(details.open)form.elements.email.focus() }
+   details.ontoggle=()=>{ $('#mailBox').hidden=details.open;details.querySelector('summary').textContent=details.open?'Войти по коду из письма':'Войти с паролем администратора';if(details.open){form.elements.email.value=panel.querySelector('input').value;form.elements[form.elements.email.value?'password':'email'].focus()} }
  }
  $('#other').onclick=()=>{panel.hidden=true;choices.hidden=false;$('#byMail').focus()}
  alt.onclick=()=>{if(!a.disabled){attempt++;alt.hidden=true;launch()}}
