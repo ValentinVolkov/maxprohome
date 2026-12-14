@@ -72,6 +72,7 @@ function controls(data){
      for(const c of r.clients){
        const entry=add(zone,'details','')
        add(entry,'summary',(c.profile.name||c.account)+' · заявок '+c.jobs)
+     if(c.client)add(entry,'button','Написать клиенту').onclick=()=>root.querySelector('.support')?.choose(c)
      add(entry,'div','Контакты и заявка','client-section-label')
      add(entry,'p',[c.account,c.profile.phone,c.profile.email,c.profile.address].filter(Boolean).join(' · '),'info')
      }
@@ -542,11 +543,33 @@ function chat(staff){
  if(location.hash==='#chat')requestAnimationFrame(()=>{if(pane.isConnected)pane.scrollIntoView({block:'center'})})
  add(pane,'h2',staff?'Сообщения клиентов':'Чат с мастером')
  const select=add(pane,'select','');select.hidden=true;select.setAttribute('aria-label','Выберите диалог')
+ let contacts=[],threads=[],current='',query,channel,recipient
+ function render(){
+   const all=new Map(contacts.map(c=>[String(c.client),[c.profile.name,c.account,c.profile.phone,c.profile.email].filter(Boolean).join(' · ')]))
+   const options=new Map()
+   for(const t of threads)if(all.has(String(t.client)))options.set(String(t.client),(t.waiting?'● ':'')+(all.get(String(t.client))||t.name)+' — '+t.last)
+   for(const [id,label] of all)if(!options.has(id))options.set(id,label)
+   const term=query.value.trim().toLowerCase()
+   select.replaceChildren(new Option('Выберите клиента',''),...Array.from(options).filter(([id,label])=>id===current||label.toLowerCase().includes(term)).map(([id,label])=>new Option(label,id)))
+   select.value=current;select.hidden=false
+   recipient.textContent=current?'Кому — '+all.get(current):'Выберите получателя из списка'
+ }
+ if(staff){
+   query=add(pane,'input','');query.type='search';query.placeholder='Имя, телефон, почта или Telegram ID';query.oninput=render
+   pane.append(select);recipient=add(pane,'p','Загружаем клиентов…')
+   channel=add(pane,'select','');channel.setAttribute('aria-label','Способ отправки')
+   channel.add(new Option('Только в личный кабинет','lk'));channel.add(new Option('В кабинет и копию в Telegram','tg'));channel.hidden=true
+   pane.choose=c=>{
+     if(sending||!c.client)return
+     if(!contacts.some(x=>x.client===c.client))contacts.push(c)
+     query.value='';choose(String(c.client));pane.scrollIntoView({block:'start'})
+   }
+ }
  const stream=add(pane,'div','','stream'),status=add(pane,'small',''),f=add(pane,'form','')
  stream.setAttribute('role','log')
  f.innerHTML='<textarea rows="2" required maxlength="1500" placeholder="Напишите сообщение" aria-label="Сообщение"></textarea><button>Отправить</button>'
  const input=f.querySelector('textarea'),btn=f.querySelector('button')
- let rev=0,stamp='',timer,sending=false
+ let rev=0,stamp='',timer,sending=false,loaded=false
  const call=fields=>request('read',{action:'chat',...fields})
  async function load(body){
   clearTimeout(timer)
@@ -554,22 +577,29 @@ function chat(staff){
   if(!pane.isConnected)return
   try{
    if(staff&&!body){
-    const {threads}=await call({})
+    if(!loaded){
+      const list=[]
+      for(let page=0;;page++){
+        const r=await request('clients',{page})
+        if(ticket!==rev||!pane.isConnected)return
+        list.push(...r.clients.filter(c=>c.client))
+        if(!r.more)break
+      }
+      contacts=list;loaded=true
+    }
+    const result=await call({})
     if(ticket!==rev||!pane.isConnected)return
-    const old=select.value
-    select.replaceChildren(...threads.map(t=>new Option((t.waiting?'● ':'')+t.name+' · '+t.client+' — '+t.last,t.client)))
-    select.hidden=f.hidden=!threads.length
-    if(!threads.length){stream.textContent='Пока нет сообщений';return}
-    if(threads.some(t=>String(t.client)===old))select.value=old
+    threads=result.threads;render()
+    if(!current){status.textContent='● Ожидают ответа · '+threads.filter(t=>t.waiting).length;return}
    }
-   const {messages}=await call({body,client:staff?Number(select.value):undefined})
+   const {messages}=await call({body,client:staff?Number(current):undefined,notify:!!(body&&staff&&channel.value==='tg'&&Number(current)>0)})
    if(ticket!==rev||!pane.isConnected)return
-   if(body)input.value=''
+   if(body){input.value='';if(staff)channel.value='lk'}
    status.textContent=''
    const last=select.value+'-'+(messages.at(-1)?.id||0)
    if(stamp===last)return
    stamp=last;stream.replaceChildren()
-   if(!messages.length)stream.textContent='Задайте вопрос о ремонте. Ответ появится здесь.'
+   if(!messages.length)stream.textContent=staff?'Переписки пока нет. Вы можете написать первым.':'Задайте вопрос о ремонте. Ответ появится здесь.'
    for(const m of messages){
     const bubble=add(stream,'div','',m.staff===staff?'own':'other')
     add(bubble,'small',(m.staff===staff?'Вы':staff?'Клиент':'Мастер')+' · '+new Date(m.stamp*1000).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}))
@@ -578,10 +608,18 @@ function chat(staff){
    stream.scrollTop=stream.scrollHeight
   }catch(e){status.textContent=e.message}finally{if(ticket===rev&&pane.isConnected)timer=setTimeout(()=>{if(!document.hidden&&!sending)load();else if(pane.isConnected)timer=setTimeout(()=>load(),10000)},10000)}
  }
- select.onchange=()=>{input.value='';load()}
- f.onsubmit=async e=>{e.preventDefault();if(!input.value.trim()||sending)return
+ function choose(id){
+   if(current!==id&&input.value.trim()&&!confirm('Удалить черновик и сменить получателя?')){select.value=current;return}
+   if(current!==id)input.value=''
+   current=id;stamp='';stream.replaceChildren();status.textContent=''
+   channel.value='lk';channel.hidden=!id;channel.options[1].disabled=Number(id)<=0
+   f.hidden=!id;render();load()
+ }
+ select.onchange=()=>choose(select.value)
+ f.onsubmit=async e=>{e.preventDefault();if(!input.value.trim()||sending||(staff&&!current))return
+ if(staff)channel.disabled=true
  sending=input.disabled=btn.disabled=select.disabled=true
- try{await load(input.value.trim())}finally{sending=input.disabled=btn.disabled=select.disabled=false}}
+ try{await load(input.value.trim())}finally{if(staff)channel.disabled=false;sending=input.disabled=btn.disabled=select.disabled=false}}
  if(staff)f.hidden=true
  load()
 }
