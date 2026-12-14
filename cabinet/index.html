@@ -253,7 +253,7 @@ function start(){
 function emailLogin(){
  const a=$('#mailBox')
  const box=add(a,'div','')
- box.innerHTML='<hr><h2>Вход по почте</h2><p class="muted">Вход по почте пока недоступен. Воспользуйтесь Telegram.</p><form><label>Электронная почта<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label hidden>Код из письма<input name="pin" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code"></label><button class="primary wide">Получить код</button><button type="button" hidden>Изменить адрес или запросить заново</button><p role="status"></p></form><small>Почтовый и Telegram-кабинеты раздельны. Для старых заявок войдите прежним способом.</small>'
+ box.innerHTML='<hr><h2>Вход по почте</h2><p class="muted">Вход по почте пока недоступен. Воспользуйтесь Telegram.</p><form><label>Электронная почта<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label hidden>Код из письма<input name="pin" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code"></label><button class="primary wide">Получить код</button><button type="button" hidden>Изменить почту</button><p role="status"></p></form><small>Чтобы увидеть свои заявки, используйте тот же способ входа, что и при регистрации. Почта и Telegram создают отдельные кабинеты.</small>'
  const f=box.querySelector('form'),{email,pin}=f.elements,[go,reset]=f.querySelectorAll('button'),msg=f.querySelector('p')
  const show=active=>{
    email.readOnly=pin.required=active
@@ -263,7 +263,19 @@ function emailLogin(){
    msg.textContent=active?'Введите 8 цифр из письма в течение 10 минут.':''
    ;(active?pin:email).focus()
  }
- reset.onclick=()=>show(false)
+ const resend=add(f,'button','Запросить код повторно')
+ resend.type='button';resend.hidden=true
+ let deadline=0,timer
+ function cooldown(){
+   clearTimeout(timer)
+   if(!box.isConnected||!pin.required)return
+   const left=Math.max(0,Math.ceil((deadline-Date.now())/1000))
+   resend.hidden=false;resend.disabled=left>0||go.disabled
+   resend.textContent=left?'Повторная отправка через '+left+' с':'Отправить новый код'
+   if(left)timer=setTimeout(cooldown,1000)
+ }
+ reset.onclick=()=>{clearTimeout(timer);resend.hidden=true;show(false)}
+ resend.onclick=()=>enter('email_start',{email:email.value.trim()})
  async function enter(op,fields){
    if(go.disabled)return
    go.disabled=reset.disabled=true
@@ -271,26 +283,25 @@ function emailLogin(){
    try{
     const r=await request(op,fields,'')
     if(!box.isConnected)return
-    if(r.sent)return show(true)
+    if(r.sent){deadline=Date.now()+60000;return show(true)}
     if(!/^[a-f0-9]{64}$/.test(r.session))throw Error('Не удалось войти')
-    remember(r.session);mine()
+    remember(r.session);mine(location.hash==='#new')
    }catch(e){msg.textContent=e.message}
-   finally{go.disabled=reset.disabled=false}
+   finally{go.disabled=reset.disabled=false;cooldown()}
  }
  f.onsubmit=e=>{e.preventDefault();enter(pin.required?'email_verify':'email_start',{email:email.value.trim(),code:pin.value})}
- pin.disabled=true;f.hidden=true
+ pin.disabled=true;f.hidden=false
  box.insertBefore(msg,f);box.querySelector("small").hidden=true
  const current=seq
- box.querySelector('.muted').textContent='Проверяем доступность входа…'
+ box.querySelector('.muted').textContent='На почту придёт восьмизначный код. Он действует 10 минут.';box.querySelector('small').hidden=false
  request('availability',{},'').then(x=>{
    if(!box.isConnected||current!==seq)return
    daysOff=new Set(x.closed);availabilityReady=true;availabilityError=false
 
-   if(x.mail){f.hidden=false;box.querySelector("small").hidden=false;box.querySelector('.muted').textContent='Отправим одноразовый код на указанный адрес.'}
-   else box.querySelector('.muted').textContent='Вход по почте пока недоступен. Воспользуйтесь Telegram.'
+   if(!x.mail&&!pin.required)box.querySelector('.muted').textContent='Доставка писем может задержаться. Также можно войти через Telegram.'
  }).catch(()=>{
    if(!box.isConnected||current!==seq)return
-   box.querySelector('.muted').textContent='Нет связи с сервисом. Повторите попытку.'
+   if(!pin.required)box.querySelector('.muted').textContent='Не удалось проверить связь. Нажмите «Получить код», чтобы повторить запрос.'
 
  })
 }
@@ -424,9 +435,9 @@ async function editSite(){
 
 function login(msg=''){
  $('.tabs').hidden=true
- root.innerHTML=`<article class="access"><small>AS4 / ЛИЧНЫЙ КАБИНЕТ</small><h1>Вход в кабинет</h1>
- <p>Ваши заявки, даты визитов и переписка с мастером.</p>
- <a class="btn wide" id="viaTG" target="_blank" rel="noopener noreferrer">Войти через Telegram ↗</a>
+ root.innerHTML=`<article class="access"><small>AS4 / ЛИЧНЫЙ КАБИНЕТ</small><h1>Вход и регистрация</h1>
+ <p>Впервые здесь? Подтвердите почту или войдите через Telegram. Мы создадим кабинет автоматически.</p>
+ <button class="btn wide" id="viaTG" type="button">Войти через Telegram ↗</button>
  <p role="status" id="notice"></p>
  <div id="mailBox"></div>
  <details><summary>Вход с паролем администратора</summary><form id="passLogin"><label>Электронная почта<input type="email" name="email" required autocomplete="username"></label><label>Пароль<input type="password" autocomplete="current-password" name="password" required maxlength="128"></label><button>Войти</button><output></output></form><p>Чтобы задать или сменить пароль, войдите по коду из письма.</p></details></article>`
@@ -438,36 +449,42 @@ function login(msg=''){
    try{const r=await request('exchange',{action:'password',...Object.fromEntries(new FormData(form))},'')
     if(!form.isConnected)return
     if(!/^[a-f0-9]{64}$/.test(r.session))throw Error('Не удалось войти')
-    remember(r.session);mine()
+    remember(r.session);mine(location.hash==='#new')
    }catch(e){form.querySelector('output').textContent=e.message}finally{btn.disabled=false}
  }
  const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')
  const hash=s=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))
- async function prepare(){
-   a.removeAttribute('href')
-   const secret=hex(crypto.getRandomValues(new Uint8Array(32))),ref=await hash(hex(await hash(secret)))
-   a.href=tg+'auth_'+btoa(String.fromCharCode(...new Uint8Array(ref))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
-   let busy=false
-   a.onclick=async e=>{
-    if(busy)return
-    busy=true
-    note.textContent='Подтвердите вход в боте и вернитесь сюда. Номер для сверки · '+hex(ref).slice(0,6).toUpperCase()
-    try{
-     await request('exchange',{action:'begin'},secret)
+ a.onclick=async()=>{
+   if(a.disabled)return
+   a.disabled=true
+   note.textContent='Подготавливаем вход…'
+   let tab
+   try{tab=window.open('about:blank','_blank')
+     if(tab){tab.opener=null;tab.document.body.textContent='AS4 · Открываем Telegram…'}
+   }catch{tab=null}
+   let opened=false
+   try{
+     const secret=hex(crypto.getRandomValues(new Uint8Array(32))),ref=await hash(hex(await hash(secret)))
+     const url=tg+'auth_'+btoa(String.fromCharCode(...new Uint8Array(ref))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
+     const begin=await request('exchange',{action:'begin'},secret)
+     if(!a.isConnected||!begin.wait)throw Error('Повторите вход через Telegram.')
+     note.textContent='Сверьте номер '+hex(ref).slice(0,6).toUpperCase()+' в боте, подтвердите вход и вернитесь сюда. '
+     const link=add(note,'a','Открыть Telegram ↗')
+     link.href=url;link.target='_blank';link.rel='noopener noreferrer'
+     if(tab&&!tab.closed)try{tab.location.replace(url);opened=true}catch{tab.close()}
      const until=Date.now()+180000
      while(a.isConnected&&Date.now()<until){
-      await new Promise(resolve=>setTimeout(resolve,3600))
-      if(!a.isConnected)return
-      if(document.hidden)continue
-      const r=await request('exchange',{action:'poll'},secret)
-      if(!a.isConnected)return
-      if(/^[a-f0-9]{64}$/.test(r.session)){remember(r.session);return mine()}
+       await new Promise(resolve=>setTimeout(resolve,3600))
+       if(!a.isConnected)return
+       if(document.hidden)continue
+       const r=await request('exchange',{action:'poll'},secret)
+       if(!a.isConnected)return
+       if(/^[a-f0-9]{64}$/.test(r.session)){remember(r.session);return mine(location.hash==='#new')}
      }
      throw Error('Время подтверждения истекло. Нажмите ещё раз.')
-    }catch(err){if(a.isConnected){note.textContent=err.message;prepare()}}
-   }
+   }catch(err){if(a.isConnected)note.textContent=err.message}
+   finally{if(tab&&!opened)tab.close();a.disabled=false}
  }
- prepare()
 }
 function passwordPanel(data){
  const panel=add(root,'details','','access passwordPanel')
@@ -540,8 +557,8 @@ async function signIn(op,code=''){
 async function request(op,fields={},credential=key){
  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(credential));
  const token=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
- const r=await fetch(api.replace('/me','/account'),{method:'POST',body:JSON.stringify({...fields,token,op}),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(25000)});
- if(r.status===401){if(op==="telegram"||op==="exchange")throw Error('Не удалось подтвердить вход. Повторите попытку.');remember('');mine();throw Error('Сеанс истёк')}
+ const r=await fetch(api.replace('/me','/account'),{method:'POST',body:JSON.stringify({...fields,token,op}),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(25000)}).catch(()=>{throw Error('Нет связи с кабинетом. Проверьте подключение и повторите попытку.')});
+ if(r.status===401){if(op.startsWith('email_'))throw Error('Проверьте код или запросите новый.');if(op==="telegram"||op==="exchange")throw Error('Не удалось подтвердить вход. Повторите попытку.');remember('');mine();throw Error('Сеанс истёк')}
  if(!r.ok)throw Error(r.status===429?'Слишком много запросов. Повторите через минуту.':'Сервис временно недоступен. Повторите попытку.');
  const data=await r.json();if(data.error)throw Error(data.error);return data
 }
