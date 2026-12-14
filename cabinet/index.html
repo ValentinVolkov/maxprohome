@@ -254,7 +254,7 @@ function start(){
    daysOff=new Set(r.closed);availabilityReady=true;book()
  }).catch(()=>{if(current===seq){availabilityError=true;book()}})
 }
-function emailLogin(){
+function emailLogin(onWidget){
  const a=$('#mailBox')
  const box=add(a,'div','')
  box.innerHTML='<hr><h2>Вход по почте</h2><p class="muted">Вход по почте пока недоступен. Воспользуйтесь Telegram.</p><form><label>Электронная почта<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label hidden>Код из письма<input name="pin" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code"></label><button class="primary wide">Получить код</button><button type="button" hidden>Изменить почту</button><p role="status"></p></form><small>Чтобы увидеть свои заявки, используйте тот же способ входа, что и при регистрации. Почта и Telegram создают отдельные кабинеты.</small>'
@@ -301,6 +301,7 @@ function emailLogin(){
  request('availability',{},'').then(x=>{
    if(!box.isConnected||current!==seq)return
    daysOff=new Set(x.closed);availabilityReady=true;availabilityError=false
+   if(x.widget===true)onWidget?.()
 
    if(!x.mail&&!pin.required)box.querySelector('.muted').textContent='Доставка писем может задержаться. Также можно войти через Telegram.'
  }).catch(()=>{
@@ -443,14 +444,11 @@ function login(msg=''){
  <p>Впервые здесь? Подтвердите почту или войдите через Telegram. Мы создадим кабинет автоматически.</p>
  <button class="btn wide" id="viaTG" type="button">Войти через Telegram ↗</button>
  <p role="status" id="notice"></p>
- <details><summary>Ввести одноразовый код из бота</summary>
- <p>В чате с ботом отправьте /code и вставьте полученный код сюда. Он действует 10 минут.</p>
- <form id="botCode"><label>Код Telegram<input type="password" name="pin" maxlength="32" required pattern="[a-fA-F0-9]{32}" autocomplete="off"></label><button>Войти по коду</button></form></details>
  <div id="mailBox"></div>
  <details><summary>Вход с паролем администратора</summary><form id="passLogin"><label>Электронная почта<input type="email" name="email" required autocomplete="username"></label><label>Пароль<input type="password" autocomplete="current-password" name="password" required maxlength="128"></label><button>Войти</button><output></output></form><p>Чтобы задать или сменить пароль, войдите по коду из письма.</p></details></article>`
  const note=$('#notice'),a=$('#viaTG'),form=$('#passLogin')
  note.textContent=msg
- emailLogin()
+ emailLogin(prepareWidget)
  form.onsubmit=async e=>{
    e.preventDefault();const btn=form.querySelector('button');btn.disabled=true
    try{const r=await request('exchange',{action:'password',...Object.fromEntries(new FormData(form))},'')
@@ -458,10 +456,6 @@ function login(msg=''){
     if(!/^[a-f0-9]{64}$/.test(r.session))throw Error('Не удалось войти')
     remember(r.session);mine(location.hash==='#new')
    }catch(e){form.querySelector('output').textContent=e.message}finally{btn.disabled=false}
- }
- $('#botCode').onsubmit=e=>{
-   e.preventDefault()
-   signIn('exchange',e.currentTarget.elements.pin.value.trim().toLowerCase())
  }
  const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')
  const hash=s=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))
@@ -481,7 +475,7 @@ function login(msg=''){
      const begin=saved?{wait:true}:await request('exchange',{action:'begin'},secret)
      if(!a.isConnected||!begin.wait)throw Error('Повторите вход через Telegram.')
      try{sessionStorage.setItem(grantId,JSON.stringify({secret,until}))}catch{}
-     note.textContent='Сверьте номер '+hex(ref).slice(0,6).toUpperCase()+' в боте, подтвердите вход и вернитесь сюда. '
+     note.textContent='Подтвердите свой запрос в Telegram и вернитесь сюда. '
      const link=add(note,'a','Открыть Telegram ↗')
      link.href=url;link.target='_blank';link.rel='noopener noreferrer'
      if(tab&&!tab.closed)try{tab.location.replace(url);opened=true}catch{tab.close()}
@@ -521,6 +515,42 @@ function login(msg=''){
    finally{if(tab&&!opened)tab.close();a.disabled=false;a.textContent='Войти через Telegram ↗';a.onclick=()=>launch()}
  }
  a.onclick=()=>launch()
+ async function prepareWidget(){
+   if(a.disabled||sessionStorage.getItem(grantId)||typeof document.createElement!=='function'||!a.isConnected||window.Telegram?.WebApp?.initData)return
+   const binding=hex(crypto.getRandomValues(new Uint8Array(32)))
+   a.disabled=true
+   const timeout=setTimeout(()=>{if(a.isConnected)a.disabled=false},4500)
+   try{
+     const cfg=await request('exchange',{action:'widget_begin'},binding)
+     if(!Number.isSafeInteger(cfg.client_id)||!Number.isSafeInteger(cfg.stamp)||!/^[a-f0-9]{64}$/.test(cfg.nonce))return
+     if(!window.Telegram?.Login?.auth)await new Promise((ok,fail)=>{
+       const script=document.createElement('script')
+       script.onload=ok;script.onerror=fail
+       script.src='https://telegram.org/js/telegram-login.js'
+       document.head.append(script)
+     })
+     if(!a.isConnected||!window.Telegram?.Login?.auth||sessionStorage.getItem(grantId))return
+     const expiry=Date.now()+540000
+     const fallback=()=>{note.textContent='Вход через окно Telegram не завершён. Нажмите ещё раз для входа через бота.';a.onclick=()=>launch();a.disabled=false}
+     a.onclick=()=>{
+       if(Date.now()>expiry){prepareWidget();note.textContent='Обновляем подключение. Нажмите ещё раз.';return}
+       note.textContent='Подтвердите вход в Telegram.'
+       try{
+         window.Telegram.Login.auth({client_id:cfg.client_id,nonce:cfg.nonce,scope:['profile'],lang:'ru'},async result=>{
+           if(!a.isConnected||a.disabled)return
+           if(!result?.id_token)return fallback()
+           a.disabled=true
+           try{
+             const r=await request('exchange',{action:'widget_finish',stamp:cfg.stamp,id_token:result.id_token},binding)
+             if(!a.isConnected)return
+             if(!/^[a-f0-9]{64}$/.test(r.session))throw Error()
+             remember(r.session);mine(location.hash==='#new')
+           }catch{if(a.isConnected)fallback()}
+         })
+       }catch{fallback()}
+     }
+   }catch{}finally{clearTimeout(timeout);if(a.isConnected&&!sessionStorage.getItem(grantId))a.disabled=false}
+ }
  try{
    const saved=JSON.parse(sessionStorage.getItem(grantId))
    if(saved&&/^[a-f0-9]{64}$/.test(saved.secret)&&saved.until>Date.now()&&saved.until<=Date.now()+180000)launch(saved)
@@ -631,7 +661,7 @@ async function signIn(op,code=''){
  if(seq!==id)return;
  if(!/^[a-f0-9]{64}$/.test(result.session))throw Error();
  remember(result.session);if(op==='telegram')try{sessionStorage.setItem('mr-launch',signedLaunch);sessionStorage.setItem('mr-bound',result.session)}catch{}mine()
- }catch(e){if(id===seq){login(op==='telegram'?'Не удалось подтвердить запуск. Отправьте /cabinet боту и нажмите «Открыть кабинет». Также можно войти по коду из /code.':'Код не принят. Проверьте соединение или запросите новый код.')}}}
+ }catch(e){if(id===seq){login(op==='telegram'?'Не удалось подтвердить запуск. Отправьте /cabinet боту и нажмите «Открыть кабинет».':'Код не принят. Проверьте соединение или запросите новый код.')}}}
 async function request(op,fields={},credential=key){
  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(credential));
  const token=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
@@ -769,7 +799,7 @@ async function route(){
        try{if(key&&sessionStorage.getItem('mr-bound')===key&&sessionStorage.getItem('mr-launch')===signedLaunch)return await mine()}catch{}
        return await signIn('telegram')
      }
-     if(!key)return login('Telegram не передал данные. Откройте приложение через /cabinet в боте или используйте код из /code.')
+     if(!key)return login('Telegram не передал данные. Откройте приложение через /cabinet в боте.')
    }finally{launching=false}
  }
  if(value.startsWith('key=')){history.replaceState(null,'',location.pathname);if(/^key=[a-f0-9]{32}$/.test(value))return signIn('exchange',value.slice(4))}
