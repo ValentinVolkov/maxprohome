@@ -52,33 +52,90 @@ def photo(src,uid,mid,caption,markup):
     req=urllib.request.Request(url,bytes(body),{'Content-Type':'multipart/form-data; boundary='+boundary})
     with urllib.request.urlopen(req,timeout=10) as res: res.read()
 
-def agenda(b,db,cmd):
+def menu(admin):
+    rows=[['📋 Очередь','🌐 Приложение']] if admin else [['📅 Записаться','👤 Кабинет'],['🌐 Приложение']]
+    rows += [['📅 Занятость','📞 Контакты'],['🖼 Работы','💰 Цены'],['🔄 Перезапустить']]
+    return dict(keyboard=rows,resize_keyboard=True,is_persistent=True,one_time_keyboard=False)
+
+def slots(b,db,day):
+    if b.closed(db,day):return []
+    taken={x[0] for x in db.execute('SELECT slot FROM visits JOIN jobs ON job=id WHERE stage<2 AND approved=1 AND day=?',(day,))}
+    return [] if 'Любое время' in taken else [s for s in b.GROUPS[-1][:-1] if s not in taken]
+
+def schedule(b,db,cmd,staff):
     today=b.today()
     delta=dt.timedelta
     if cmd.startswith('month:'):
         first=dt.date.fromisoformat(cmd[6:]).replace(day=1)
-        title='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split()[first.month-1]
-        busy={r[0] for r in db.execute('SELECT day FROM day_notes UNION SELECT day FROM visits JOIN jobs ON job=id WHERE stage<2')}
-        rows=[[('‹','month:'+str(first-delta(days=1))),('Сегодня','today'),('›','month:'+str(first+delta(days=32)))]]
+        title=b.MONTH[first.month-1]
+        marks=set()
+        if staff:
+            marks={r[0] for r in db.execute('SELECT day FROM day_notes UNION SELECT day FROM visits JOIN jobs ON job=id WHERE stage<2 AND approved=0')}
+        rows=[[('‹','month:'+str(first-delta(days=1))),('Текущий месяц','calendar'),('›','month:'+str(first+delta(days=32)))]]
         rows.append([(x,'blank') for x in 'Пн Вт Ср Чт Пт Сб Вс'.split()])
+        def cell(d):
+            if d.month!=first.month:return ('·','blank')
+            iso=str(d)
+            if not staff and not b.valid(iso):return (str(d.day),'blank')
+            free=slots(b,db,iso)
+            badge='🔴' if not free else '🟡' if len(free)<4 else '🟢'
+            return (badge+str(d.day)+('•' if iso in marks else ''),'day:'+iso)
         for week in calendar.Calendar().monthdatescalendar(first.year,first.month):
-            rows.append([(('•' if str(d) in busy else '')+str(d.day),'day:'+str(d)) if d.month==first.month else ('·','blank') for d in week])
-        return f'{title} {first.year}\n• Есть визит или заметка. Выберите день.',rows
-    day=dt.date.fromisoformat(cmd[4:]) if cmd.startswith('day:') else today+delta(days=int(cmd=='tomorrow'))
+            rows.append([cell(d) for d in week])
+        text=f'Занятость · {title} {first.year}\n🟢 Свободно   🟡 Частично   🔴 Закрыто или занято'
+        text+='\n• Заметка или заявка на подтверждении' if staff else '\nДаты без метки недоступны для записи.'
+        return text+'\nВыберите день, чтобы увидеть время.',rows
+    day=dt.date.fromisoformat(cmd[4:])
     iso=str(day)
-    prefix={-1:'Вчера',0:'Сегодня',1:'Завтра',2:'Послезавтра'}.get((day-today).days,'План дня')
+    if not staff and not b.valid(iso):return schedule(b,db,'month:'+str(today),False)
     weekday='понедельник вторник среда четверг пятница суббота воскресенье'.split()[day.weekday()]
-    lines=[f'{prefix} · {weekday}, {b.datefmt(iso)} · МСК']
-    if b.closed(db,iso): lines.append('Запись закрыта')
-    note=db.execute('SELECT body FROM day_notes WHERE day=?',(iso,)).fetchone()
-    if note: lines.append('Заметка\n'+note[0])
-    visits=db.execute('SELECT job,slot,approved FROM visits JOIN jobs ON job=id WHERE day=? AND stage<2 ORDER BY slot,job',(iso,)).fetchall()
-    if visits: lines.append('Визиты · '+str(len(visits))+'\n'+'\n'.join(f'{s} · №{i} · '+('подтверждён' if ok else 'ожидает подтверждения') for i,s,ok in visits))
-    if not note and not visits: lines.append('Визитов и заметок нет.')
-    prev,nxt=day-delta(days=1),day+delta(days=1)
-    rows=[[('‹ '+prev.strftime('%d.%m'),'day:'+str(prev)),('Месяц','month:'+iso),(nxt.strftime('%d.%m')+' ›','day:'+str(nxt))],
-          [(('✓ ' if day==today else '')+'Сегодня','today'),(('✓ ' if day==today+delta(days=1) else '')+'Завтра','tomorrow')]]
-    return '\n\n'.join(lines)[:4000],rows
+    lines=[f'{weekday.capitalize()}, {b.datefmt(iso)} · МСК']
+    free=slots(b,db,iso)
+    lines.append('Запись закрыта' if b.closed(db,iso) else 'Свободно · '+', '.join(free) if free else 'Нет свободного времени')
+    if staff:lines.extend(b.plans(db,iso))
+    rows=[[(label,value) for label,value in [('‹','day:'+str(day-delta(days=1))),('Календарь','month:'+iso),('›','day:'+str(day+delta(days=1)))]]]
+    return '\n\n'.join(lines)[:3900],rows
+
+def contact(b,db,uid,m,cmd,cb):
+    staff=uid==b.ADMIN
+    if not cb and cmd in ('reset','contacts','/start','/menu'):
+        with db:
+            db.execute('UPDATE clients SET draft=NULL WHERE uid=? AND (draft LIKE ? OR ?)',(uid,'contact:%',int(cmd!='contacts')))
+        if cmd in ('/start','/menu'):return False
+    if cmd=='reset':
+        b.api('sendMessage',chat_id=uid,text='Главное меню AS4. Ваши заявки и переписка сохранены.',reply_markup=menu(staff))
+    elif cmd=='contacts':
+        rows=[[dict(text='Переписка с клиентами' if staff else 'Мой чат',web_app=dict(url=b.WEB+'?mini=1&chat=1'))],
+              [dict(text='Контакты на сайте',url=b.SITE+'#contact')]]
+        if not staff:rows.insert(0,[dict(text='Написать мастеру',callback_data='as4:write')])
+        b.api('sendMessage',chat_id=uid,text='Контакты AS4',reply_markup=dict(inline_keyboard=rows))
+    elif cmd=='write' and cb and not staff:
+        with db:
+            db.execute('INSERT OR IGNORE INTO clients(uid) VALUES(?)',(uid,))
+            db.execute('UPDATE clients SET draft=? WHERE uid=?',('contact:'+str(int(time.time())+600),uid))
+        b.api('sendMessage',chat_id=uid,text='Отправьте вопрос мастеру одним текстовым сообщением в течение 10 минут. Отмена — /cancel',reply_markup=dict(force_reply=True,input_field_placeholder='Ваш вопрос'))
+    else:return False
+    return True
+
+def receive(b,db,uid,m,cmd):
+    row=db.execute('SELECT draft FROM clients WHERE uid=? AND draft LIKE ?',(uid,'contact:%')).fetchone()
+    if not row:return False
+    text=m.get('text','').strip()
+    with db:
+        db.execute('UPDATE clients SET draft=NULL WHERE uid=?',(uid,))
+        if cmd or text.startswith('/') or text in ('📅 Записаться','🌐 Приложение','👤 Кабинет','🏠 Меню','📋 Очередь'):
+            if text!='/cancel':return False
+            msg='Отправка отменена.'
+        elif int(row[0].split(':')[1])<time.time():msg='Время истекло. Снова нажмите «Написать мастеру».'
+        elif not text or len(text)>1500:
+            db.execute('UPDATE clients SET draft=? WHERE uid=?',(row[0],uid))
+            msg='Нужен текст до 1500 символов. Повторите или нажмите /cancel.'
+        else:
+            db.execute('INSERT INTO chats(client,staff,body,stamp) VALUES(?,0,?,?)',(uid,text,int(time.time())))
+            db.execute('INSERT INTO outgoing(uid,msg,buttons) VALUES(?,?,?)',(b.ADMIN,'Сообщение от клиента · '+str(uid)+'\n'+text,json.dumps([['Открыть кабинет','web']])))
+            msg='Сообщение сохранено. Ответ появится в чате личного кабинета.'
+        db.execute('INSERT INTO outgoing(uid,msg,buttons) VALUES(?,?,?)',(uid,msg,json.dumps(menu(False))))
+    return True
 
 def dispatch(b,db,u):
     cb=u.get('callback_query',{})
@@ -90,7 +147,9 @@ def dispatch(b,db,u):
         cmd=cb['data'][4:]
     else:
         text=m.get('text','').replace('\ufe0f','').strip().lower()
-        cmd={'📆 сегодня':'today','🗓 завтра':'tomorrow','/today':'today','/tomorrow':'tomorrow','/calendar':'calendar','💰 цены':'prices','/prices':'prices','🖼 работы':'works','/works':'works'}.get(text)
+        word=text.split(' ',1)[-1] if text and not text[0].isalnum() and not text.startswith('/') else text
+        cmd={'сегодня':'calendar','завтра':'calendar','занятость':'calendar','календарь':'calendar','/calendar':'calendar','цены':'prices','/prices':'prices','работы':'works','/works':'works','контакты':'contacts','/contacts':'contacts','перезапустить':'reset','/restart':'reset','/start':'/start','/menu':'/menu'}.get(word)
+        if uid!=b.ADMIN and receive(b,db,uid,m,cmd):return True
         if not cmd:return False
     def keys(rows):
         return {'inline_keyboard':[[dict(text=t,callback_data='as4:'+v) for t,v in row] for row in rows]}
@@ -106,10 +165,10 @@ def dispatch(b,db,u):
             try:b.api('answerCallbackQuery',callback_query_id=cb['id'])
             except Exception:pass
         if cmd=='blank':return True
+        if contact(b,db,uid,m,cmd,cb):return True
         if cmd.startswith(('day:','month:')) or cmd in ('today','tomorrow','calendar'):
-            if uid!=b.ADMIN:return True
-            if cmd=='calendar':cmd='month:'+str(b.today())
-            show(*agenda(b,db,cmd))
+            if cmd in ('today','tomorrow','calendar'):cmd='month:'+str(b.today())
+            show(*schedule(b,db,cmd,uid==b.ADMIN))
             return True
         row=db.execute('SELECT body FROM revisions ORDER BY id DESC LIMIT 1').fetchone()
         content=json.loads(row[0]) if row else b.editor.INITIAL
@@ -117,6 +176,7 @@ def dispatch(b,db,u):
             groups={}
             for p in content['prices']:
                 if p['visible']: groups.setdefault(p['category'],[]).append(p)
+            if not cb:cmd='price:0:0'
             if cmd=='prices':
                 show('Цены на работы · выберите раздел', [[(name[:60],f'price:{i}:0')] for i,name in enumerate(groups)])
             else:
@@ -128,6 +188,7 @@ def dispatch(b,db,u):
                 show(name+'\n\n'+'\n\n'.join(lines),([nav] if nav else [])+[[('Все цены','prices')]])
         elif cmd=='works' or cmd.startswith('pic:'):
             projects=albums(b.SITE,content.get('gallery',{}))
+            if not cb and projects:cmd='pic:0:0'
             if cmd=='works':
                 show('Выполненные работы · выберите проект' if projects else 'Пока нет фотографий', [[(name[:50]+f' · {len(pics)}',f'pic:{i}:0')] for i,(name,pics) in enumerate(projects)])
             else:
@@ -138,7 +199,7 @@ def dispatch(b,db,u):
                 rows.append([('Все проекты','works')])
                 photo(pics[n],uid,m.get('message_id') if m.get('photo') else None,f'{name} · {n+1} / {count}',keys(rows))
     except Exception as e:
-        print('AS4 view',type(e).__name__,flush=True)
+        print('AS4 view',cmd.split(':')[0],type(e).__name__,getattr(e,'code',0),flush=True)
         try:b.api('sendMessage',chat_id=uid,text='Не удалось открыть раздел. Выберите его заново в меню.')
         except Exception:pass
     return True
