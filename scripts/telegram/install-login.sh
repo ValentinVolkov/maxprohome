@@ -2,7 +2,7 @@
 set -euo pipefail
 umask 022
 cd /opt/maxremont
-base=https://raw.githubusercontent.com/ValentinVolkov/maxprohome/421deca88068bfacd1443605b5c1be709723f8ec/scripts/telegram
+base=https://raw.githubusercontent.com/ValentinVolkov/maxprohome/ef35c2cd39eeac47b6babe96391499bc7b840792/scripts/telegram
 check(){ echo "$1  $2" | sha256sum -c -; }
 check 73a60d969a3d18812fd4768338a661110d24acb2cbd26f97413a459b0cb01e43 bot.py
 systemctl is-active --quiet maxremont
@@ -14,7 +14,7 @@ cd "$stage"
 curl -fsSL "$base/integrate.py" -o integrate.py
 curl -fsSL "$base/telegram_oidc.py" -o telegram_oidc.py
 check e458ff42737dfc06e681de3cc0e805eb25f9b29c855105a8e72bbfb95e47d3d6 integrate.py
-check aa0fd5b0f55e96a2ce68e915b25ba1ea9ca87fcb0f9a4d6436b7ba561e209028 telegram_oidc.py
+check b9b1992713114622d8f1457274b5249a4ae5daf181c5c461e99f73fce3542994 telegram_oidc.py
 /usr/bin/python3 -B integrate.py
 check 52b76623a7add3f33771c8dc8eacdd80fc19be9d50b9e7b9ea92f87fea7543eb bot.next
 /usr/bin/python3 -m py_compile bot.next
