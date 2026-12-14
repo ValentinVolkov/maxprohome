@@ -55,6 +55,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      - name: Allow Pages metadata to propagate after upload
+        run: sleep 12
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
