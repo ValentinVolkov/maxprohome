@@ -595,426 +595,6 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Ремонт дома",
-    "images": [
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1_tYLa5I5IXHHutynMnugz-OEsYSAKHiF.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1_tYLa5I5IXHHutynMnugz-OEsYSAKHiF.webp",
-        "alt": "Ремонт дома — фото 1"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1oDIiW4t3NYr7C6EfArrbo_Ms6exsaj6T.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1oDIiW4t3NYr7C6EfArrbo_Ms6exsaj6T.webp",
-        "alt": "Ремонт дома — фото 2"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1YgNt5LVzzOuyejef7AB3n8AmYv4DOxKf.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1YgNt5LVzzOuyejef7AB3n8AmYv4DOxKf.webp",
-        "alt": "Ремонт дома — фото 3"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1ePYUerdYoJJZDJcqPq83IWZE2qcLExNL.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1ePYUerdYoJJZDJcqPq83IWZE2qcLExNL.webp",
-        "alt": "Ремонт дома — фото 4"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1KhZIeYGeGQ6zCO43Sv_c35h0vRrV7CcJ.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1KhZIeYGeGQ6zCO43Sv_c35h0vRrV7CcJ.webp",
-        "alt": "Ремонт дома — фото 5"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1pZfxCbD7KXdabYx8mo0jGPi7f_ySowfC.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1pZfxCbD7KXdabYx8mo0jGPi7f_ySowfC.webp",
-        "alt": "Ремонт дома — фото 6"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1iBN_nwyNHnhbPbJ6QXhD8GMJS4VpPAiY.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1iBN_nwyNHnhbPbJ6QXhD8GMJS4VpPAiY.webp",
-        "alt": "Ремонт дома — фото 7"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1ll4sMcPOZM2arvBLdVytx9AE7KLrLM7f.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1ll4sMcPOZM2arvBLdVytx9AE7KLrLM7f.webp",
-        "alt": "Ремонт дома — фото 8"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1T7Zopa0BViEBIRA9r-B7XXGiD5bPGTgA.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1T7Zopa0BViEBIRA9r-B7XXGiD5bPGTgA.webp",
-        "alt": "Ремонт дома — фото 9"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1-JVMUW-89ruHymMvomaFqV-w94nv1N0C.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1-JVMUW-89ruHymMvomaFqV-w94nv1N0C.webp",
-        "alt": "Ремонт дома — фото 10"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1QZujmVs939RkT6U3wu-cwIpGFVnAAGrE.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1QZujmVs939RkT6U3wu-cwIpGFVnAAGrE.webp",
-        "alt": "Ремонт дома — фото 11"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1XToDBPuLKNYenb-5HlzQ8jTUcRXoPYcB.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1XToDBPuLKNYenb-5HlzQ8jTUcRXoPYcB.webp",
-        "alt": "Ремонт дома — фото 12"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1nPErs6u1T7b4gwD6S0tf0PNF1neWx6sC.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1nPErs6u1T7b4gwD6S0tf0PNF1neWx6sC.webp",
-        "alt": "Ремонт дома — фото 13"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-19eK4hOOow4igeKgsjbhQiRGVF9yGkg71.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-19eK4hOOow4igeKgsjbhQiRGVF9yGkg71.webp",
-        "alt": "Ремонт дома — фото 14"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1tqNt4ZUjs5x14ZMA8TBq1H_YdLlWXshB.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1tqNt4ZUjs5x14ZMA8TBq1H_YdLlWXshB.webp",
-        "alt": "Ремонт дома — фото 15"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-10uDZP6EGy2JpqOPNoK2zMv06vEPVskug.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-10uDZP6EGy2JpqOPNoK2zMv06vEPVskug.webp",
-        "alt": "Ремонт дома — фото 16"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lRHofRwsNYDyNZiRouMfwjK00GlOgq78.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lRHofRwsNYDyNZiRouMfwjK00GlOgq78.webp",
-        "alt": "Ремонт дома — фото 17"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1GZDRqoXDoHE707GWtCXGo2QmuMwpUB_G.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1GZDRqoXDoHE707GWtCXGo2QmuMwpUB_G.webp",
-        "alt": "Ремонт дома — фото 18"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1ryF0mKIWfQJ6-7rI6XDE-8wPYPBL0SoI.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1ryF0mKIWfQJ6-7rI6XDE-8wPYPBL0SoI.webp",
-        "alt": "Ремонт дома — фото 19"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1X9zAr27BQmOFZLO6M-4NrTPrbfpJwI8l.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1X9zAr27BQmOFZLO6M-4NrTPrbfpJwI8l.webp",
-        "alt": "Ремонт дома — фото 20"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1oPnoyUtfb-S0dCXMaC-rpxJ4EjkWuChf.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1oPnoyUtfb-S0dCXMaC-rpxJ4EjkWuChf.webp",
-        "alt": "Ремонт дома — фото 21"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1XLr0VmkQ5p2ddjIiI0auaCNKip0q5jep.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1XLr0VmkQ5p2ddjIiI0auaCNKip0q5jep.webp",
-        "alt": "Ремонт дома — фото 22"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-18jfpfmjcNxKzPOTKncEaiaTFncSn_99V.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-18jfpfmjcNxKzPOTKncEaiaTFncSn_99V.webp",
-        "alt": "Ремонт дома — фото 23"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1asD0Yu8oL_X22eEAe1d-joPAwC5P4tB8.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1asD0Yu8oL_X22eEAe1d-joPAwC5P4tB8.webp",
-        "alt": "Ремонт дома — фото 24"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1jiY0iqQSkOrMJYH4GUibyWYnfZh14yQi.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1jiY0iqQSkOrMJYH4GUibyWYnfZh14yQi.webp",
-        "alt": "Ремонт дома — фото 25"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1UOpkWExCylnzOcVYEKen4cSrsmvpY95X.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1UOpkWExCylnzOcVYEKen4cSrsmvpY95X.webp",
-        "alt": "Ремонт дома — фото 26"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1_ZSbS8jqj2U3xL6wbKrlPUYo8gPoJ0xX.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1_ZSbS8jqj2U3xL6wbKrlPUYo8gPoJ0xX.webp",
-        "alt": "Ремонт дома — фото 27"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1rNwYlgGMmS7TeVMc02KEYInVii8ygfJh.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1rNwYlgGMmS7TeVMc02KEYInVii8ygfJh.webp",
-        "alt": "Ремонт дома — фото 28"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lMIU2blSFE5VdVUmNHebMK-vC2ISvvTg.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lMIU2blSFE5VdVUmNHebMK-vC2ISvvTg.webp",
-        "alt": "Ремонт дома — фото 29"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-15EtwnvLyjs7NQPVrpB83f5EcoLJrDyWT.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-15EtwnvLyjs7NQPVrpB83f5EcoLJrDyWT.webp",
-        "alt": "Ремонт дома — фото 30"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1Z64UauD15smYKFe0gdOMu_IwJWOCqtRU.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1Z64UauD15smYKFe0gdOMu_IwJWOCqtRU.webp",
-        "alt": "Ремонт дома — фото 31"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1dks25fEbEfDDvkOTyfqJ2JmGZjHAv-kH.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1dks25fEbEfDDvkOTyfqJ2JmGZjHAv-kH.webp",
-        "alt": "Ремонт дома — фото 32"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1GYp_6n5-6fv9L4p9RoNrUzDPa_l72FrG.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1GYp_6n5-6fv9L4p9RoNrUzDPa_l72FrG.webp",
-        "alt": "Ремонт дома — фото 33"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1CUaJFpydd16zxRuQFT-xeziQmjSVpnQb.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1CUaJFpydd16zxRuQFT-xeziQmjSVpnQb.webp",
-        "alt": "Ремонт дома — фото 34"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-15rIvD3gicemb9_3Drq3M-s9h7D8w6gH4.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-15rIvD3gicemb9_3Drq3M-s9h7D8w6gH4.webp",
-        "alt": "Ремонт дома — фото 35"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1VJFvvkCcPuAS7zmsn98OsLf7AQfSt7iR.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1VJFvvkCcPuAS7zmsn98OsLf7AQfSt7iR.webp",
-        "alt": "Ремонт дома — фото 36"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1aSrRcmpo5YPvLT9gjodHfymxOv55-JsV.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1aSrRcmpo5YPvLT9gjodHfymxOv55-JsV.webp",
-        "alt": "Ремонт дома — фото 37"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lEcV0Uywi62NvW5WYxee6h7nXH_000cM.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lEcV0Uywi62NvW5WYxee6h7nXH_000cM.webp",
-        "alt": "Ремонт дома — фото 38"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1Var6jCQE-vFxTJLH8El2JE3nh2JL4fX7.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1Var6jCQE-vFxTJLH8El2JE3nh2JL4fX7.webp",
-        "alt": "Ремонт дома — фото 39"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-16JnzEBMzj7tgAY6yhPVMM73lXVAcwqyW.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-16JnzEBMzj7tgAY6yhPVMM73lXVAcwqyW.webp",
-        "alt": "Ремонт дома — фото 40"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1vfPodfHYaaWmBudoLwWDKlJLM9RE2fIH.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1vfPodfHYaaWmBudoLwWDKlJLM9RE2fIH.webp",
-        "alt": "Ремонт дома — фото 41"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1SjTDPct2yMxR_lY40U1Whu1-wDharbRt.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1SjTDPct2yMxR_lY40U1Whu1-wDharbRt.webp",
-        "alt": "Ремонт дома — фото 42"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1XLmHXYfXL24jYeTBiv8WLGlkEqd0-MLJ.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1XLmHXYfXL24jYeTBiv8WLGlkEqd0-MLJ.webp",
-        "alt": "Ремонт дома — фото 43"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1OeRSj28B7Og1kFg8OiVszsWGm0HmGqgV.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1OeRSj28B7Og1kFg8OiVszsWGm0HmGqgV.webp",
-        "alt": "Ремонт дома — фото 44"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1W3z4tbP_h305ZyjIueybVMFLKn3uGsOn.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1W3z4tbP_h305ZyjIueybVMFLKn3uGsOn.webp",
-        "alt": "Ремонт дома — фото 45"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1W2mp8XEOIqUvBs6U7seEQHH4-IrYYEdC.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1W2mp8XEOIqUvBs6U7seEQHH4-IrYYEdC.webp",
-        "alt": "Ремонт дома — фото 46"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-159ZU1Z20DiE0TxD2MmYgnPCt5p9cdlIX.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-159ZU1Z20DiE0TxD2MmYgnPCt5p9cdlIX.webp",
-        "alt": "Ремонт дома — фото 47"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1EDqjKYO-FYvonQoTuMJHXUktY9MCAWdU.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1EDqjKYO-FYvonQoTuMJHXUktY9MCAWdU.webp",
-        "alt": "Ремонт дома — фото 48"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1OZ6HsywhxqN5ZvWN1E8QzKZ4gL-A4w1q.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1OZ6HsywhxqN5ZvWN1E8QzKZ4gL-A4w1q.webp",
-        "alt": "Ремонт дома — фото 49"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1SE_7Ty_qXAyrWEIelcrzJOao_cXJ0PyT.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1SE_7Ty_qXAyrWEIelcrzJOao_cXJ0PyT.webp",
-        "alt": "Ремонт дома — фото 50"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lQFGImYBR9jRKJE7T7zBd0V3lUuBzZMQ.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1lQFGImYBR9jRKJE7T7zBd0V3lUuBzZMQ.webp",
-        "alt": "Ремонт дома — фото 51"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1QiJfwPOCpiZZ_1LrTAT9B99N6GGz7qRh.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1QiJfwPOCpiZZ_1LrTAT9B99N6GGz7qRh.webp",
-        "alt": "Ремонт дома — фото 52"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1srX2jQdc_iky6A5tBOfL_sGFEfwg4vIK.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1srX2jQdc_iky6A5tBOfL_sGFEfwg4vIK.webp",
-        "alt": "Ремонт дома — фото 53"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-17aC-OYC375A8s5DtxNYiRRCXuEv6nM0X.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-17aC-OYC375A8s5DtxNYiRRCXuEv6nM0X.webp",
-        "alt": "Ремонт дома — фото 54"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1BwJmaE5F1q2VGdRi3xc3HfEvILvpVkZ4.webp",
-        "full": "assets/images/drive/full/1V3sumR2JgXBBEFKzd5muC5vdi3Q5oyjr-1BwJmaE5F1q2VGdRi3xc3HfEvILvpVkZ4.webp",
-        "alt": "Ремонт дома — фото 55"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wqOsf7RMVKfwJJK1JZ-fDcz87G-WYeKt.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wqOsf7RMVKfwJJK1JZ-fDcz87G-WYeKt.webp",
-        "alt": "Ремонт дома — фото 56"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1s1VAO9C8LEgXjK9Tnm9PqAJ01viCAXh.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1s1VAO9C8LEgXjK9Tnm9PqAJ01viCAXh.webp",
-        "alt": "Ремонт дома — фото 57"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1y-eNiUVLQhJexo2Mqb5UcZ7mnL5UPPbr.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1y-eNiUVLQhJexo2Mqb5UcZ7mnL5UPPbr.webp",
-        "alt": "Ремонт дома — фото 58"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wyH7cbu6q4HFnyZzjNRwZLWXuJO86X1j.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wyH7cbu6q4HFnyZzjNRwZLWXuJO86X1j.webp",
-        "alt": "Ремонт дома — фото 59"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10KjUgAzAPM3NOIGd8Wkb8EGvpgQmmihH.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10KjUgAzAPM3NOIGd8Wkb8EGvpgQmmihH.webp",
-        "alt": "Ремонт дома — фото 60"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10Su5RvfLCvY00wzjE1VPqpT6kK7oY423.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10Su5RvfLCvY00wzjE1VPqpT6kK7oY423.webp",
-        "alt": "Ремонт дома — фото 61"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UF8czb7KO7uFggbxqGN0dtMnizYqm7zn.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UF8czb7KO7uFggbxqGN0dtMnizYqm7zn.webp",
-        "alt": "Ремонт дома — фото 62"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1_sLjjZ1IkHpUefnUoU7NeTbIr1wiQ6we.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1_sLjjZ1IkHpUefnUoU7NeTbIr1wiQ6we.webp",
-        "alt": "Ремонт дома — фото 63"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1M2ZntJ4wDqswsg2OM1vsFtHKrAu-SM1Y.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1M2ZntJ4wDqswsg2OM1vsFtHKrAu-SM1Y.webp",
-        "alt": "Ремонт дома — фото 64"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1LFipc5k40PHnpo4UUP7njIxGhfr6_pgR.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1LFipc5k40PHnpo4UUP7njIxGhfr6_pgR.webp",
-        "alt": "Ремонт дома — фото 65"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1aBLPRZ8-GEw9H49ByqlGurgj-v9l0ZxI.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1aBLPRZ8-GEw9H49ByqlGurgj-v9l0ZxI.webp",
-        "alt": "Ремонт дома — фото 66"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1D9zOzD-EbFx4meh8KtWYzmHbT1n7O7Y0.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1D9zOzD-EbFx4meh8KtWYzmHbT1n7O7Y0.webp",
-        "alt": "Ремонт дома — фото 67"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UdpFe1H7A8COD1NYi6Bl8TNuLLRD5IM2.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UdpFe1H7A8COD1NYi6Bl8TNuLLRD5IM2.webp",
-        "alt": "Ремонт дома — фото 68"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1JRc8CCqM9mIcg4DZRGBI9SC3Z-jem_hP.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1JRc8CCqM9mIcg4DZRGBI9SC3Z-jem_hP.webp",
-        "alt": "Ремонт дома — фото 69"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1X0iOkbJFvd_QFUQ_XWhc0jwJ4Z_8O0Wo.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1X0iOkbJFvd_QFUQ_XWhc0jwJ4Z_8O0Wo.webp",
-        "alt": "Ремонт дома — фото 70"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1F_iztQinyOmDZEDpp-AAPolDlRBJ9QOe.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1F_iztQinyOmDZEDpp-AAPolDlRBJ9QOe.webp",
-        "alt": "Ремонт дома — фото 71"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-13BVot8m1snVQPsHmUrPsAdb5z-m7yEtp.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-13BVot8m1snVQPsHmUrPsAdb5z-m7yEtp.webp",
-        "alt": "Ремонт дома — фото 72"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1bYRXjQ5s5AKgYvKq3lu0v8ssCiAkp6f5.webp",
-        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1bYRXjQ5s5AKgYvKq3lu0v8ssCiAkp6f5.webp",
-        "alt": "Ремонт дома — фото 73"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1w91eqJmCSoq13ei73LU2-YvKSPVrHRgX.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1w91eqJmCSoq13ei73LU2-YvKSPVrHRgX.webp",
-        "alt": "Ремонт дома — фото 74"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-16u6SEYkEdN3EwJ-gpSSBTgtZVyMl3pms.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-16u6SEYkEdN3EwJ-gpSSBTgtZVyMl3pms.webp",
-        "alt": "Ремонт дома — фото 75"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1xjYgwAd6HVLBkFHDj-uQZt2GDf2SOtaQ.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1xjYgwAd6HVLBkFHDj-uQZt2GDf2SOtaQ.webp",
-        "alt": "Ремонт дома — фото 76"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-12xcKuG0DtiJaXDrJVZEvXRIUzh6rAuyq.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-12xcKuG0DtiJaXDrJVZEvXRIUzh6rAuyq.webp",
-        "alt": "Ремонт дома — фото 77"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1nvWiO3RtFhZgxcQVm-xWRAK0uprtfUHq.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1nvWiO3RtFhZgxcQVm-xWRAK0uprtfUHq.webp",
-        "alt": "Ремонт дома — фото 78"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1ZfXYul4X7BCMyl1uhqZWkWXG9ciaxLxl.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1ZfXYul4X7BCMyl1uhqZWkWXG9ciaxLxl.webp",
-        "alt": "Ремонт дома — фото 79"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1EPtHPk-Rp9_5--AFgLLU4O8TRdSM5ok0.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1EPtHPk-Rp9_5--AFgLLU4O8TRdSM5ok0.webp",
-        "alt": "Ремонт дома — фото 80"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1TZZ_1-iZBu5sdnZVnZ2hdjGe9GFb5pj0.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1TZZ_1-iZBu5sdnZVnZ2hdjGe9GFb5pj0.webp",
-        "alt": "Ремонт дома — фото 81"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1l3e7T-3mNPds_GPYWY7v2a_hJy5FnwJl.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1l3e7T-3mNPds_GPYWY7v2a_hJy5FnwJl.webp",
-        "alt": "Ремонт дома — фото 82"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-14ePhL9gCD3QSWXKinHpz3V8AIFK-z4lJ.webp",
-        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-14ePhL9gCD3QSWXKinHpz3V8AIFK-z4lJ.webp",
-        "alt": "Ремонт дома — фото 83"
-      }
-    ]
-  },
-  {
     "title": "инженерные коммуникации",
     "images": [
       {
@@ -1910,6 +1490,151 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
+    "title": "Ремонт дома",
+    "images": [
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wqOsf7RMVKfwJJK1JZ-fDcz87G-WYeKt.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wqOsf7RMVKfwJJK1JZ-fDcz87G-WYeKt.webp",
+        "alt": "Ремонт дома — фото 1"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1s1VAO9C8LEgXjK9Tnm9PqAJ01viCAXh.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1s1VAO9C8LEgXjK9Tnm9PqAJ01viCAXh.webp",
+        "alt": "Ремонт дома — фото 2"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1y-eNiUVLQhJexo2Mqb5UcZ7mnL5UPPbr.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1y-eNiUVLQhJexo2Mqb5UcZ7mnL5UPPbr.webp",
+        "alt": "Ремонт дома — фото 3"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wyH7cbu6q4HFnyZzjNRwZLWXuJO86X1j.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1wyH7cbu6q4HFnyZzjNRwZLWXuJO86X1j.webp",
+        "alt": "Ремонт дома — фото 4"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10KjUgAzAPM3NOIGd8Wkb8EGvpgQmmihH.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10KjUgAzAPM3NOIGd8Wkb8EGvpgQmmihH.webp",
+        "alt": "Ремонт дома — фото 5"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10Su5RvfLCvY00wzjE1VPqpT6kK7oY423.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-10Su5RvfLCvY00wzjE1VPqpT6kK7oY423.webp",
+        "alt": "Ремонт дома — фото 6"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UF8czb7KO7uFggbxqGN0dtMnizYqm7zn.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UF8czb7KO7uFggbxqGN0dtMnizYqm7zn.webp",
+        "alt": "Ремонт дома — фото 7"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1_sLjjZ1IkHpUefnUoU7NeTbIr1wiQ6we.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1_sLjjZ1IkHpUefnUoU7NeTbIr1wiQ6we.webp",
+        "alt": "Ремонт дома — фото 8"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1M2ZntJ4wDqswsg2OM1vsFtHKrAu-SM1Y.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1M2ZntJ4wDqswsg2OM1vsFtHKrAu-SM1Y.webp",
+        "alt": "Ремонт дома — фото 9"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1LFipc5k40PHnpo4UUP7njIxGhfr6_pgR.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1LFipc5k40PHnpo4UUP7njIxGhfr6_pgR.webp",
+        "alt": "Ремонт дома — фото 10"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1aBLPRZ8-GEw9H49ByqlGurgj-v9l0ZxI.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1aBLPRZ8-GEw9H49ByqlGurgj-v9l0ZxI.webp",
+        "alt": "Ремонт дома — фото 11"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1D9zOzD-EbFx4meh8KtWYzmHbT1n7O7Y0.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1D9zOzD-EbFx4meh8KtWYzmHbT1n7O7Y0.webp",
+        "alt": "Ремонт дома — фото 12"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UdpFe1H7A8COD1NYi6Bl8TNuLLRD5IM2.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1UdpFe1H7A8COD1NYi6Bl8TNuLLRD5IM2.webp",
+        "alt": "Ремонт дома — фото 13"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1JRc8CCqM9mIcg4DZRGBI9SC3Z-jem_hP.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1JRc8CCqM9mIcg4DZRGBI9SC3Z-jem_hP.webp",
+        "alt": "Ремонт дома — фото 14"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1X0iOkbJFvd_QFUQ_XWhc0jwJ4Z_8O0Wo.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1X0iOkbJFvd_QFUQ_XWhc0jwJ4Z_8O0Wo.webp",
+        "alt": "Ремонт дома — фото 15"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1F_iztQinyOmDZEDpp-AAPolDlRBJ9QOe.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1F_iztQinyOmDZEDpp-AAPolDlRBJ9QOe.webp",
+        "alt": "Ремонт дома — фото 16"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-13BVot8m1snVQPsHmUrPsAdb5z-m7yEtp.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-13BVot8m1snVQPsHmUrPsAdb5z-m7yEtp.webp",
+        "alt": "Ремонт дома — фото 17"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1bYRXjQ5s5AKgYvKq3lu0v8ssCiAkp6f5.webp",
+        "full": "assets/images/drive/full/1RtFL9yxjErccSdWuG4ljJ-jUtDl2wLKY-1bYRXjQ5s5AKgYvKq3lu0v8ssCiAkp6f5.webp",
+        "alt": "Ремонт дома — фото 18"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1w91eqJmCSoq13ei73LU2-YvKSPVrHRgX.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1w91eqJmCSoq13ei73LU2-YvKSPVrHRgX.webp",
+        "alt": "Ремонт дома — фото 19"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-16u6SEYkEdN3EwJ-gpSSBTgtZVyMl3pms.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-16u6SEYkEdN3EwJ-gpSSBTgtZVyMl3pms.webp",
+        "alt": "Ремонт дома — фото 20"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1xjYgwAd6HVLBkFHDj-uQZt2GDf2SOtaQ.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1xjYgwAd6HVLBkFHDj-uQZt2GDf2SOtaQ.webp",
+        "alt": "Ремонт дома — фото 21"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-12xcKuG0DtiJaXDrJVZEvXRIUzh6rAuyq.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-12xcKuG0DtiJaXDrJVZEvXRIUzh6rAuyq.webp",
+        "alt": "Ремонт дома — фото 22"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1nvWiO3RtFhZgxcQVm-xWRAK0uprtfUHq.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1nvWiO3RtFhZgxcQVm-xWRAK0uprtfUHq.webp",
+        "alt": "Ремонт дома — фото 23"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1ZfXYul4X7BCMyl1uhqZWkWXG9ciaxLxl.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1ZfXYul4X7BCMyl1uhqZWkWXG9ciaxLxl.webp",
+        "alt": "Ремонт дома — фото 24"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1EPtHPk-Rp9_5--AFgLLU4O8TRdSM5ok0.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1EPtHPk-Rp9_5--AFgLLU4O8TRdSM5ok0.webp",
+        "alt": "Ремонт дома — фото 25"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1TZZ_1-iZBu5sdnZVnZ2hdjGe9GFb5pj0.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1TZZ_1-iZBu5sdnZVnZ2hdjGe9GFb5pj0.webp",
+        "alt": "Ремонт дома — фото 26"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1l3e7T-3mNPds_GPYWY7v2a_hJy5FnwJl.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-1l3e7T-3mNPds_GPYWY7v2a_hJy5FnwJl.webp",
+        "alt": "Ремонт дома — фото 27"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-14ePhL9gCD3QSWXKinHpz3V8AIFK-z4lJ.webp",
+        "full": "assets/images/drive/full/1O7qO2C6Tv_5i7gkTGBqTSC9D4C08Yo6q-14ePhL9gCD3QSWXKinHpz3V8AIFK-z4lJ.webp",
+        "alt": "Ремонт дома — фото 28"
+      }
+    ]
+  },
+  {
     "title": "прочие работы",
     "images": [
       {
@@ -1936,26 +1661,6 @@ window.MAX_DRIVE_PROJECTS = [
         "thumb": "assets/images/drive/thumbs/1LgGTOFOz6IyB_YTC2DiwaIvk5Dts4kDj-1Xzr54IldIjiOFTmS2VkB5adT6749CjNl.webp",
         "full": "assets/images/drive/full/1LgGTOFOz6IyB_YTC2DiwaIvk5Dts4kDj-1Xzr54IldIjiOFTmS2VkB5adT6749CjNl.webp",
         "alt": "прочие работы — фото 5"
-      }
-    ]
-  },
-  {
-    "title": "ремонт бани после пожара",
-    "images": [
-      {
-        "thumb": "assets/images/drive/thumbs/13cxgM-K0Ch1ZMxEl3MRVX3MmG5NBaIim-1o6wZ4fRnCRSYVab5jLWeoP6CPHa6img1.webp",
-        "full": "assets/images/drive/full/13cxgM-K0Ch1ZMxEl3MRVX3MmG5NBaIim-1o6wZ4fRnCRSYVab5jLWeoP6CPHa6img1.webp",
-        "alt": "ремонт бани после пожара — фото 1"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/13cxgM-K0Ch1ZMxEl3MRVX3MmG5NBaIim-1OexhzeLZPfklc9-YgVFz6BBegtI37wsz.webp",
-        "full": "assets/images/drive/full/13cxgM-K0Ch1ZMxEl3MRVX3MmG5NBaIim-1OexhzeLZPfklc9-YgVFz6BBegtI37wsz.webp",
-        "alt": "ремонт бани после пожара — фото 2"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/13cxgM-K0Ch1ZMxEl3MRVX3MmG5NBaIim-1EsEojup2WD8Bl_QGlQez0roXCthb5s88.webp",
-        "full": "assets/images/drive/full/13cxgM-K0Ch1ZMxEl3MRVX3MmG5NBaIim-1EsEojup2WD8Bl_QGlQez0roXCthb5s88.webp",
-        "alt": "ремонт бани после пожара — фото 3"
       }
     ]
   },
@@ -2023,259 +1728,359 @@ window.MAX_DRIVE_PROJECTS = [
         "alt": "Частные дома коттеджи — фото 1"
       },
       {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1lg1CKrV6EQK_Z3tvqRlmcm_MK0mH7DXq.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1lg1CKrV6EQK_Z3tvqRlmcm_MK0mH7DXq.webp",
+        "alt": "Частные дома коттеджи — фото 2"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1KD0uaaXenv8ljimXbZ2x0GPIPLLsRJXV.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1KD0uaaXenv8ljimXbZ2x0GPIPLLsRJXV.webp",
+        "alt": "Частные дома коттеджи — фото 3"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1IAZLYsTiZFEX88ZerW6pqdO-lvSrSGVg.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1IAZLYsTiZFEX88ZerW6pqdO-lvSrSGVg.webp",
+        "alt": "Частные дома коттеджи — фото 4"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xCxEZPY2MLSDI25fT_Nj2fiR2LwT2qpM.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xCxEZPY2MLSDI25fT_Nj2fiR2LwT2qpM.webp",
+        "alt": "Частные дома коттеджи — фото 5"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1OwwGrFiJqOkcO6EAb--S80wWrg3b2Ffc.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1OwwGrFiJqOkcO6EAb--S80wWrg3b2Ffc.webp",
+        "alt": "Частные дома коттеджи — фото 6"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-109jEI4-NweoZEEmUeZg4ga_hiVCIdMAO.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-109jEI4-NweoZEEmUeZg4ga_hiVCIdMAO.webp",
+        "alt": "Частные дома коттеджи — фото 7"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-19XpDN7vAcI38Cq9E-2poVGLxtYwBbP94.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-19XpDN7vAcI38Cq9E-2poVGLxtYwBbP94.webp",
+        "alt": "Частные дома коттеджи — фото 8"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-14M1Qq6hBaXS1bH1JaE9CNfuFtleF3Zj9.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-14M1Qq6hBaXS1bH1JaE9CNfuFtleF3Zj9.webp",
+        "alt": "Частные дома коттеджи — фото 9"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1vmaYa-m3Xf1S1OgjTpI-mAqqozKNXd8j.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1vmaYa-m3Xf1S1OgjTpI-mAqqozKNXd8j.webp",
+        "alt": "Частные дома коттеджи — фото 10"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1my2Se-f5X64pHLXD2FSMXYEo_ahJjkel.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1my2Se-f5X64pHLXD2FSMXYEo_ahJjkel.webp",
+        "alt": "Частные дома коттеджи — фото 11"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1hEbgHE3zTQEDhHoT1FYP66hy77z3s5o0.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1hEbgHE3zTQEDhHoT1FYP66hy77z3s5o0.webp",
+        "alt": "Частные дома коттеджи — фото 12"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1KZn4YPWTLOqPSgLOSRgzlLKTsSkip1Fd.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1KZn4YPWTLOqPSgLOSRgzlLKTsSkip1Fd.webp",
+        "alt": "Частные дома коттеджи — фото 13"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1P7V7aLz282ocMNNI8APTpVfrJ_Vo9tQk.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1P7V7aLz282ocMNNI8APTpVfrJ_Vo9tQk.webp",
+        "alt": "Частные дома коттеджи — фото 14"
+      },
+      {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1RWZcRvWVW30WN-n5fn5-NVNMdoWyLM0H.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1RWZcRvWVW30WN-n5fn5-NVNMdoWyLM0H.webp",
-        "alt": "Частные дома коттеджи — фото 2"
+        "alt": "Частные дома коттеджи — фото 15"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-13rzY5s2zkM30rfMuCsZ5_ZT1j1fh0Pqi.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-13rzY5s2zkM30rfMuCsZ5_ZT1j1fh0Pqi.webp",
-        "alt": "Частные дома коттеджи — фото 3"
+        "alt": "Частные дома коттеджи — фото 16"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1ST48v8r4JyCk8Fq2uAVWpn8WV5J1WFM6.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1ST48v8r4JyCk8Fq2uAVWpn8WV5J1WFM6.webp",
-        "alt": "Частные дома коттеджи — фото 4"
+        "alt": "Частные дома коттеджи — фото 17"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1JSm3fDeCzRyi-Vcia1UM9cSGry7t5K3X.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1JSm3fDeCzRyi-Vcia1UM9cSGry7t5K3X.webp",
-        "alt": "Частные дома коттеджи — фото 5"
+        "alt": "Частные дома коттеджи — фото 18"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1o6099q2IgoYkRMwmRU0MeGhTPnl9KmSe.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1o6099q2IgoYkRMwmRU0MeGhTPnl9KmSe.webp",
-        "alt": "Частные дома коттеджи — фото 6"
+        "alt": "Частные дома коттеджи — фото 19"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1GtaPQSwHA2Q6w6gueo9Hyj-HCVd1MfRU.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1GtaPQSwHA2Q6w6gueo9Hyj-HCVd1MfRU.webp",
-        "alt": "Частные дома коттеджи — фото 7"
+        "alt": "Частные дома коттеджи — фото 20"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1eLqjv9M0IonXFUJIr9PUXIdACZQeVIAk.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1eLqjv9M0IonXFUJIr9PUXIdACZQeVIAk.webp",
-        "alt": "Частные дома коттеджи — фото 8"
+        "alt": "Частные дома коттеджи — фото 21"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1A47XZWzwdMp_dW_DTBLMumXOXPe7Fo1X.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1A47XZWzwdMp_dW_DTBLMumXOXPe7Fo1X.webp",
-        "alt": "Частные дома коттеджи — фото 9"
+        "alt": "Частные дома коттеджи — фото 22"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1sT-9fy0Lxo2UgAfgWPkLO4BMvoHHlNDW.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1sT-9fy0Lxo2UgAfgWPkLO4BMvoHHlNDW.webp",
-        "alt": "Частные дома коттеджи — фото 10"
+        "alt": "Частные дома коттеджи — фото 23"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1JHQVvkHvM8ihNcyBD74lkVMm_cKSVcjc.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1JHQVvkHvM8ihNcyBD74lkVMm_cKSVcjc.webp",
+        "alt": "Частные дома коттеджи — фото 24"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1SC4nkf_fwbcQkNaabsbyXm0s38h2aZ_y.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1SC4nkf_fwbcQkNaabsbyXm0s38h2aZ_y.webp",
-        "alt": "Частные дома коттеджи — фото 11"
+        "alt": "Частные дома коттеджи — фото 25"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1ZEFJRGXVwidhSk-kElD4BSke1EmtVSpi.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1ZEFJRGXVwidhSk-kElD4BSke1EmtVSpi.webp",
-        "alt": "Частные дома коттеджи — фото 12"
+        "alt": "Частные дома коттеджи — фото 26"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1ag-Xm3BlMrYrT32_xngOuZFVwsK_GkOR.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1ag-Xm3BlMrYrT32_xngOuZFVwsK_GkOR.webp",
+        "alt": "Частные дома коттеджи — фото 27"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1oIMgiHBZPeIFi4n147y4HVqQMdcxwQQB.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1oIMgiHBZPeIFi4n147y4HVqQMdcxwQQB.webp",
-        "alt": "Частные дома коттеджи — фото 13"
+        "alt": "Частные дома коттеджи — фото 28"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1anINS4SjBH_V4H7jcNjI4Qj52qcuS8jS.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1anINS4SjBH_V4H7jcNjI4Qj52qcuS8jS.webp",
-        "alt": "Частные дома коттеджи — фото 14"
+        "alt": "Частные дома коттеджи — фото 29"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1N4dftCIQ-mNyvjr_3-LPnbzpd5HgdeAy.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1N4dftCIQ-mNyvjr_3-LPnbzpd5HgdeAy.webp",
-        "alt": "Частные дома коттеджи — фото 15"
+        "alt": "Частные дома коттеджи — фото 30"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1L9owxZe5OKmScBCth2HaCujiCX88a_hp.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1L9owxZe5OKmScBCth2HaCujiCX88a_hp.webp",
-        "alt": "Частные дома коттеджи — фото 16"
+        "alt": "Частные дома коттеджи — фото 31"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1c7LTZAXjozx4kASXOoyNgiTU0FGXY_fg.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1c7LTZAXjozx4kASXOoyNgiTU0FGXY_fg.webp",
-        "alt": "Частные дома коттеджи — фото 17"
+        "alt": "Частные дома коттеджи — фото 32"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1lb0X1d6Pp9yG1QEuYRvB2N9eK0wnXjY_.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1lb0X1d6Pp9yG1QEuYRvB2N9eK0wnXjY_.webp",
-        "alt": "Частные дома коттеджи — фото 18"
+        "alt": "Частные дома коттеджи — фото 33"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Ls_QKeR4JHlOrKrdOgTvTrpgULmg34Ie.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Ls_QKeR4JHlOrKrdOgTvTrpgULmg34Ie.webp",
+        "alt": "Частные дома коттеджи — фото 34"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1leYHZM0QDpUtQBgYDErd498FHSlCSdt2.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1leYHZM0QDpUtQBgYDErd498FHSlCSdt2.webp",
+        "alt": "Частные дома коттеджи — фото 35"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-14JwAYUMh4Jkzx1A3PlWWvKPjwI62LCFg.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-14JwAYUMh4Jkzx1A3PlWWvKPjwI62LCFg.webp",
+        "alt": "Частные дома коттеджи — фото 36"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1iL17Gt8HuQd-tyrYpEGu5sz0tOGF2wOa.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1iL17Gt8HuQd-tyrYpEGu5sz0tOGF2wOa.webp",
-        "alt": "Частные дома коттеджи — фото 19"
+        "alt": "Частные дома коттеджи — фото 37"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xLQrpn68-ydA-_v13nTQDUGCJdwlA3oY.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xLQrpn68-ydA-_v13nTQDUGCJdwlA3oY.webp",
-        "alt": "Частные дома коттеджи — фото 20"
+        "alt": "Частные дома коттеджи — фото 38"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1vHQ6IYO5nAwl8mSTFV4U8D83cM0iouQa.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1vHQ6IYO5nAwl8mSTFV4U8D83cM0iouQa.webp",
-        "alt": "Частные дома коттеджи — фото 21"
+        "alt": "Частные дома коттеджи — фото 39"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1l5Ar3fuzc8v9K1wAaI_zTZHPkduJPcgN.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1l5Ar3fuzc8v9K1wAaI_zTZHPkduJPcgN.webp",
-        "alt": "Частные дома коттеджи — фото 22"
+        "alt": "Частные дома коттеджи — фото 40"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1D_evbidOhKxkK4UleHd128DvhsG3Ygai.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1D_evbidOhKxkK4UleHd128DvhsG3Ygai.webp",
-        "alt": "Частные дома коттеджи — фото 23"
+        "alt": "Частные дома коттеджи — фото 41"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1wJpsoaSb5DKoHaDJodN4JMevolT88_TQ.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1wJpsoaSb5DKoHaDJodN4JMevolT88_TQ.webp",
-        "alt": "Частные дома коттеджи — фото 24"
+        "alt": "Частные дома коттеджи — фото 42"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Q3Nh_x0LnZ53iW3EaKkbJzo6yJcik4h0.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Q3Nh_x0LnZ53iW3EaKkbJzo6yJcik4h0.webp",
-        "alt": "Частные дома коттеджи — фото 25"
+        "alt": "Частные дома коттеджи — фото 43"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1JgeePCt7m0A0iyqbkfhhyv_mAxEJf9o9.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1JgeePCt7m0A0iyqbkfhhyv_mAxEJf9o9.webp",
-        "alt": "Частные дома коттеджи — фото 26"
+        "alt": "Частные дома коттеджи — фото 44"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1RI-aaBFiSMakqV9u5-kmXHGi_fcvjwmk.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1RI-aaBFiSMakqV9u5-kmXHGi_fcvjwmk.webp",
-        "alt": "Частные дома коттеджи — фото 27"
+        "alt": "Частные дома коттеджи — фото 45"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-15T4zs9zZdIASfT419igjIHm3fSDrMN5R.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-15T4zs9zZdIASfT419igjIHm3fSDrMN5R.webp",
-        "alt": "Частные дома коттеджи — фото 28"
+        "alt": "Частные дома коттеджи — фото 46"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-15xhj_vzRgHuGJLhGBi4cNMsqlv3y_18r.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-15xhj_vzRgHuGJLhGBi4cNMsqlv3y_18r.webp",
-        "alt": "Частные дома коттеджи — фото 29"
+        "alt": "Частные дома коттеджи — фото 47"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Sv4BxbkGPK9AFBP7RW6OKMqLvW60mFnK.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Sv4BxbkGPK9AFBP7RW6OKMqLvW60mFnK.webp",
-        "alt": "Частные дома коттеджи — фото 30"
+        "alt": "Частные дома коттеджи — фото 48"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1vZ0_zJzVwRxYzGmzWZNydJjVAFkZGwkE.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1vZ0_zJzVwRxYzGmzWZNydJjVAFkZGwkE.webp",
-        "alt": "Частные дома коттеджи — фото 31"
+        "alt": "Частные дома коттеджи — фото 49"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-14wOYiaEBT_3QLydcmqMALqjvP5pQRVQC.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-14wOYiaEBT_3QLydcmqMALqjvP5pQRVQC.webp",
-        "alt": "Частные дома коттеджи — фото 32"
+        "alt": "Частные дома коттеджи — фото 50"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-19tGnUI-PuZBglWj1ZvozaH0DpH4jT0Bd.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-19tGnUI-PuZBglWj1ZvozaH0DpH4jT0Bd.webp",
-        "alt": "Частные дома коттеджи — фото 33"
+        "alt": "Частные дома коттеджи — фото 51"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1zkL8SKVI2i1uOFXwr-O1UzIRnWXdwSIY.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1zkL8SKVI2i1uOFXwr-O1UzIRnWXdwSIY.webp",
-        "alt": "Частные дома коттеджи — фото 34"
+        "alt": "Частные дома коттеджи — фото 52"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1RLefNWB7J8g5WzqW4C8eMILhlEezYPTs.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1RLefNWB7J8g5WzqW4C8eMILhlEezYPTs.webp",
-        "alt": "Частные дома коттеджи — фото 35"
+        "alt": "Частные дома коттеджи — фото 53"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xsjOBJrgktuDyU-QV1-TPVONdoKUTHFU.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xsjOBJrgktuDyU-QV1-TPVONdoKUTHFU.webp",
-        "alt": "Частные дома коттеджи — фото 36"
+        "alt": "Частные дома коттеджи — фото 54"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-10NrvCLvkr7PONFyIysxaGOdMXe6PoA3y.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-10NrvCLvkr7PONFyIysxaGOdMXe6PoA3y.webp",
-        "alt": "Частные дома коттеджи — фото 37"
+        "alt": "Частные дома коттеджи — фото 55"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1SEe7cdGz3QnHxPY03rE8Z9ljUGPBY0Zc.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1SEe7cdGz3QnHxPY03rE8Z9ljUGPBY0Zc.webp",
-        "alt": "Частные дома коттеджи — фото 38"
+        "alt": "Частные дома коттеджи — фото 56"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-17ubbRFiXDWRX8aptH2_4PbBWOqtV3Em9.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-17ubbRFiXDWRX8aptH2_4PbBWOqtV3Em9.webp",
-        "alt": "Частные дома коттеджи — фото 39"
+        "alt": "Частные дома коттеджи — фото 57"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1P5CfdVuIFglIseoC4ZAiu00DnY_KXKEI.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1P5CfdVuIFglIseoC4ZAiu00DnY_KXKEI.webp",
-        "alt": "Частные дома коттеджи — фото 40"
+        "alt": "Частные дома коттеджи — фото 58"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Kznz8p5YT9F0SxztSlJz9OoR13Np0cUr.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Kznz8p5YT9F0SxztSlJz9OoR13Np0cUr.webp",
-        "alt": "Частные дома коттеджи — фото 41"
+        "alt": "Частные дома коттеджи — фото 59"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-142pHIrqVl46CIuTWAywZrMbnuXr4E3h.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-142pHIrqVl46CIuTWAywZrMbnuXr4E3h.webp",
-        "alt": "Частные дома коттеджи — фото 42"
+        "alt": "Частные дома коттеджи — фото 60"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xkrHcf-9yInAx48G7rBVFc0f-bqAtZ4Z.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1xkrHcf-9yInAx48G7rBVFc0f-bqAtZ4Z.webp",
-        "alt": "Частные дома коттеджи — фото 43"
+        "alt": "Частные дома коттеджи — фото 61"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1tWsXwEvDO0CYe0qHs-ojGAdkZYwZ070_.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1tWsXwEvDO0CYe0qHs-ojGAdkZYwZ070_.webp",
+        "alt": "Частные дома коттеджи — фото 62"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Ld5l_vBsnEE2Sa17JXxN8Ky-akp8IEQh.webp",
+        "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1Ld5l_vBsnEE2Sa17JXxN8Ky-akp8IEQh.webp",
+        "alt": "Частные дома коттеджи — фото 63"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-13qI_K5dri5DnW4GAh7ADgCt7FqJVLzDJ.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-13qI_K5dri5DnW4GAh7ADgCt7FqJVLzDJ.webp",
-        "alt": "Частные дома коттеджи — фото 44"
+        "alt": "Частные дома коттеджи — фото 64"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1-3_lp2-KYDtk10RyZjgm-z8f9TyUjJNA.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1-3_lp2-KYDtk10RyZjgm-z8f9TyUjJNA.webp",
-        "alt": "Частные дома коттеджи — фото 45"
+        "alt": "Частные дома коттеджи — фото 65"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1BQf0eGN_GruLJv6-YijF9k8Oca61dRsZ.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1BQf0eGN_GruLJv6-YijF9k8Oca61dRsZ.webp",
-        "alt": "Частные дома коттеджи — фото 46"
+        "alt": "Частные дома коттеджи — фото 66"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1kgSXEHfxlBNjIBfha42O2PCUo2x-L2Uo.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1kgSXEHfxlBNjIBfha42O2PCUo2x-L2Uo.webp",
-        "alt": "Частные дома коттеджи — фото 47"
+        "alt": "Частные дома коттеджи — фото 67"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1WiN6ubYoW_igfvWkvlNmCxd5iXGVm9hu.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1WiN6ubYoW_igfvWkvlNmCxd5iXGVm9hu.webp",
-        "alt": "Частные дома коттеджи — фото 48"
+        "alt": "Частные дома коттеджи — фото 68"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1e_b2Lye_dAQHSxZMfc54m-9Hn7_8xd1W.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1e_b2Lye_dAQHSxZMfc54m-9Hn7_8xd1W.webp",
-        "alt": "Частные дома коттеджи — фото 49"
+        "alt": "Частные дома коттеджи — фото 69"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1hvfcLZLGXekOnbUzym9R9btoxHl93CuO.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1hvfcLZLGXekOnbUzym9R9btoxHl93CuO.webp",
-        "alt": "Частные дома коттеджи — фото 50"
+        "alt": "Частные дома коттеджи — фото 70"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-19tWPcbgzI-3Mz9AvV-kLpmh6-aH-uFmY.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-19tWPcbgzI-3Mz9AvV-kLpmh6-aH-uFmY.webp",
-        "alt": "Частные дома коттеджи — фото 51"
+        "alt": "Частные дома коттеджи — фото 71"
       },
       {
         "thumb": "assets/images/drive/thumbs/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1x-RknmAfQScaBsn1MpXShDExiHignlxE.webp",
         "full": "assets/images/drive/full/1SWXPe7eW-4CoTw5_Wk4UZ3DgwDmPjVbY-1x-RknmAfQScaBsn1MpXShDExiHignlxE.webp",
-        "alt": "Частные дома коттеджи — фото 52"
+        "alt": "Частные дома коттеджи — фото 72"
       }
     ]
   },
