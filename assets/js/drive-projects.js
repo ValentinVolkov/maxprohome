@@ -70,511 +70,6 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Photos",
-    "images": [
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1rwadwO8p36rMnbnSHHdFdhhxqCRlApWE.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1rwadwO8p36rMnbnSHHdFdhhxqCRlApWE.webp",
-        "alt": "Photos — фото 1"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1jphh4fsQMLhc433J2bClVWdZw3taxOAp.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1jphh4fsQMLhc433J2bClVWdZw3taxOAp.webp",
-        "alt": "Photos — фото 2"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-19yzKRRiQ92ObxuR1QlgeyKZNTV_1-Mp4.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-19yzKRRiQ92ObxuR1QlgeyKZNTV_1-Mp4.webp",
-        "alt": "Photos — фото 3"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1r3BBJw4Epm51cPs6jv5FY34qmnwqOaEk.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1r3BBJw4Epm51cPs6jv5FY34qmnwqOaEk.webp",
-        "alt": "Photos — фото 4"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1wfHQcbnuB-0MylFErhAB3KhdOtn1M_zK.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1wfHQcbnuB-0MylFErhAB3KhdOtn1M_zK.webp",
-        "alt": "Photos — фото 5"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1DZ7FPilkgW1g1hBae-4dlK6C6jPYJMUY.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1DZ7FPilkgW1g1hBae-4dlK6C6jPYJMUY.webp",
-        "alt": "Photos — фото 6"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1farNUptyM6DqmgOTuhrvCMB6F8gGc-_5.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1farNUptyM6DqmgOTuhrvCMB6F8gGc-_5.webp",
-        "alt": "Photos — фото 7"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1gyBitjzF9JFxanYjFHNmVyEe6xhfLQcH.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1gyBitjzF9JFxanYjFHNmVyEe6xhfLQcH.webp",
-        "alt": "Photos — фото 8"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Qw9wxXIEs3oQQDtSGl3Y7ogbSsaZqkjv.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Qw9wxXIEs3oQQDtSGl3Y7ogbSsaZqkjv.webp",
-        "alt": "Photos — фото 9"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1qnFoyS__Jb8PJz3SGsgISQSfLxxt_fzX.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1qnFoyS__Jb8PJz3SGsgISQSfLxxt_fzX.webp",
-        "alt": "Photos — фото 10"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1tOtUQIBGt-SMj8a647ECujcTxjYectQv.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1tOtUQIBGt-SMj8a647ECujcTxjYectQv.webp",
-        "alt": "Photos — фото 11"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1sTucQYIE2Omc8QYnCLPia2eXr-5jTiQi.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1sTucQYIE2Omc8QYnCLPia2eXr-5jTiQi.webp",
-        "alt": "Photos — фото 12"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1oRpj1sNGsWG4czQrf_qPJk48caoZjW_r.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1oRpj1sNGsWG4czQrf_qPJk48caoZjW_r.webp",
-        "alt": "Photos — фото 13"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1nm74Z_fyM28S_BxAM7WQfCqIxx1Y6X7S.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1nm74Z_fyM28S_BxAM7WQfCqIxx1Y6X7S.webp",
-        "alt": "Photos — фото 14"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-13xjBpz7X5K6FnE2yf_AeZ0ZRJf_dZ6-b.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-13xjBpz7X5K6FnE2yf_AeZ0ZRJf_dZ6-b.webp",
-        "alt": "Photos — фото 15"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1W1H2xFHlix_a6UmzoXwC3XIVmaqENns7.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1W1H2xFHlix_a6UmzoXwC3XIVmaqENns7.webp",
-        "alt": "Photos — фото 16"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-14o6_neR0uTqYyPuY9KPHRtLn7mit4gkr.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-14o6_neR0uTqYyPuY9KPHRtLn7mit4gkr.webp",
-        "alt": "Photos — фото 17"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1bNi2hqIKrb8yhHyLQ2O8hsH11TR6KVlE.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1bNi2hqIKrb8yhHyLQ2O8hsH11TR6KVlE.webp",
-        "alt": "Photos — фото 18"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1cbaW08cPsuXZLlPvU_0gqKJ3BcHvTNvW.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1cbaW08cPsuXZLlPvU_0gqKJ3BcHvTNvW.webp",
-        "alt": "Photos — фото 19"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1dfXKMBbtAVVpkxbIcj4wJDFIU4ncxbnX.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1dfXKMBbtAVVpkxbIcj4wJDFIU4ncxbnX.webp",
-        "alt": "Photos — фото 20"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1O5k23yrLm7_tVZ3XcISN4lMiUMvZhyWl.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1O5k23yrLm7_tVZ3XcISN4lMiUMvZhyWl.webp",
-        "alt": "Photos — фото 21"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Mpe-kVNcGMj9FQ0psnLBZO_NkOTurJN.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Mpe-kVNcGMj9FQ0psnLBZO_NkOTurJN.webp",
-        "alt": "Photos — фото 22"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1RX2OmgqYlY4e-CWyYqdkdpbmrSVg71Kt.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1RX2OmgqYlY4e-CWyYqdkdpbmrSVg71Kt.webp",
-        "alt": "Photos — фото 23"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1oM0Jy5PQOmWTXwMdgtFuj1fLoGsSCX-6.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1oM0Jy5PQOmWTXwMdgtFuj1fLoGsSCX-6.webp",
-        "alt": "Photos — фото 24"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1NONoAVPbx87MqQpGGEEQhnC5Tj-p2K3v.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1NONoAVPbx87MqQpGGEEQhnC5Tj-p2K3v.webp",
-        "alt": "Photos — фото 25"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1jXtP0ctsHOmTfkHSt5_5P3S37UVh94yO.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1jXtP0ctsHOmTfkHSt5_5P3S37UVh94yO.webp",
-        "alt": "Photos — фото 26"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-16luvdm43jZM-m_j_0GMPvomVedO4HEJj.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-16luvdm43jZM-m_j_0GMPvomVedO4HEJj.webp",
-        "alt": "Photos — фото 27"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1YRZF7Qt9W_XmJITZXP4xQxfmJPx1fA9Q.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1YRZF7Qt9W_XmJITZXP4xQxfmJPx1fA9Q.webp",
-        "alt": "Photos — фото 28"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1puZvxghmBfJTvnzLxHJ5AITs95X27W_J.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1puZvxghmBfJTvnzLxHJ5AITs95X27W_J.webp",
-        "alt": "Photos — фото 29"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1YjoOTm0upQ6PwexHlKRiELKgoqEg9waj.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1YjoOTm0upQ6PwexHlKRiELKgoqEg9waj.webp",
-        "alt": "Photos — фото 30"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1h8sPjEIkuBSk4dSX7EhatT8g7a15yVXO.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1h8sPjEIkuBSk4dSX7EhatT8g7a15yVXO.webp",
-        "alt": "Photos — фото 31"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-16T834bTdx0oCwCCvdvB-5ft6bscFVEvo.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-16T834bTdx0oCwCCvdvB-5ft6bscFVEvo.webp",
-        "alt": "Photos — фото 32"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1MIOxvKaCrcIBFfJ-OwpyNxldyYJSMSAc.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1MIOxvKaCrcIBFfJ-OwpyNxldyYJSMSAc.webp",
-        "alt": "Photos — фото 33"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1xed7LnVGOkyYObJfBswolZyYrLMaXnZh.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1xed7LnVGOkyYObJfBswolZyYrLMaXnZh.webp",
-        "alt": "Photos — фото 34"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1XUKU9U7w_xgO51U_83iIEgOxnyqZGgNl.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1XUKU9U7w_xgO51U_83iIEgOxnyqZGgNl.webp",
-        "alt": "Photos — фото 35"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1dI3uf_J7kCnBcsgGokoOG9TAdA1z9Opu.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1dI3uf_J7kCnBcsgGokoOG9TAdA1z9Opu.webp",
-        "alt": "Photos — фото 36"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1-VivwyaV87XXEkV532H029eaF6vuLSWb.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1-VivwyaV87XXEkV532H029eaF6vuLSWb.webp",
-        "alt": "Photos — фото 37"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-17KM1DvQNx7k3fCO57hnv7sJH1meUJkXu.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-17KM1DvQNx7k3fCO57hnv7sJH1meUJkXu.webp",
-        "alt": "Photos — фото 38"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1RTfddSJo28kjn418jtYbXGs_1o4yXpLC.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1RTfddSJo28kjn418jtYbXGs_1o4yXpLC.webp",
-        "alt": "Photos — фото 39"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-16A34HFmuuXCekgi2uLN_zOKotx4AxbbB.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-16A34HFmuuXCekgi2uLN_zOKotx4AxbbB.webp",
-        "alt": "Photos — фото 40"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-113WiF24oEiTOmar1v_Qb0VQhNOFmb1ij.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-113WiF24oEiTOmar1v_Qb0VQhNOFmb1ij.webp",
-        "alt": "Photos — фото 41"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1fty4WMY6NuH08lp8jia6GSBK6TBpcdDE.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1fty4WMY6NuH08lp8jia6GSBK6TBpcdDE.webp",
-        "alt": "Photos — фото 42"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1QCpzchU0W3GoZMc6glhC071FqQGIPIcA.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1QCpzchU0W3GoZMc6glhC071FqQGIPIcA.webp",
-        "alt": "Photos — фото 43"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1myz922jqJ_8Bjxl6Kd9h4et2nam4nb8a.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1myz922jqJ_8Bjxl6Kd9h4et2nam4nb8a.webp",
-        "alt": "Photos — фото 44"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1cV5v8tuzUVZHqOUXk3XN9lCMsIzT6QDL.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1cV5v8tuzUVZHqOUXk3XN9lCMsIzT6QDL.webp",
-        "alt": "Photos — фото 45"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1C-D7qrHDHM6UHpL0RKX2-E3a_3uOD2pb.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1C-D7qrHDHM6UHpL0RKX2-E3a_3uOD2pb.webp",
-        "alt": "Photos — фото 46"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1eS3ufx7BE4XIx5-CWBp71jLkcsu2zosA.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1eS3ufx7BE4XIx5-CWBp71jLkcsu2zosA.webp",
-        "alt": "Photos — фото 47"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1o5krNrRy8UsYUr_Uj82N-YdQM0LCkDO9.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1o5krNrRy8UsYUr_Uj82N-YdQM0LCkDO9.webp",
-        "alt": "Photos — фото 48"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1qhPPS1PYlaM-5biKwQTTBhJpD6oricfr.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1qhPPS1PYlaM-5biKwQTTBhJpD6oricfr.webp",
-        "alt": "Photos — фото 49"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ocaAnJdA4igdFtqg74vUYpmh18bN6Zom.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ocaAnJdA4igdFtqg74vUYpmh18bN6Zom.webp",
-        "alt": "Photos — фото 50"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1DTn5bSGNXJZuDlWLHTsZEQZRVdlY8Lv2.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1DTn5bSGNXJZuDlWLHTsZEQZRVdlY8Lv2.webp",
-        "alt": "Photos — фото 51"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1T5FaSdHHfeF6wv57nNxufUpDJG_bZuu0.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1T5FaSdHHfeF6wv57nNxufUpDJG_bZuu0.webp",
-        "alt": "Photos — фото 52"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ROa-nbRjAlWicU95oNBlihXKh6HiYfZR.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ROa-nbRjAlWicU95oNBlihXKh6HiYfZR.webp",
-        "alt": "Photos — фото 53"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Ao70n_0ARTlEscB8O1l2up-0zBixdJfn.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Ao70n_0ARTlEscB8O1l2up-0zBixdJfn.webp",
-        "alt": "Photos — фото 54"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-11qrAPbca49XTS733RNsaWi86K-FPy7Ak.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-11qrAPbca49XTS733RNsaWi86K-FPy7Ak.webp",
-        "alt": "Photos — фото 55"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1AofCxL2d2k-QKFFtmMl8CQD3o1cxzv3P.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1AofCxL2d2k-QKFFtmMl8CQD3o1cxzv3P.webp",
-        "alt": "Photos — фото 56"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1WcH7BB-_gYGYs3Uyo_-cB6ULP2F16DWP.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1WcH7BB-_gYGYs3Uyo_-cB6ULP2F16DWP.webp",
-        "alt": "Photos — фото 57"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ZFfp1Wd_jkdjdzhobgIWkfyChkoQaEOZ.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ZFfp1Wd_jkdjdzhobgIWkfyChkoQaEOZ.webp",
-        "alt": "Photos — фото 58"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1meGr-wO-fluxH8zfwIvnNNZjwPYnasmR.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1meGr-wO-fluxH8zfwIvnNNZjwPYnasmR.webp",
-        "alt": "Photos — фото 59"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-10gLOGiWo_MtEMCLsZnmanD_DRr1y2SGd.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-10gLOGiWo_MtEMCLsZnmanD_DRr1y2SGd.webp",
-        "alt": "Photos — фото 60"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1TMw16zNWAeawXXk8yCx2qCmVs-Y1SzIS.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1TMw16zNWAeawXXk8yCx2qCmVs-Y1SzIS.webp",
-        "alt": "Photos — фото 61"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1r2Gcwaa3fUGnfgecYn8EPaxrXeh8NTW2.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1r2Gcwaa3fUGnfgecYn8EPaxrXeh8NTW2.webp",
-        "alt": "Photos — фото 62"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-18JSJgr2fQMz2brYJyHC2315FNdm_p7Cd.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-18JSJgr2fQMz2brYJyHC2315FNdm_p7Cd.webp",
-        "alt": "Photos — фото 63"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-13B8rptj5ZL7e7TtLxhkclEhifSN-DiFb.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-13B8rptj5ZL7e7TtLxhkclEhifSN-DiFb.webp",
-        "alt": "Photos — фото 64"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1JsqyreAU4qEkxc9wnqAkCM6rfSXad8oR.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1JsqyreAU4qEkxc9wnqAkCM6rfSXad8oR.webp",
-        "alt": "Photos — фото 65"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1MtRtk_dgKhTwnLG91GpU6i2YUqkKfy8c.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1MtRtk_dgKhTwnLG91GpU6i2YUqkKfy8c.webp",
-        "alt": "Photos — фото 66"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1FSs9rFD4QYZ3STHslWbl5u58_mUFtfHY.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1FSs9rFD4QYZ3STHslWbl5u58_mUFtfHY.webp",
-        "alt": "Photos — фото 67"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1IuqOpC6CYK1HYw0-T8ym56TouzvQCwnl.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1IuqOpC6CYK1HYw0-T8ym56TouzvQCwnl.webp",
-        "alt": "Photos — фото 68"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1UjzqfMfRZeFFuiMIuDtYshPqGU3fRqKd.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1UjzqfMfRZeFFuiMIuDtYshPqGU3fRqKd.webp",
-        "alt": "Photos — фото 69"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1-MZjqrp9y7UNOg2etdIMJRRPGXebiXjw.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1-MZjqrp9y7UNOg2etdIMJRRPGXebiXjw.webp",
-        "alt": "Photos — фото 70"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1XNwRRkg1OBact5mAdC1hCxFTEOdzweZh.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1XNwRRkg1OBact5mAdC1hCxFTEOdzweZh.webp",
-        "alt": "Photos — фото 71"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1C2CDAYw3rqm6kHcYLyQ1VhcC2zI5IEGQ.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1C2CDAYw3rqm6kHcYLyQ1VhcC2zI5IEGQ.webp",
-        "alt": "Photos — фото 72"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1BNRuyMFAXTR9Uxhw59LrghRo12Xgms_Y.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1BNRuyMFAXTR9Uxhw59LrghRo12Xgms_Y.webp",
-        "alt": "Photos — фото 73"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-11ESzNRxSQspE-PNM6nTC0YF-zdDe-Fps.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-11ESzNRxSQspE-PNM6nTC0YF-zdDe-Fps.webp",
-        "alt": "Photos — фото 74"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1bblInrprDp1fAWtBF6j5niprlmouyF3s.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1bblInrprDp1fAWtBF6j5niprlmouyF3s.webp",
-        "alt": "Photos — фото 75"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1faP8MaMsWxbe0Tla8-KBkwEjZhbYQyp4.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1faP8MaMsWxbe0Tla8-KBkwEjZhbYQyp4.webp",
-        "alt": "Photos — фото 76"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Dymitt-78X2OXYORhn14_cLIeAmlTyjB.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Dymitt-78X2OXYORhn14_cLIeAmlTyjB.webp",
-        "alt": "Photos — фото 77"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ZHFD-gEC5XPQxRH3XZTxg3_Yt_jzKug1.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ZHFD-gEC5XPQxRH3XZTxg3_Yt_jzKug1.webp",
-        "alt": "Photos — фото 78"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-12Ov2LIDqoCYlQfgGo-MkMvUmde-yvP4S.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-12Ov2LIDqoCYlQfgGo-MkMvUmde-yvP4S.webp",
-        "alt": "Photos — фото 79"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1iVa2xAMULAlAuinFzHvjwZXXgwXwGVlA.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1iVa2xAMULAlAuinFzHvjwZXXgwXwGVlA.webp",
-        "alt": "Photos — фото 80"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Gj-VQqBbN4h55gj32EWlEQju3WtPpBXS.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Gj-VQqBbN4h55gj32EWlEQju3WtPpBXS.webp",
-        "alt": "Photos — фото 81"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1OubSjFLgNd7rHta3BhXYmwmQ0BJL8n6x.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1OubSjFLgNd7rHta3BhXYmwmQ0BJL8n6x.webp",
-        "alt": "Photos — фото 82"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1_5J_uyyIsxDdUpO6NcV2HH5qhUhXkAws.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1_5J_uyyIsxDdUpO6NcV2HH5qhUhXkAws.webp",
-        "alt": "Photos — фото 83"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-13eqKQFNv9I0FTwNZoQmMCBMZxd4Zs96l.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-13eqKQFNv9I0FTwNZoQmMCBMZxd4Zs96l.webp",
-        "alt": "Photos — фото 84"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1UIcqQea-tn1nVG7ijCstJAhgu41Rkabs.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1UIcqQea-tn1nVG7ijCstJAhgu41Rkabs.webp",
-        "alt": "Photos — фото 85"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1g5ZrhyRdF0rdJ2gGuNCHr3TTWJqkXDJa.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1g5ZrhyRdF0rdJ2gGuNCHr3TTWJqkXDJa.webp",
-        "alt": "Photos — фото 86"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-18DKNvUpk67JePNULSM1qiesDB1eqMA75.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-18DKNvUpk67JePNULSM1qiesDB1eqMA75.webp",
-        "alt": "Photos — фото 87"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1oZ6efL2zghxvrH46KPWfZIZmnxuXJc7q.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1oZ6efL2zghxvrH46KPWfZIZmnxuXJc7q.webp",
-        "alt": "Photos — фото 88"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1BpY5Dpo6mccy4xKKRiKGPoFGTO3ZBGBi.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1BpY5Dpo6mccy4xKKRiKGPoFGTO3ZBGBi.webp",
-        "alt": "Photos — фото 89"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1xnhAnvcDK48mnsupvyZEZOtGykbwRJ9w.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1xnhAnvcDK48mnsupvyZEZOtGykbwRJ9w.webp",
-        "alt": "Photos — фото 90"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1O1AY_AGeT_Zy52_O-OQ7eja4uWJtWMtJ.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1O1AY_AGeT_Zy52_O-OQ7eja4uWJtWMtJ.webp",
-        "alt": "Photos — фото 91"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1WTmHsAzMqgqKBN-MGfiEBHgOxeIur4sD.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1WTmHsAzMqgqKBN-MGfiEBHgOxeIur4sD.webp",
-        "alt": "Photos — фото 92"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1RHlVGlTv88jF6qj-smHntMz4D6opiiW9.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1RHlVGlTv88jF6qj-smHntMz4D6opiiW9.webp",
-        "alt": "Photos — фото 93"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Va4AX0h6NCbAX1EkG6nEZIMBfoJ8Qvfs.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Va4AX0h6NCbAX1EkG6nEZIMBfoJ8Qvfs.webp",
-        "alt": "Photos — фото 94"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1wpwnju5iIQ17xnOJtgyyHzyVxgSQ74Q2.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1wpwnju5iIQ17xnOJtgyyHzyVxgSQ74Q2.webp",
-        "alt": "Photos — фото 95"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1phkWNOtgNDSqzpOCu-RqewPsBTjjfrhc.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1phkWNOtgNDSqzpOCu-RqewPsBTjjfrhc.webp",
-        "alt": "Photos — фото 96"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1C_oBWDWYktBQzZvcy_JmpaeJZHklgk1l.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1C_oBWDWYktBQzZvcy_JmpaeJZHklgk1l.webp",
-        "alt": "Photos — фото 97"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1mMF2w1soeVpHBYEMdwHMqKu_mIqrc6N8.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1mMF2w1soeVpHBYEMdwHMqKu_mIqrc6N8.webp",
-        "alt": "Photos — фото 98"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Rg2Oj87L_lOdNnzl6m7mZdRSjkRzStI_.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Rg2Oj87L_lOdNnzl6m7mZdRSjkRzStI_.webp",
-        "alt": "Photos — фото 99"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1EzfbzwWG_sRixZQ7JSr39GSljYtzkDYX.webp",
-        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1EzfbzwWG_sRixZQ7JSr39GSljYtzkDYX.webp",
-        "alt": "Photos — фото 100"
-      }
-    ]
-  },
-  {
     "title": "гараж укладка керамогранита",
     "images": [
       {
@@ -1706,6 +1201,511 @@ window.MAX_DRIVE_PROJECTS = [
         "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-11b495gQaUPHjY69w5GtrRh6Ef3gawGg_.webp",
         "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-11b495gQaUPHjY69w5GtrRh6Ef3gawGg_.webp",
         "alt": "Отделка санузла — фото 8"
+      }
+    ]
+  },
+  {
+    "title": "Фото",
+    "images": [
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1rwadwO8p36rMnbnSHHdFdhhxqCRlApWE.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1rwadwO8p36rMnbnSHHdFdhhxqCRlApWE.webp",
+        "alt": "Фото — фото 1"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1jphh4fsQMLhc433J2bClVWdZw3taxOAp.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1jphh4fsQMLhc433J2bClVWdZw3taxOAp.webp",
+        "alt": "Фото — фото 2"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-19yzKRRiQ92ObxuR1QlgeyKZNTV_1-Mp4.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-19yzKRRiQ92ObxuR1QlgeyKZNTV_1-Mp4.webp",
+        "alt": "Фото — фото 3"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1r3BBJw4Epm51cPs6jv5FY34qmnwqOaEk.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1r3BBJw4Epm51cPs6jv5FY34qmnwqOaEk.webp",
+        "alt": "Фото — фото 4"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1wfHQcbnuB-0MylFErhAB3KhdOtn1M_zK.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1wfHQcbnuB-0MylFErhAB3KhdOtn1M_zK.webp",
+        "alt": "Фото — фото 5"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1DZ7FPilkgW1g1hBae-4dlK6C6jPYJMUY.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1DZ7FPilkgW1g1hBae-4dlK6C6jPYJMUY.webp",
+        "alt": "Фото — фото 6"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1farNUptyM6DqmgOTuhrvCMB6F8gGc-_5.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1farNUptyM6DqmgOTuhrvCMB6F8gGc-_5.webp",
+        "alt": "Фото — фото 7"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1gyBitjzF9JFxanYjFHNmVyEe6xhfLQcH.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1gyBitjzF9JFxanYjFHNmVyEe6xhfLQcH.webp",
+        "alt": "Фото — фото 8"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Qw9wxXIEs3oQQDtSGl3Y7ogbSsaZqkjv.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Qw9wxXIEs3oQQDtSGl3Y7ogbSsaZqkjv.webp",
+        "alt": "Фото — фото 9"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1qnFoyS__Jb8PJz3SGsgISQSfLxxt_fzX.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1qnFoyS__Jb8PJz3SGsgISQSfLxxt_fzX.webp",
+        "alt": "Фото — фото 10"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1tOtUQIBGt-SMj8a647ECujcTxjYectQv.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1tOtUQIBGt-SMj8a647ECujcTxjYectQv.webp",
+        "alt": "Фото — фото 11"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1sTucQYIE2Omc8QYnCLPia2eXr-5jTiQi.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1sTucQYIE2Omc8QYnCLPia2eXr-5jTiQi.webp",
+        "alt": "Фото — фото 12"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1oRpj1sNGsWG4czQrf_qPJk48caoZjW_r.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1oRpj1sNGsWG4czQrf_qPJk48caoZjW_r.webp",
+        "alt": "Фото — фото 13"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1nm74Z_fyM28S_BxAM7WQfCqIxx1Y6X7S.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1nm74Z_fyM28S_BxAM7WQfCqIxx1Y6X7S.webp",
+        "alt": "Фото — фото 14"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-13xjBpz7X5K6FnE2yf_AeZ0ZRJf_dZ6-b.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-13xjBpz7X5K6FnE2yf_AeZ0ZRJf_dZ6-b.webp",
+        "alt": "Фото — фото 15"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1W1H2xFHlix_a6UmzoXwC3XIVmaqENns7.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1W1H2xFHlix_a6UmzoXwC3XIVmaqENns7.webp",
+        "alt": "Фото — фото 16"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-14o6_neR0uTqYyPuY9KPHRtLn7mit4gkr.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-14o6_neR0uTqYyPuY9KPHRtLn7mit4gkr.webp",
+        "alt": "Фото — фото 17"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1bNi2hqIKrb8yhHyLQ2O8hsH11TR6KVlE.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1bNi2hqIKrb8yhHyLQ2O8hsH11TR6KVlE.webp",
+        "alt": "Фото — фото 18"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1cbaW08cPsuXZLlPvU_0gqKJ3BcHvTNvW.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1cbaW08cPsuXZLlPvU_0gqKJ3BcHvTNvW.webp",
+        "alt": "Фото — фото 19"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1dfXKMBbtAVVpkxbIcj4wJDFIU4ncxbnX.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1dfXKMBbtAVVpkxbIcj4wJDFIU4ncxbnX.webp",
+        "alt": "Фото — фото 20"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1O5k23yrLm7_tVZ3XcISN4lMiUMvZhyWl.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1O5k23yrLm7_tVZ3XcISN4lMiUMvZhyWl.webp",
+        "alt": "Фото — фото 21"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Mpe-kVNcGMj9FQ0psnLBZO_NkOTurJN.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Mpe-kVNcGMj9FQ0psnLBZO_NkOTurJN.webp",
+        "alt": "Фото — фото 22"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1RX2OmgqYlY4e-CWyYqdkdpbmrSVg71Kt.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1RX2OmgqYlY4e-CWyYqdkdpbmrSVg71Kt.webp",
+        "alt": "Фото — фото 23"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1oM0Jy5PQOmWTXwMdgtFuj1fLoGsSCX-6.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1oM0Jy5PQOmWTXwMdgtFuj1fLoGsSCX-6.webp",
+        "alt": "Фото — фото 24"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1NONoAVPbx87MqQpGGEEQhnC5Tj-p2K3v.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1NONoAVPbx87MqQpGGEEQhnC5Tj-p2K3v.webp",
+        "alt": "Фото — фото 25"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1jXtP0ctsHOmTfkHSt5_5P3S37UVh94yO.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1jXtP0ctsHOmTfkHSt5_5P3S37UVh94yO.webp",
+        "alt": "Фото — фото 26"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-16luvdm43jZM-m_j_0GMPvomVedO4HEJj.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-16luvdm43jZM-m_j_0GMPvomVedO4HEJj.webp",
+        "alt": "Фото — фото 27"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1YRZF7Qt9W_XmJITZXP4xQxfmJPx1fA9Q.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1YRZF7Qt9W_XmJITZXP4xQxfmJPx1fA9Q.webp",
+        "alt": "Фото — фото 28"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1puZvxghmBfJTvnzLxHJ5AITs95X27W_J.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1puZvxghmBfJTvnzLxHJ5AITs95X27W_J.webp",
+        "alt": "Фото — фото 29"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1YjoOTm0upQ6PwexHlKRiELKgoqEg9waj.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1YjoOTm0upQ6PwexHlKRiELKgoqEg9waj.webp",
+        "alt": "Фото — фото 30"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1h8sPjEIkuBSk4dSX7EhatT8g7a15yVXO.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1h8sPjEIkuBSk4dSX7EhatT8g7a15yVXO.webp",
+        "alt": "Фото — фото 31"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-16T834bTdx0oCwCCvdvB-5ft6bscFVEvo.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-16T834bTdx0oCwCCvdvB-5ft6bscFVEvo.webp",
+        "alt": "Фото — фото 32"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1MIOxvKaCrcIBFfJ-OwpyNxldyYJSMSAc.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1MIOxvKaCrcIBFfJ-OwpyNxldyYJSMSAc.webp",
+        "alt": "Фото — фото 33"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1xed7LnVGOkyYObJfBswolZyYrLMaXnZh.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1xed7LnVGOkyYObJfBswolZyYrLMaXnZh.webp",
+        "alt": "Фото — фото 34"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1XUKU9U7w_xgO51U_83iIEgOxnyqZGgNl.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1XUKU9U7w_xgO51U_83iIEgOxnyqZGgNl.webp",
+        "alt": "Фото — фото 35"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1dI3uf_J7kCnBcsgGokoOG9TAdA1z9Opu.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1dI3uf_J7kCnBcsgGokoOG9TAdA1z9Opu.webp",
+        "alt": "Фото — фото 36"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1-VivwyaV87XXEkV532H029eaF6vuLSWb.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1-VivwyaV87XXEkV532H029eaF6vuLSWb.webp",
+        "alt": "Фото — фото 37"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-17KM1DvQNx7k3fCO57hnv7sJH1meUJkXu.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-17KM1DvQNx7k3fCO57hnv7sJH1meUJkXu.webp",
+        "alt": "Фото — фото 38"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1RTfddSJo28kjn418jtYbXGs_1o4yXpLC.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1RTfddSJo28kjn418jtYbXGs_1o4yXpLC.webp",
+        "alt": "Фото — фото 39"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-16A34HFmuuXCekgi2uLN_zOKotx4AxbbB.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-16A34HFmuuXCekgi2uLN_zOKotx4AxbbB.webp",
+        "alt": "Фото — фото 40"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-113WiF24oEiTOmar1v_Qb0VQhNOFmb1ij.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-113WiF24oEiTOmar1v_Qb0VQhNOFmb1ij.webp",
+        "alt": "Фото — фото 41"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1fty4WMY6NuH08lp8jia6GSBK6TBpcdDE.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1fty4WMY6NuH08lp8jia6GSBK6TBpcdDE.webp",
+        "alt": "Фото — фото 42"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1QCpzchU0W3GoZMc6glhC071FqQGIPIcA.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1QCpzchU0W3GoZMc6glhC071FqQGIPIcA.webp",
+        "alt": "Фото — фото 43"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1myz922jqJ_8Bjxl6Kd9h4et2nam4nb8a.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1myz922jqJ_8Bjxl6Kd9h4et2nam4nb8a.webp",
+        "alt": "Фото — фото 44"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1cV5v8tuzUVZHqOUXk3XN9lCMsIzT6QDL.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1cV5v8tuzUVZHqOUXk3XN9lCMsIzT6QDL.webp",
+        "alt": "Фото — фото 45"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1C-D7qrHDHM6UHpL0RKX2-E3a_3uOD2pb.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1C-D7qrHDHM6UHpL0RKX2-E3a_3uOD2pb.webp",
+        "alt": "Фото — фото 46"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1eS3ufx7BE4XIx5-CWBp71jLkcsu2zosA.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1eS3ufx7BE4XIx5-CWBp71jLkcsu2zosA.webp",
+        "alt": "Фото — фото 47"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1o5krNrRy8UsYUr_Uj82N-YdQM0LCkDO9.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1o5krNrRy8UsYUr_Uj82N-YdQM0LCkDO9.webp",
+        "alt": "Фото — фото 48"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1qhPPS1PYlaM-5biKwQTTBhJpD6oricfr.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1qhPPS1PYlaM-5biKwQTTBhJpD6oricfr.webp",
+        "alt": "Фото — фото 49"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ocaAnJdA4igdFtqg74vUYpmh18bN6Zom.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ocaAnJdA4igdFtqg74vUYpmh18bN6Zom.webp",
+        "alt": "Фото — фото 50"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1DTn5bSGNXJZuDlWLHTsZEQZRVdlY8Lv2.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1DTn5bSGNXJZuDlWLHTsZEQZRVdlY8Lv2.webp",
+        "alt": "Фото — фото 51"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1T5FaSdHHfeF6wv57nNxufUpDJG_bZuu0.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1T5FaSdHHfeF6wv57nNxufUpDJG_bZuu0.webp",
+        "alt": "Фото — фото 52"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ROa-nbRjAlWicU95oNBlihXKh6HiYfZR.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ROa-nbRjAlWicU95oNBlihXKh6HiYfZR.webp",
+        "alt": "Фото — фото 53"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Ao70n_0ARTlEscB8O1l2up-0zBixdJfn.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Ao70n_0ARTlEscB8O1l2up-0zBixdJfn.webp",
+        "alt": "Фото — фото 54"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-11qrAPbca49XTS733RNsaWi86K-FPy7Ak.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-11qrAPbca49XTS733RNsaWi86K-FPy7Ak.webp",
+        "alt": "Фото — фото 55"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1AofCxL2d2k-QKFFtmMl8CQD3o1cxzv3P.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1AofCxL2d2k-QKFFtmMl8CQD3o1cxzv3P.webp",
+        "alt": "Фото — фото 56"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1WcH7BB-_gYGYs3Uyo_-cB6ULP2F16DWP.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1WcH7BB-_gYGYs3Uyo_-cB6ULP2F16DWP.webp",
+        "alt": "Фото — фото 57"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ZFfp1Wd_jkdjdzhobgIWkfyChkoQaEOZ.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ZFfp1Wd_jkdjdzhobgIWkfyChkoQaEOZ.webp",
+        "alt": "Фото — фото 58"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1meGr-wO-fluxH8zfwIvnNNZjwPYnasmR.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1meGr-wO-fluxH8zfwIvnNNZjwPYnasmR.webp",
+        "alt": "Фото — фото 59"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-10gLOGiWo_MtEMCLsZnmanD_DRr1y2SGd.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-10gLOGiWo_MtEMCLsZnmanD_DRr1y2SGd.webp",
+        "alt": "Фото — фото 60"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1TMw16zNWAeawXXk8yCx2qCmVs-Y1SzIS.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1TMw16zNWAeawXXk8yCx2qCmVs-Y1SzIS.webp",
+        "alt": "Фото — фото 61"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1r2Gcwaa3fUGnfgecYn8EPaxrXeh8NTW2.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1r2Gcwaa3fUGnfgecYn8EPaxrXeh8NTW2.webp",
+        "alt": "Фото — фото 62"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-18JSJgr2fQMz2brYJyHC2315FNdm_p7Cd.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-18JSJgr2fQMz2brYJyHC2315FNdm_p7Cd.webp",
+        "alt": "Фото — фото 63"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-13B8rptj5ZL7e7TtLxhkclEhifSN-DiFb.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-13B8rptj5ZL7e7TtLxhkclEhifSN-DiFb.webp",
+        "alt": "Фото — фото 64"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1JsqyreAU4qEkxc9wnqAkCM6rfSXad8oR.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1JsqyreAU4qEkxc9wnqAkCM6rfSXad8oR.webp",
+        "alt": "Фото — фото 65"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1MtRtk_dgKhTwnLG91GpU6i2YUqkKfy8c.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1MtRtk_dgKhTwnLG91GpU6i2YUqkKfy8c.webp",
+        "alt": "Фото — фото 66"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1FSs9rFD4QYZ3STHslWbl5u58_mUFtfHY.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1FSs9rFD4QYZ3STHslWbl5u58_mUFtfHY.webp",
+        "alt": "Фото — фото 67"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1IuqOpC6CYK1HYw0-T8ym56TouzvQCwnl.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1IuqOpC6CYK1HYw0-T8ym56TouzvQCwnl.webp",
+        "alt": "Фото — фото 68"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1UjzqfMfRZeFFuiMIuDtYshPqGU3fRqKd.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1UjzqfMfRZeFFuiMIuDtYshPqGU3fRqKd.webp",
+        "alt": "Фото — фото 69"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1-MZjqrp9y7UNOg2etdIMJRRPGXebiXjw.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1-MZjqrp9y7UNOg2etdIMJRRPGXebiXjw.webp",
+        "alt": "Фото — фото 70"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1XNwRRkg1OBact5mAdC1hCxFTEOdzweZh.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1XNwRRkg1OBact5mAdC1hCxFTEOdzweZh.webp",
+        "alt": "Фото — фото 71"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1C2CDAYw3rqm6kHcYLyQ1VhcC2zI5IEGQ.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1C2CDAYw3rqm6kHcYLyQ1VhcC2zI5IEGQ.webp",
+        "alt": "Фото — фото 72"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1BNRuyMFAXTR9Uxhw59LrghRo12Xgms_Y.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1BNRuyMFAXTR9Uxhw59LrghRo12Xgms_Y.webp",
+        "alt": "Фото — фото 73"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-11ESzNRxSQspE-PNM6nTC0YF-zdDe-Fps.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-11ESzNRxSQspE-PNM6nTC0YF-zdDe-Fps.webp",
+        "alt": "Фото — фото 74"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1bblInrprDp1fAWtBF6j5niprlmouyF3s.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1bblInrprDp1fAWtBF6j5niprlmouyF3s.webp",
+        "alt": "Фото — фото 75"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1faP8MaMsWxbe0Tla8-KBkwEjZhbYQyp4.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1faP8MaMsWxbe0Tla8-KBkwEjZhbYQyp4.webp",
+        "alt": "Фото — фото 76"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Dymitt-78X2OXYORhn14_cLIeAmlTyjB.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Dymitt-78X2OXYORhn14_cLIeAmlTyjB.webp",
+        "alt": "Фото — фото 77"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ZHFD-gEC5XPQxRH3XZTxg3_Yt_jzKug1.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1ZHFD-gEC5XPQxRH3XZTxg3_Yt_jzKug1.webp",
+        "alt": "Фото — фото 78"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-12Ov2LIDqoCYlQfgGo-MkMvUmde-yvP4S.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-12Ov2LIDqoCYlQfgGo-MkMvUmde-yvP4S.webp",
+        "alt": "Фото — фото 79"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1iVa2xAMULAlAuinFzHvjwZXXgwXwGVlA.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1iVa2xAMULAlAuinFzHvjwZXXgwXwGVlA.webp",
+        "alt": "Фото — фото 80"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Gj-VQqBbN4h55gj32EWlEQju3WtPpBXS.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Gj-VQqBbN4h55gj32EWlEQju3WtPpBXS.webp",
+        "alt": "Фото — фото 81"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1OubSjFLgNd7rHta3BhXYmwmQ0BJL8n6x.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1OubSjFLgNd7rHta3BhXYmwmQ0BJL8n6x.webp",
+        "alt": "Фото — фото 82"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1_5J_uyyIsxDdUpO6NcV2HH5qhUhXkAws.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1_5J_uyyIsxDdUpO6NcV2HH5qhUhXkAws.webp",
+        "alt": "Фото — фото 83"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-13eqKQFNv9I0FTwNZoQmMCBMZxd4Zs96l.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-13eqKQFNv9I0FTwNZoQmMCBMZxd4Zs96l.webp",
+        "alt": "Фото — фото 84"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1UIcqQea-tn1nVG7ijCstJAhgu41Rkabs.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1UIcqQea-tn1nVG7ijCstJAhgu41Rkabs.webp",
+        "alt": "Фото — фото 85"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1g5ZrhyRdF0rdJ2gGuNCHr3TTWJqkXDJa.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1g5ZrhyRdF0rdJ2gGuNCHr3TTWJqkXDJa.webp",
+        "alt": "Фото — фото 86"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-18DKNvUpk67JePNULSM1qiesDB1eqMA75.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-18DKNvUpk67JePNULSM1qiesDB1eqMA75.webp",
+        "alt": "Фото — фото 87"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1oZ6efL2zghxvrH46KPWfZIZmnxuXJc7q.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1oZ6efL2zghxvrH46KPWfZIZmnxuXJc7q.webp",
+        "alt": "Фото — фото 88"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1BpY5Dpo6mccy4xKKRiKGPoFGTO3ZBGBi.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1BpY5Dpo6mccy4xKKRiKGPoFGTO3ZBGBi.webp",
+        "alt": "Фото — фото 89"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1xnhAnvcDK48mnsupvyZEZOtGykbwRJ9w.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1xnhAnvcDK48mnsupvyZEZOtGykbwRJ9w.webp",
+        "alt": "Фото — фото 90"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1O1AY_AGeT_Zy52_O-OQ7eja4uWJtWMtJ.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1O1AY_AGeT_Zy52_O-OQ7eja4uWJtWMtJ.webp",
+        "alt": "Фото — фото 91"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1WTmHsAzMqgqKBN-MGfiEBHgOxeIur4sD.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1WTmHsAzMqgqKBN-MGfiEBHgOxeIur4sD.webp",
+        "alt": "Фото — фото 92"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1RHlVGlTv88jF6qj-smHntMz4D6opiiW9.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1RHlVGlTv88jF6qj-smHntMz4D6opiiW9.webp",
+        "alt": "Фото — фото 93"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Va4AX0h6NCbAX1EkG6nEZIMBfoJ8Qvfs.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Va4AX0h6NCbAX1EkG6nEZIMBfoJ8Qvfs.webp",
+        "alt": "Фото — фото 94"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1wpwnju5iIQ17xnOJtgyyHzyVxgSQ74Q2.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1wpwnju5iIQ17xnOJtgyyHzyVxgSQ74Q2.webp",
+        "alt": "Фото — фото 95"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1phkWNOtgNDSqzpOCu-RqewPsBTjjfrhc.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1phkWNOtgNDSqzpOCu-RqewPsBTjjfrhc.webp",
+        "alt": "Фото — фото 96"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1C_oBWDWYktBQzZvcy_JmpaeJZHklgk1l.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1C_oBWDWYktBQzZvcy_JmpaeJZHklgk1l.webp",
+        "alt": "Фото — фото 97"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1mMF2w1soeVpHBYEMdwHMqKu_mIqrc6N8.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1mMF2w1soeVpHBYEMdwHMqKu_mIqrc6N8.webp",
+        "alt": "Фото — фото 98"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Rg2Oj87L_lOdNnzl6m7mZdRSjkRzStI_.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1Rg2Oj87L_lOdNnzl6m7mZdRSjkRzStI_.webp",
+        "alt": "Фото — фото 99"
+      },
+      {
+        "thumb": "assets/images/drive/thumbs/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1EzfbzwWG_sRixZQ7JSr39GSljYtzkDYX.webp",
+        "full": "assets/images/drive/full/1S4CQ-2BQZnYMXJwsgX0VDH9Vt9wejaOw-1EzfbzwWG_sRixZQ7JSr39GSljYtzkDYX.webp",
+        "alt": "Фото — фото 100"
       }
     ]
   },
