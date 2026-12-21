@@ -103,12 +103,12 @@ def contact(b,db,uid,m,cmd,cb):
             db.execute('UPDATE clients SET draft=NULL WHERE uid=? AND (draft LIKE ? OR ?)',(uid,'contact:%',int(cmd!='contacts')))
         if cmd in ('/start','/menu'):return False
     if cmd=='reset':
-        b.api('sendMessage',chat_id=uid,text='Главное меню AS4. Ваши заявки и переписка сохранены.',reply_markup=menu(staff))
+        b.api('sendMessage',chat_id=uid,text='Главное меню Otdelki. Ваши заявки и переписка сохранены.',reply_markup=menu(staff))
     elif cmd=='contacts':
         rows=[[dict(text='Переписка с клиентами' if staff else 'Мой чат',web_app=dict(url=b.WEB+'?mini=1&chat=1'))],
               [dict(text='Контакты на сайте',url=b.SITE+'#contact')]]
-        if not staff:rows.insert(0,[dict(text='Написать мастеру',callback_data='as4:write')])
-        b.api('sendMessage',chat_id=uid,text='Контакты AS4',reply_markup=dict(inline_keyboard=rows))
+        if not staff:rows.insert(0,[dict(text='Написать мастеру',callback_data='otdelki:write')])
+        b.api('sendMessage',chat_id=uid,text='Контакты Otdelki',reply_markup=dict(inline_keyboard=rows))
     elif cmd=='write' and cb and not staff:
         with db:
             db.execute('INSERT OR IGNORE INTO clients(uid) VALUES(?)',(uid,))
@@ -143,8 +143,8 @@ def dispatch(b,db,u):
     uid=(cb or m).get('from',{}).get('id')
     if not uid or m.get('chat',{}).get('type')!='private' or m['chat']['id']!=uid:return False
     if cb:
-        if not cb.get('data','').startswith('as4:'):return False
-        cmd=cb['data'][4:]
+        if not cb.get('data','').startswith(('as4:','otdelki:')):return False
+        cmd=cb['data'].split(':',1)[1]
     else:
         text=m.get('text','').replace('\ufe0f','').strip().lower()
         word=text.split(' ',1)[-1] if text and not text[0].isalnum() and not text.startswith('/') else text
@@ -152,7 +152,7 @@ def dispatch(b,db,u):
         if uid!=b.ADMIN and receive(b,db,uid,m,cmd):return True
         if not cmd:return False
     def keys(rows):
-        return {'inline_keyboard':[[dict(text=t,callback_data='as4:'+v) for t,v in row] for row in rows]}
+        return {'inline_keyboard':[[dict(text=t,callback_data='otdelki:'+v) for t,v in row] for row in rows]}
     def show(text,rows):
         kw=dict(chat_id=uid,text=text,reply_markup=keys(rows))
         if cb and not m.get('photo'):
@@ -199,7 +199,7 @@ def dispatch(b,db,u):
                 rows.append([('Все проекты','works')])
                 photo(pics[n],uid,m.get('message_id') if m.get('photo') else None,f'{name} · {n+1} / {count}',keys(rows))
     except Exception as e:
-        print('AS4 view',cmd.split(':')[0],type(e).__name__,getattr(e,'code',0),flush=True)
+        print('Otdelki view',cmd.split(':')[0],type(e).__name__,getattr(e,'code',0),flush=True)
         try:b.api('sendMessage',chat_id=uid,text='Не удалось открыть раздел. Выберите его заново в меню.')
         except Exception:pass
     return True

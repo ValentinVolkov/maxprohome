@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-const origin='https://as4.ru';
+const origin='https://otdelki.net';
 const api='https://maxremont-cabinet.studia182.workers.dev';
 async function check(url,options={}){
   const res=await fetch(url,{signal:AbortSignal.timeout(30000),...options});
@@ -11,7 +11,7 @@ async function check(url,options={}){
 async function pages(){
   for(const path of ['/','/cabinet/']){
     const html=await (await check(origin+path)).text();
-    assert(html.includes('href="'+origin+path+'"')&&html.includes('<title>AS4'),path+' wrong site');
+    assert(html.includes('href="'+origin+path+'"')&&html.includes('<title>Otdelki'),path+' wrong site');
   }
   const manifest=await (await check(origin+'/manifest.webmanifest')).json();
   assert.equal(new URL(manifest.start_url,origin).href,origin+'/cabinet/');

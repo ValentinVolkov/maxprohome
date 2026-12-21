@@ -1,12 +1,12 @@
 {
-  "name": "AS4 · MaxRemont",
+  "name": "Otdelki · MaxRemont",
   "image": "mcr.microsoft.com/devcontainers/universal:2",
   "forwardPorts": [
     8000
   ],
   "portsAttributes": {
     "8000": {
-      "label": "AS4 · Preview",
+      "label": "Otdelki · Preview",
       "onAutoForward": "notify",
       "visibility": "private"
     }

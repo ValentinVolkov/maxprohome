@@ -1,7 +1,7 @@
 {
   "id": "./cabinet/",
-  "name": "AS4",
-  "short_name": "AS4",
+  "name": "Otdelki",
+  "short_name": "Otdelki",
   "description": "Работы, цены, расчёт сметы и запись на ремонт",
   "lang": "ru",
   "start_url": "./cabinet/",
@@ -46,8 +46,8 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "https://as4.ru/manifest.webmanifest",
-      "id": "https://as4.ru/cabinet/"
+      "url": "https://otdelki.net/manifest.webmanifest",
+      "id": "https://otdelki.net/cabinet/"
     }
   ],
   "protocol_handlers": [
