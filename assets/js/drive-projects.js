@@ -1100,51 +1100,6 @@ window.MAX_DRIVE_PROJECTS = [
     ]
   },
   {
-    "title": "Отделка санузла",
-    "images": [
-      {
-        "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1EosqS8bRFnjLh9ZocRwo4rYaPLGVbnnY.webp",
-        "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1EosqS8bRFnjLh9ZocRwo4rYaPLGVbnnY.webp",
-        "alt": "Отделка санузла — фото 1"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1pdwcqoKrapDXxC7S6Or2IiuouFUp2fbw.webp",
-        "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1pdwcqoKrapDXxC7S6Or2IiuouFUp2fbw.webp",
-        "alt": "Отделка санузла — фото 2"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1as8f-YL0Tj1zJu6RuewlUZWH0wqqU3ev.webp",
-        "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1as8f-YL0Tj1zJu6RuewlUZWH0wqqU3ev.webp",
-        "alt": "Отделка санузла — фото 3"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1WWnckbODUpU8M-moVL7SWC22vuLZw-XL.webp",
-        "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1WWnckbODUpU8M-moVL7SWC22vuLZw-XL.webp",
-        "alt": "Отделка санузла — фото 4"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1VaONfA3vKB-iHcYIniNXzNsxVWejFoC0.webp",
-        "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-1VaONfA3vKB-iHcYIniNXzNsxVWejFoC0.webp",
-        "alt": "Отделка санузла — фото 5"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-117XgaueE1aCOpePCWDCaCY7HOt_yh2cs.webp",
-        "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-117XgaueE1aCOpePCWDCaCY7HOt_yh2cs.webp",
-        "alt": "Отделка санузла — фото 6"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-19YuW_tRx-DLGEdJZVKPOcn-QZMvHJo2T.webp",
-        "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-19YuW_tRx-DLGEdJZVKPOcn-QZMvHJo2T.webp",
-        "alt": "Отделка санузла — фото 7"
-      },
-      {
-        "thumb": "assets/images/drive/thumbs/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-11b495gQaUPHjY69w5GtrRh6Ef3gawGg_.webp",
-        "full": "assets/images/drive/full/1833neenb0biqWUpj7cxUT6FsSIs9l-ri-11b495gQaUPHjY69w5GtrRh6Ef3gawGg_.webp",
-        "alt": "Отделка санузла — фото 8"
-      }
-    ]
-  },
-  {
     "title": "Фото",
     "images": [
       {
