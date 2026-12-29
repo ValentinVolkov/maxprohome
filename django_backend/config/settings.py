@@ -117,4 +117,5 @@ EMAIL_HOST_PASSWORD = os.getenv("SMTP_PASSWORD", "")
 DEFAULT_FROM_EMAIL = os.getenv("SMTP_FROM", "")
 LEAD_RECIPIENT = os.getenv("LEAD_RECIPIENT", "")
 TURNSTILE_SECRET = os.getenv("TURNSTILE_SECRET", "")
+TURNSTILE_SITE_KEY = os.getenv("TURNSTILE_SITE_KEY", "")
 TURNSTILE_ALLOWED_HOSTNAMES = {"otdelki.net", "www.otdelki.net"}
