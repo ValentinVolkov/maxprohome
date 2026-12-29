@@ -1,14 +1,25 @@
 from django.contrib import admin, messages
+from django.urls import reverse
+from django.utils.html import format_html
 from .models import Lead, LeadFile
 from .services import send_notification
+
+def download_link(obj):
+    if not obj.pk:
+        return "—"
+    return format_html('<a href="{}">Скачать файл</a>',
+                       reverse("lead-file-download", args=[obj.pk]))
+
+download_link.short_description = "Скачать"
 
 class LeadFileInline(admin.TabularInline):
     model = LeadFile
     extra = 0
-    fields = ("original_name", "mime", "size")
-    readonly_fields = ("original_name", "mime", "size")
+    fields = ("original_name", "mime", "size", "download_link")
+    readonly_fields = ("original_name", "mime", "size", "download_link")
     can_delete = False
     max_num = 0
+    download_link = staticmethod(download_link)
 
 @admin.action(description="Повторно отправить уведомление о выбранных заявках")
 def resend_mail(modeladmin, request, queryset):
@@ -37,7 +48,10 @@ class LeadAdmin(admin.ModelAdmin):
 
 @admin.register(LeadFile)
 class LeadFileAdmin(admin.ModelAdmin):
-    list_display = ("id", "lead", "original_name", "size", "mime")
-    readonly_fields = ("lead", "file", "original_name", "size", "mime")
+    list_display = ("id", "lead", "original_name", "size", "mime", "download_link")
+    readonly_fields = ("lead", "original_name", "size", "mime", "download_link")
+    fields = ("lead", "original_name", "size", "mime", "download_link")
+    download_link = staticmethod(download_link)
+
     def has_add_permission(self, request):
         return False
