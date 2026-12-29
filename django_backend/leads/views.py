@@ -6,6 +6,7 @@ from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.http import JsonResponse
+from django.shortcuts import render
 from django.views.decorators.csrf import ensure_csrf_cookie, csrf_protect
 from django.views.decorators.http import require_GET, require_POST
 from .models import Lead, LeadFile
@@ -107,3 +108,11 @@ def create_lead(request):
                     "Заявка сохранена. Доставка письма пока не подтверждена."),
         "email_sent": notified,
     }, status=201 if notified else 202)
+
+
+@require_GET
+@ensure_csrf_cookie
+def request_page(request):
+    return render(request, "leads/request.html", {
+        "turnstile_site_key": settings.TURNSTILE_SITE_KEY,
+    })
