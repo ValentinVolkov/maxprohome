@@ -58,7 +58,7 @@ def send_notification(lead):
         "", f"Вложений: {lead.attachments.count()}",
     ])
     email = EmailMessage(
-        subject=f"МаксРемонт — заявка №{lead.pk}",
+        subject=f"Отделки нет — заявка №{lead.pk}",
         body=text,
         from_email=settings.DEFAULT_FROM_EMAIL,
         to=[settings.LEAD_RECIPIENT],
