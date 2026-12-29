@@ -1,0 +1,7 @@
+# Timeweb Apache/mod_wsgi only. Place in the TEST SITE's public_html/.htaccess
+# after backing up its current contents; never replace otdelki.net routes blindly.
+Options +ExecCGI
+AddHandler wsgi-script .py
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ /wsgi.py/$1 [QSA,PT]
