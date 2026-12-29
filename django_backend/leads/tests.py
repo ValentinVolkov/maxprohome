@@ -12,6 +12,10 @@ from .services import validate_files
     LEAD_RECIPIENT="owner@example.invalid", TURNSTILE_SECRET="test-secret",
 )
 class LeadSubmissionTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+
     def payload(self, **kw):
         data = {
             "name":"Тестовый клиент", "phone":"+79990000000", "email":"",
