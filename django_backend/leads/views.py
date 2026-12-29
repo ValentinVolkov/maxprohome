@@ -79,7 +79,7 @@ def create_lead(request):
         return JsonResponse({"ok": False, "error": "Проверка безопасности не пройдена."}, status=403)
 
     # Simple per-instance throttling; use shared Redis cache for multiple workers.
-    key = "lead_rate_" + __import__("hashlib").sha256(ip.encode()).hexdigest()[:32]
+    key = "lead_rate_" + __import__("hashlib").sha256((ip + "|" + phone).encode()).hexdigest()[:32]
     if not cache.add(key, "1", timeout=15):
         return JsonResponse({"ok": False, "error": "Слишком часто. Повторите позже."}, status=429)
 
