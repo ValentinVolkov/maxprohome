@@ -1,4 +1,4 @@
-# Django backend для МаксРемонт — otdelki.net
+# Django backend для Отделки нет — otdelki.net
 
 Реализован первый этап миграции: защищённое API заявок с вложениями, форма по адресу `/request/`, Django Admin, PostgreSQL и SMTP. **Этот backend ещё не развернут на Timeweb и не подключён к живому сайту.** Текущий сайт и Telegram-бот оставлены без изменений, чтобы избежать простоя.
 
