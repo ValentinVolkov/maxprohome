@@ -212,6 +212,7 @@ $('#clearEstimate').addEventListener('click',()=>{qty.clear();drawPrices();drawT
 $('#printEstimate').addEventListener('click',()=>{if(!qty.size){alert('Сначала укажите объём нужных работ в прайсе.');return}const oldSearch=$('#priceSearch').value,oldCat=catSelect.value;$('#priceSearch').value='';catSelect.value='all';drawPrices();window.print();$('#priceSearch').value=oldSearch;catSelect.value=oldCat;drawPrices()});
 drawPrices();drawTotal();
 const form=$('#contactForm');
+if(form){
 const attachments=Array.from(form.querySelectorAll('.lead-attachment'));
 const status=$('#leadStatus'),submit=$('#sendLead');
 const CONFIG=window.MAX_LEAD_CONFIG||{};
@@ -329,6 +330,7 @@ if(!endpointOk||!sitekey){
  document.head.append(script);
 }
 
+}
 })();
 
 
