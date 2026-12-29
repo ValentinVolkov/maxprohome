@@ -9,7 +9,12 @@ def private_upload_path(instance, filename):
 
 class PrivateFileStorage(FileSystemStorage):
     def __init__(self):
-        super().__init__(location=str(settings.PRIVATE_UPLOAD_ROOT), base_url=None)
+        super().__init__(location=None, base_url=None)
+
+    @property
+    def base_location(self):
+        # Resolve at access time, so production volumes and isolated tests remain private.
+        return str(settings.PRIVATE_UPLOAD_ROOT)
 
 class Lead(models.Model):
     class Status(models.TextChoices):
