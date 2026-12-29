@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-const origin='https://as4.ru';
+const origin='https://otdelki.net';
 const api='https://maxremont-cabinet.studia182.workers.dev';
 async function check(url,options={}){
   const res=await fetch(url,{signal:AbortSignal.timeout(30000),...options});
