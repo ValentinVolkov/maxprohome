@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#080c19">
-  <title>МаксРемонт — защищённый редактор</title>
+  <title>Отделки нет — защищённый редактор</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <style>
     :root{font:14px/1.5 system-ui,-apple-system,Arial,sans-serif;color-scheme:dark;--bg:#060b17;--panel:#0d192d;--line:#305575;--cyan:#80e7ff;--txt:#e8f4ff;--muted:#9bb2c9;background:var(--bg);color:var(--txt)}
@@ -59,11 +59,11 @@
     @media(max-width:620px){.layout{padding:12px}.hero{padding:26px 0 16px}.panel{padding:12px}.fields{grid-template-columns:1fr}}
   </style>
   
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./cabinet/icon180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="МаксРемонт"><link rel="stylesheet" href="./app.css"><script src="./pwa.js" defer></script></head>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./cabinet/icon180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Отделки нет"><link rel="stylesheet" href="./app.css"><script src="./pwa.js" defer></script></head>
 <body>
   <div class="layout">
     <header>
-      <div class="logo">МАКС<b>РЕМОНТ</b> <span class="muted small">/ ADMIN</span></div>
+      <div class="logo">ОТДЕЛКИ<b>.НЕТ</b> <span class="muted small">/ ADMIN</span></div>
       <div class="top-actions"><button type="button" data-mr-install hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Установить</button><span class="muted small" id="identity">Не авторизованы</span><button type="button" id="signout" hidden>Выйти</button><a class="button" href="./">← На сайт</a></div>
     </header>
     <div class="hero"><span class="tag">GITHUB CMS / DIRECT CONTENT EDITOR</span><h1>Управление<br><span style="color:var(--cyan)">сайтом.</span></h1><p>Прайс, услуги и тексты сохраняются напрямую в GitHub. После публикации изменений сайт обновляется автоматически — без Google Sheets, Cloudflare и отдельного сервера.</p></div>
@@ -91,7 +91,7 @@
         <p class="note small" id="summary"></p>
       </div>
     </section>
-    <footer>MAXREMONT ADMIN · GitHub CMS · Изменения публикуются через GitHub Pages · Без стороннего API.</footer>
+    <footer>OTDELLINET ADMIN · GitHub CMS · Изменения публикуются через GitHub Pages · Без стороннего API.</footer>
   </div>
   <dialog id="editDialog" aria-labelledby="modalHeading"><form id="editForm" class="modal"><h2 id="modalHeading">Редактирование</h2><div class="fields" id="fields"></div><div class="dialog-actions"><button type="button" id="cancel">Отмена</button><button type="submit" class="primary" id="save">Сохранить</button></div></form></dialog>
 <script>
@@ -109,7 +109,7 @@ const columns={
 };
 const allowedTexts=new Set(['hero_title','hero_description','services_title','services_description','portfolio_title','portfolio_description','steps_title','pricing_title','contact_title','contact_description']);
 let token='',branch='main',sha='',snapshot=null,section='prices',records=[],headers=[],editing=null,busy=false;
-const prefix='// Managed by MaxRemont GitHub CMS. Do not edit by hand.\nwindow.MAX_SITE_CONTENT = ';
+const prefix='// Managed by otdellinet GitHub CMS. Do not edit by hand.\nwindow.MAX_SITE_CONTENT = ';
 function message(s,error=false){const el=$('#message');el.textContent=s;el.hidden=!s;el.classList.toggle('error',error)}
 function setBusy(value){busy=value;$$('button').forEach(b=>b.disabled=value);if(!value)$('#add').disabled=section==='texts'}
 function setSignedIn(ok){$('#loginPanel').hidden=ok;$('#editor').hidden=!ok;$('#signout').hidden=!ok;if(!ok)$('#identity').textContent='Не авторизованы'}
@@ -126,7 +126,7 @@ async function connect(){const value=$('#githubToken').value.trim();if(!value){m
 function field(name,value,i){const wrap=document.createElement('div');wrap.className='field';if(['Описание','Текст','Название работы'].includes(name))wrap.classList.add('long');const lab=document.createElement('label');lab.textContent=name;wrap.append(lab);let el;if(name==='Показывать'){el=document.createElement('select');['Да','Нет'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.append(o)});el.value=value||'Да'}else if(name==='Описание'||name==='Текст'){el=document.createElement('textarea');el.value=value}else{el=document.createElement('input');el.type=['Цена, ₽','Порядок'].includes(name)?'number':'text';el.value=value;if(el.type==='number'){el.min='0';el.step=name==='Цена, ₽'?'0.01':'1'}}if(section==='texts'&&i===0)el.readOnly=true;el.dataset.index=i;el.setAttribute('aria-label',name);wrap.append(el);return wrap}
 function edit(item){editing=item||null;$('#modalHeading').textContent=item?'Изменить запись':'Добавить запись';$('#fields').replaceChildren();const values=item?item.values:headers.map(h=>h==='Показывать'?'Да':h==='Порядок'?String(records.length+1):'');headers.forEach((h,i)=>$('#fields').append(field(h,String(values[i]??''),i)));$('#editDialog').showModal()}
 function cleanValues(values){const v=values.map(x=>String(x).trim());if(v.some(x=>x.length>2000))throw Error('Слишком длинное значение. Максимум 2000 символов.');if(section==='prices'){if(!v[0]||!v[1]||!v[2])throw Error('Заполните категорию, название и единицу.');const n=Number(v[3].replace(/\s/g,'').replace(',','.'));if(!Number.isFinite(n)||n<0||n>100000000||!v[3])throw Error('Неверная цена.');return {category:v[0],name:v[1],unit:v[2],price:n,visible:v[4]==='Да'}}if(section==='services'){const order=Number(v[0]);if(!Number.isInteger(order)||order<0||order>99999||!v[1])throw Error('Заполните порядок и название.');return {order,title:v[1],description:v[2],visible:v[3]==='Да'}}if(!allowedTexts.has(v[0])||!v[1]||(editing&&v[0]!==editing.row))throw Error('Некорректный ключ или текст.');return {key:v[0],value:v[1]}}
-async function persist(updated){const serialized=prefix+JSON.stringify(updated,null,2)+';\n';const content=encodeUtf8(serialized);await github('/contents/'+file,'PUT',{message:'Update '+sections[section]+' via MaxRemont CMS',content,sha,branch});snapshot=updated}
+async function persist(updated){const serialized=prefix+JSON.stringify(updated,null,2)+';\n';const content=encodeUtf8(serialized);await github('/contents/'+file,'PUT',{message:'Update '+sections[section]+' via otdellinet CMS',content,sha,branch});snapshot=updated}
 $('#connect').addEventListener('click',connect);$('#githubToken').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();connect()}});$('#signout').addEventListener('click',()=>{token='';snapshot=null;sha='';setSignedIn(false);records=[];message('Вы вышли. Токен удалён из памяти вкладки.')});
 $('#cancel').addEventListener('click',()=>$('#editDialog').close());
 $('#editForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const values=$$('#fields [data-index]').sort((a,b)=>Number(a.dataset.index)-Number(b.dataset.index)).map(el=>el.value.trim());setBusy(true);try{const value=cleanValues(values);const updated=structuredClone(snapshot);if(section==='prices'||section==='services'){const target=updated[section];if(editing)target[editing.row]=value;else target.push(value)}else updated.texts[value.key]=value.value;await persist(updated);$('#editDialog').close();showSection();message('Сохранено в GitHub. GitHub Pages опубликует изменения автоматически.')}catch(err){message(err.message,true)}finally{setBusy(false)}});
