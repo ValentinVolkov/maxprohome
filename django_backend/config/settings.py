@@ -50,7 +50,19 @@ WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
 # Configure PostgreSQL using explicit environment fields, never public defaults.
-if os.getenv("POSTGRES_DB"):
+if os.getenv("MYSQL_DATABASE"):
+    DATABASES = {"default": {
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": os.environ["MYSQL_DATABASE"],
+        "USER": os.environ["MYSQL_USER"],
+        "PASSWORD": os.environ["MYSQL_PASSWORD"],
+        "HOST": os.getenv("MYSQL_HOST", "127.0.0.1"),
+        "PORT": os.getenv("MYSQL_PORT", "3306"),
+        "CONN_MAX_AGE": 60,
+        "CONN_HEALTH_CHECKS": True,
+        "OPTIONS": {"charset": "utf8mb4"},
+    }}
+elif os.getenv("POSTGRES_DB"):
     DATABASES = {"default": {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": os.environ["POSTGRES_DB"],
@@ -63,7 +75,7 @@ if os.getenv("POSTGRES_DB"):
     }}
 else:
     if not DEBUG:
-        raise ImproperlyConfigured("Set POSTGRES_DB and PostgreSQL credentials in production")
+        raise ImproperlyConfigured("Set MYSQL_DATABASE or POSTGRES_DB and database credentials in production")
     DATABASES = {"default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "dev.sqlite3",
