@@ -62,3 +62,16 @@ class LeadSubmissionTests(TestCase):
         self.assertEqual(response.status_code, 202)
         self.assertFalse(response.json()["email_sent"])
         self.assertEqual(Lead.objects.count(), 1)
+
+    def test_staff_only_attachment_download(self):
+        # Authentication is enforced before looking up the private file.
+        response = self.client.get(reverse("lead-file-download", args=[123]))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/admin/login/", response["Location"])
+
+    @override_settings(TURNSTILE_SITE_KEY="")
+    def test_contact_page_does_not_expose_recipient(self):
+        response = self.client.get(reverse("request-page"))
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("owner@example.invalid", response.content.decode())
+        self.assertContains(response, "disabled")
