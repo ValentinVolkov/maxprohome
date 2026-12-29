@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Оставить заявку — МаксРемонт</title>
+  <style>
+    :root{font:16px/1.65 system-ui,-apple-system,Arial,sans-serif;color-scheme:dark;
+      background:#10141d;color:#eef6ff;--cyan:#80e7ff}
+    *{box-sizing:border-box}
+    body{margin:0;padding:24px 16px}
+    main{max-width:680px;margin:20px auto;background:#19212d;border:1px solid #3b5064;padding:clamp(20px,4vw,36px)}
+    h1{font-size:clamp(27px,4vw,40px);margin:0 0 12px}
+    p{color:#cbd6e5}
+    label{display:block;font-weight:650;margin-top:16px}
+    input,select,textarea{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #66798e;
+      border-radius:4px;background:#0b1521;color:#fff;font:inherit}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);outline-offset:2px}
+    button{margin-top:20px;background:var(--cyan);color:#091725;border:0;padding:15px 20px;
+      font:750 16px system-ui;cursor:pointer;width:100%;min-height:50px}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    a{color:var(--cyan)}
+    .hint{font-size:14px}
+    .error{color:#ffb7bf}
+    #status{min-height:28px;font-weight:650}
+    .hide{position:absolute;left:-10000px}
+  </style>
+  {% if turnstile_site_key %}
+  <script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
+  {% endif %}
+</head>
+<body>
+  <main>
+    <p><a href="/">← На главную</a></p>
+    <h1>Заявка на ремонт</h1>
+    <p>Опишите задачу и приложите до трёх фотографий или документов общим размером не более 10 МБ.</p>
+    <form id="requestForm" action="/api/leads/" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <label>Как к Вам обращаться
+        <input name="name" maxlength="80" autocomplete="name" required>
+      </label>
+      <label>Телефон для связи
+        <input name="phone" type="tel" maxlength="25" autocomplete="tel" required>
+      </label>
+      <label>Email (необязательно)
+        <input name="email" type="email" maxlength="150" autocomplete="email">
+      </label>
+      <label>Вид работ
+        <select name="service">
+          <option value="Ремонт квартиры / дома">Ремонт квартиры / дома</option>
+          <option value="Отделка">Отделочные работы</option>
+          <option value="Электрика">Электромонтаж</option>
+          <option value="Сантехника">Сантехника</option>
+          <option value="Другое">Другое</option>
+        </select>
+      </label>
+      <label>Что необходимо сделать
+        <textarea name="message" rows="5" maxlength="2000" required></textarea>
+      </label>
+      <label>Фотографии и документы
+        <input name="files" type="file" multiple
+          accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.xls,.xlsx">
+      </label>
+      <p class="hint">JPG, PNG, WebP, PDF, DOC/DOCX, XLS/XLSX. Не более 3 файлов и 10 МБ.</p>
+      <div class="hide" aria-hidden="true"><label>Оставьте пустым<input name="honey" tabindex="-1" autocomplete="off"></label></div>
+      {% if turnstile_site_key %}
+      <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-theme="dark"></div>
+      {% endif %}
+      <label><input type="checkbox" required style="width:auto;display:inline;margin-right:8px">
+        Согласен(на) на обработку данных и файлов для ответа на заявку.
+      </label>
+      <p id="status" role="status" aria-live="polite"></p>
+      <button type="submit" {% if not turnstile_site_key %}disabled{% endif %}>
+        Отправить заявку и вложения
+      </button>
+      {% if not turnstile_site_key %}
+        <p class="error">Приём заявок станет доступен после включения проверки безопасности.</p>
+      {% endif %}
+    </form>
+  </main>
+  <script>
+    (() => {
+      const form = document.getElementById("requestForm");
+      const button = form.querySelector('button[type="submit"]');
+      const status = document.getElementById("status");
+      const fileInput = form.querySelector('input[type="file"]');
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (button.disabled) return;
+        const files = Array.from(fileInput.files);
+        const total = files.reduce((sum, item) => sum + item.size, 0);
+        if (files.length > 3 || total > 10 * 1024 * 1024) {
+          status.className="error";
+          status.textContent="Выберите до трёх файлов общим размером не более 10 МБ.";
+          return;
+        }
+        button.disabled=true;
+        status.className="";
+        status.textContent="Отправка заявки…";
+        try {
+          const response = await fetch(form.action, {
+            method:"POST", body:new FormData(form),
+            credentials:"same-origin",
+            headers:{"X-CSRFToken":form.querySelector('[name="csrfmiddlewaretoken"]').value}
+          });
+          const data = await response.json();
+          if (!response.ok || !data.ok) throw new Error(data.error || "Не удалось принять заявку.");
+          status.textContent=data.message;
+          form.reset();
+          if (window.turnstile) window.turnstile.reset();
+        } catch (error) {
+          status.className="error";
+          status.textContent=error.message;
+          if (window.turnstile) window.turnstile.reset();
+        } finally {
+          button.disabled=false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
