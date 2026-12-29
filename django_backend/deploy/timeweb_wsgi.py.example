@@ -5,7 +5,7 @@ import os
 import sys
 import site
 
-SITE = "/home/e/electromax/django_djangoo"
+SITE = "/home/e/electromax/otdelkinet_django"
 PROJECT = SITE + "/django_backend"
 VENV = SITE + "/venv"
 # Confirm VENV after inspecting the real Timeweb install.
