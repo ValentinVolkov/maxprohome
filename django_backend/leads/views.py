@@ -5,8 +5,9 @@ from django.conf import settings
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.http import JsonResponse
-from django.shortcuts import render
+from django.http import JsonResponse, FileResponse, Http404
+from django.shortcuts import render, get_object_or_404
+from django.contrib.admin.views.decorators import staff_member_required
 from django.views.decorators.csrf import ensure_csrf_cookie, csrf_protect
 from django.views.decorators.http import require_GET, require_POST
 from .models import Lead, LeadFile
@@ -116,3 +117,15 @@ def request_page(request):
     return render(request, "leads/request.html", {
         "turnstile_site_key": settings.TURNSTILE_SITE_KEY,
     })
+
+@staff_member_required(login_url="/admin/login/")
+@require_GET
+def download_attachment(request, pk):
+    item = get_object_or_404(LeadFile, pk=pk)
+    try:
+        item.file.open("rb")
+    except FileNotFoundError:
+        raise Http404("Файл недоступен")
+    result = FileResponse(item.file, as_attachment=True, filename=item.original_name)
+    result["Cache-Control"] = "private, no-store"
+    return result
