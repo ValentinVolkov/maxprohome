@@ -1,4 +1,4 @@
-// Managed by MaxRemont GitHub CMS. Do not edit by hand.
+// Managed by otdellinet GitHub CMS. Do not edit by hand.
 window.MAX_SITE_CONTENT = {
   "prices": [
     {
@@ -578,7 +578,7 @@ window.MAX_SITE_CONTENT = {
     "services_title": "Работаем по всем фронтам",
     "services_description": "От отдельных задач до комплексной отделки: для квартиры, дома или коммерческого помещения.",
     "portfolio_title": "Не обещания. Реальные объекты.",
-    "portfolio_description": "Все фотографии — из предоставленного архива МаксРемонт. Нажмите на проект, чтобы посмотреть другие ракурсы.",
+    "portfolio_description": "Все фотографии — из предоставленного архива Отделки нет. Нажмите на проект, чтобы посмотреть другие ракурсы.",
     "steps_title": "Ремонт начинается с понятного плана",
     "pricing_title": "Считаем по позициям",
     "contact_title": "Есть задача? Разберём её вместе.",
