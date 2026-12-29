@@ -1,0 +1,6 @@
+# Install on Timeweb virtual hosting with Python 3.10+ and Apache/mod_wsgi.
+# Uses native Timeweb MySQL (no Docker/Gunicorn/PostgreSQL required).
+Django>=5.2.10,<5.3
+requests>=2.32,<3
+whitenoise>=6.9,<7
+mysqlclient>=2.2,<3
