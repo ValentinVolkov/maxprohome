@@ -1,0 +1,35 @@
+name: Check Django backend
+on:
+  push:
+    branches: [main]
+    paths:
+      - "django_backend/**"
+      - ".github/workflows/check-django.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: django_backend
+    env:
+      DJANGO_DEBUG: "true"
+      DJANGO_SSL_REDIRECT: "false"
+      DJANGO_SECRET_KEY: "local-ci-only-not-for-production"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: django_backend/requirements.txt
+      - name: Install dependencies
+        run: pip3 install -r requirements.txt
+      - name: Validate migrations
+        run: python3 manage.py makemigrations --check --dry-run
+      - name: Django system check
+        run: python3 manage.py check
+      - name: Run tests
+        run: python3 manage.py test -v 2
